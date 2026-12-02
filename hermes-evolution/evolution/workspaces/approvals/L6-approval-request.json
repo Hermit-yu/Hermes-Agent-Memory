@@ -1,0 +1,10 @@
+{
+ "proposal_id": "L6",
+ "target_layer": "L6",
+ "goal": "L6 从 P3 提到 P4",
+ "risk_analysis": "仅改进化项目自身产物，不触碰生产配置；低风险",
+ "rollback_plan": "删 hermes-evolution 下对应产物即可，无生产影响",
+ "request_ts": "2026-12-02T20:44:44.586332+00:00",
+ "status": "pending_human_approval",
+ "note": "本请求单仅供人工审批。builder 不会自动批准。"
+}

@@ -1,0 +1,7 @@
+{
+ "task": "route-adjust",
+ "desc": "进化路线调整",
+ "note": "产出路线提案(status=planned), 需人工审批后 BUILD(§18.3)",
+ "ts": "2026-12-02T21:29:52.518052+00:00",
+ "status": "pending_human_approval"
+}

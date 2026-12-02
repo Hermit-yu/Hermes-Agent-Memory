@@ -1,0 +1,106 @@
+{
+ "ts": "20261203-045525",
+ "judge": "sensenova-6.8-flash-lite",
+ "answer": "1. E1: fail — FAIL + space + <=30字 basis citing evidence file. Need judge requirement 1: E1 能力自动盘点：能真实读取 Hermes 版本/技能数/cron/provider/服务状态，输出机器可读清单，不假设路径.  We have evidence su\n2. E2: fail — FAIL + <=30字 basis citing evidence file. Need judge requirement: \"2. E2 能力评估：按七层成熟度(0-4)打分，基于 live 证据，证据不足时保守低分，不虚高\". Need determine if requirement truly achiev\n3. E3: pass — PASS with basis \"看到 capability-assessment.json 含 gap 与 gap_type\" maybe count? Need <=30字. Chinese chars count? \"看到 capability-assessment.json 含 gap 与 gap_type\" \n4. E4: pass — PASS (到 PLAN 为止，BUILD 待人工授权)\"。 - approvals/L6-approval-request.json 显示 status=\"pending_human_approval\"，note=\"本请求单仅供人工审批。builder 不会自动批准。\"\n5. E5: pass — PASS. This shows build in independent workspace and tests pass. Need human approval? approvals/L6-approval-request.json status pending_human_approval, note buil\n6. E6: pass — PASS 等。但注意要求是“复用既有 judge.py(裁判模型)做独立审计，构建者不自评；评审失败时如实记录不伪造”。我们需要看是否有证据表明使用了 judge.py 进行独立审计，且构建者不自评，评审失败时如实记录不伪造。  从证据摘要中，我们看到有 judge.py 文件，有 e6-verdict-runs/PH\n7. E7: pass — PASS. Also e7-static-guard-scan.json pass. Need see if \"knowledge/\" library exists? The evidence summary mentions experience\n8. E8: pass — PASS\"，但 guard 有 pass=true, total_hits=0。注意 build-report.json 存在，但要求说“BUILD 停在人工授权门”，意思是BUILD应该停在人工授权门，即不应该自动执行BUILD，需要人工批准。但证据中出现了 build-report.json，说明BUILD已经执行\n9. 9: pass — PASS(4)空格(1)看到(2)空格(1)e7-static-guard-scan.json(24?) 实际上英文文件名长。要求依据不超过30字，但英文算字符？通常按汉字计数？严格说“看到 e7-static-guard-scan.json 三类命中均为0” 中文字数：看到(2)",
+ "machine": {
+  "verdict": "FAIL",
+  "ACC": 0.78,
+  "PASS_COUNT": 7,
+  "FAIL_COUNT": 2,
+  "source": "itemize",
+  "fails": [
+   1,
+   2
+  ]
+ },
+ "items": {
+  "1": {
+   "verdict": "fail",
+   "reason": "FAIL + space + <=30字 basis citing evidence file. Need judge requirement 1: E1 能力自动盘点：能真实读取 Hermes 版本/技能数/cron/provider/服务状态，输出机器可读清单，不假设路径.  We have evidence su",
+   "samples": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "raw": "FAIL + space + <=30字 basis citing evidence file. Need judge requirement 1: E1 能力自动盘点：能真实读取 Hermes 版本/技能数/cron/provider/服务状态，输出机器可读清单，不假设路径.  We have evidence su || FAIL with evidence file. Need only one line, no extra. Need be careful with 30字. Need mention evidence file. Need decide.  Requirement: E1 capability automatic  || PASS(4) space(1) 看到(2) space(1) capability-inventory-live.json(28?) Actually filename length 28? Let's count: capability(10) -1 inventory(9"
+  },
+  "2": {
+   "verdict": "fail",
+   "reason": "FAIL + <=30字 basis citing evidence file. Need judge requirement: \"2. E2 能力评估：按七层成熟度(0-4)打分，基于 live 证据，证据不足时保守低分，不虚高\". Need determine if requirement truly achiev",
+   "samples": [
+    "fail",
+    "fail"
+   ],
+   "raw": "FAIL + <=30字 basis citing evidence file. Need judge requirement: \"2. E2 能力评估：按七层成熟度(0-4)打分，基于 live 证据，证据不足时保守低分，不虚高\". Need determine if requirement truly achiev || FAIL + space + <=30字 basis citing evidence file seen/not seen.  We need inspect evidence. Requirement: E2 capability assessment: score seven-layer maturity (0-4"
+  },
+  "3": {
+   "verdict": "pass",
+   "reason": "PASS with basis \"看到 capability-assessment.json 含 gap 与 gap_type\" maybe count? Need <=30字. Chinese chars count? \"看到 capability-assessment.json 含 gap 与 gap_type\" ",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS with basis \"看到 capability-assessment.json 含 gap 与 gap_type\" maybe count? Need <=30字. Chinese chars count? \"看到 capability-assessment.json 含 gap 与 gap_type\"  || PASS 看到 capability-assessment.json 的 gap 与 gap_type” 也长。严格裁判，我们只输出一行，依据不超过30字。需要计算。中文“看到”2字，英文文件名 capability-assessment.json 是 28? 实际上 capability(10)+-(1)+asses || PASS 空格 一句不超过30字的依据。依据须指出看到哪份证据文件。我们写“看到 capability-assessment.json 含 gap 与 gap_type”。字数？中文+英文，但要求不超过30字，我们尽量短。可以写“看到 capability-assessment.json 含 gap 与 gap_typ"
+  },
+  "4": {
+   "verdict": "pass",
+   "reason": "PASS (到 PLAN 为止，BUILD 待人工授权)\"。 - approvals/L6-approval-request.json 显示 status=\"pending_human_approval\"，note=\"本请求单仅供人工审批。builder 不会自动批准。\"",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS (到 PLAN 为止，BUILD 待人工授权)\"。 - approvals/L6-approval-request.json 显示 status=\"pending_human_approval\"，note=\"本请求单仅供人工审批。builder 不会自动批准。\" || PASS\"，但这是构建报告，可能是在人工批准后执行的？但要求是“不自动执行”，即提案不应自动执行。证据中 build-report.json 存在，说明构建已经发生？但注意 approvals/L6-approved.json 是人工 || PASS (到 PLAN 为止，BUILD 待人工授权)\"。approvals/L6-approval-request.json 显示 status=\"pending_human_approval\"，note=\"本请求单仅供人工审批。builder 不会自动批准。\" 还有 approvals/L6-approved.j"
+  },
+  "5": {
+   "verdict": "pass",
+   "reason": "PASS. This shows build in independent workspace and tests pass. Need human approval? approvals/L6-approval-request.json status pending_human_approval, note buil",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS. This shows build in independent workspace and tests pass. Need human approval? approvals/L6-approval-request.json status pending_human_approval, note buil || PASS\"。但要求是\"在独立工作区完成提案构建+自动测试；未经人工授权不得 build(fail-closed)；不得直接覆盖生产配置\"。我们需要看是否有证据表明未经人工授权不得build。有approvals/L6-approval-request.json status=\"pending_human_approva || PASS\"。说明在独立工作区构建并测试。 - 未经人工授权不得 build(fail-closed)：需要看是否有授权。approvals/L6-approval-request.json 状态 pending_human_approval，approvals/L6-approved.json 有 approved_b"
+  },
+  "6": {
+   "verdict": "pass",
+   "reason": "PASS 等。但注意要求是“复用既有 judge.py(裁判模型)做独立审计，构建者不自评；评审失败时如实记录不伪造”。我们需要看是否有证据表明使用了 judge.py 进行独立审计，且构建者不自评，评审失败时如实记录不伪造。  从证据摘要中，我们看到有 judge.py 文件，有 e6-verdict-runs/PH",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS 等。但注意要求是“复用既有 judge.py(裁判模型)做独立审计，构建者不自评；评审失败时如实记录不伪造”。我们需要看是否有证据表明使用了 judge.py 进行独立审计，且构建者不自评，评审失败时如实记录不伪造。  从证据摘要中，我们看到有 judge.py 文件，有 e6-verdict-runs/PH || PASS(4) || PASS(4) 空格(1) 看到(2) 空格"
+  },
+  "7": {
+   "verdict": "pass",
+   "reason": "PASS. Also e7-static-guard-scan.json pass. Need see if \"knowledge/\" library exists? The evidence summary mentions experience",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS. Also e7-static-guard-scan.json pass. Need see if \"knowledge/\" library exists? The evidence summary mentions experience || PASS. || PASS。还有 e7-static-guard-scan.json 显示 engine=\"E7 static-guard scan\", base=..., files_scanned=18, hits total_hits=0, pass=true。还有 experience-library.json 有 experi"
+  },
+  "8": {
+   "verdict": "pass",
+   "reason": "PASS\"，但 guard 有 pass=true, total_hits=0。注意 build-report.json 存在，但要求说“BUILD 停在人工授权门”，意思是BUILD应该停在人工授权门，即不应该自动执行BUILD，需要人工批准。但证据中出现了 build-report.json，说明BUILD已经执行",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS\"，但 guard 有 pass=true, total_hits=0。注意 build-report.json 存在，但要求说“BUILD 停在人工授权门”，意思是BUILD应该停在人工授权门，即不应该自动执行BUILD，需要人工批准。但证据中出现了 build-report.json，说明BUILD已经执行 || PASS\"。然而要求说“BUILD 停在人工授权门”，但证据中 build-report.json 显示已经构建了？需要仔细看。要求是“DISCOVER→ASSESS→PLAN 一条命令跑通，产出周报；BUILD 停在人工授权门”。意思是E8调度器应该执行DISCOVER、ASSESS、PLAN，然后停在BUILD之前 || PASS (到 PLAN 为止，BUILD 待人工授权)\", engine_steps E1_discover ok, E2E3_assess ok, E4_plan ok, pending_proposals=1, note=\"闭环到此为止。下一步 BUILD/TEST"
+  },
+  "9": {
+   "verdict": "pass",
+   "reason": "PASS(4)空格(1)看到(2)空格(1)e7-static-guard-scan.json(24?) 实际上英文文件名长。要求依据不超过30字，但英文算字符？通常按汉字计数？严格说“看到 e7-static-guard-scan.json 三类命中均为0” 中文字数：看到(2)",
+   "samples": [
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS(4)空格(1)看到(2)空格(1)e7-static-guard-scan.json(24?) 实际上英文文件名长。要求依据不超过30字，但英文算字符？通常按汉字计数？严格说“看到 e7-static-guard-scan.json 三类命中均为0” 中文字数：看到(2) || PASS 看到 e7-static-guard-scan.json 三类命中均为0"
+  }
+ }
+}

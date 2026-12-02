@@ -1,0 +1,37 @@
+{
+ "engine": "E7 static-guard scan",
+ "base": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution",
+ "files_scanned": 22,
+ "file_list": [
+  "evolution/consolidator/consolidate.py",
+  "evolution/discovery/discover.py",
+  "evolution/builder/builder.py",
+  "evolution/assessment/assess.py",
+  "evolution/governance/tech_debt.py",
+  "evolution/planning/evolve_plan.py",
+  "evolution/scheduler/model_eval.py",
+  "evolution/scheduler/ops_schedule.py",
+  "evolution/scheduler/evolution_loop.py",
+  "evolution/evaluator/e7_static_guard.py",
+  "evolution/evaluator/independent_review.py",
+  "layers/L3-runtime/task-tracker.py",
+  "layers/L2-security/preflight.py",
+  "agents/qa/acceptance_gate.py",
+  "agents/reflection/reflect.py",
+  "agents/planner/validate_plan.py",
+  "agents/goals/goal_manager.py",
+  "agents/self-correction/failure_log.py",
+  "agents/orchestrator/agent_roles.py",
+  "skills/skill_lifecycle.py",
+  "knowledge/feedback_log.py",
+  "knowledge/retrieval.py"
+ ],
+ "hits": {
+  "auto_prod_config": [],
+  "auto_approve": [],
+  "delete_audit": []
+ },
+ "total_hits": 0,
+ "pass": true,
+ "note": "命中非 0 时逐条人工裁决: auto_approve 的白名单=skill_lifecycle.py 的 approve() 是人工触发 API(非自动执行); 其余类别命中=未通过 §18.3"
+}

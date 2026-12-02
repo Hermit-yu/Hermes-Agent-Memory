@@ -1,0 +1,4 @@
+model:
+  default: test-model
+providers:
+  - agnes

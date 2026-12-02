@@ -1,0 +1,24 @@
+{
+  "goals": [
+    {
+      "id": "G-001",
+      "level": "project",
+      "title": "HEF 整体: 七层+六治理+进化引擎",
+      "owner": "main",
+      "priority": "high",
+      "status": "open",
+      "created": "2026-12-02T19:50:45.574049+00:00",
+      "updated": ""
+    },
+    {
+      "id": "G-002",
+      "level": "phase",
+      "title": "Phase 4: 规划-执行-验证-交付闭环",
+      "owner": "main",
+      "priority": "normal",
+      "status": "in_progress",
+      "created": "2026-12-02T19:50:45.684762+00:00",
+      "updated": "2026-12-02T19:50:45.779667+00:00"
+    }
+  ]
+}

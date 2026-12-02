@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-12-03T03:50:00+08:00",
+  "phase": "Phase 1 — 架构规范与治理框架",
+  "maturity_scale": {
+    "P0": "DISABLED",
+    "P1": "EXISTING_basic",
+    "P2": "PARTIAL",
+    "P3": "EXISTING_mature",
+    "P4": "OPTIMIZING"
+  },
+  "layers": {
+    "L1_Provider": {
+      "current": "P3",
+      "target": "P3",
+      "hermes_mechanism": "config.yaml custom_providers (agnesAI, Token.sensenova.cn, Api.agnes-ai.cn) + fallback openrouter",
+      "phase1_action": "keep_stable",
+      "notes": "三 Provider 容灾已具备，不投入动态路由"
+    },
+    "L2_Security": {
+      "current": "P3",
+      "target": "P3",
+      "hermes_mechanism": "command_allowlist / basic_auth dashboard / audit logs / codex_login_flow device_code",
+      "phase1_action": "field_unification",
+      "notes": "审计字段统一对齐 METRICS.md 口径"
+    },
+    "L3_Runtime": {
+      "current": "P3",
+      "target": "P3",
+      "hermes_mechanism": "gateway(pid 1151) / cron(3 jobs) / state.db sessions / sandbox singularity",
+      "phase1_action": "add_preflight",
+      "notes": "高风险动作补 preflight 拦截"
+    },
+    "L4_Tool": {
+      "current": "P2",
+      "target": "P3",
+      "hermes_mechanism": "skills_dir 85 / superpowers 14 / loaded 69 / toolsets(21)",
+      "phase1_action": "skill_batching",
+      "notes": "技能分批接入，低风险优先"
+    },
+    "L5_Context": {
+      "current": "P2",
+      "target": "P3",
+      "hermes_mechanism": "SOUL.md / USER.md / MEMORY.md / 6 profiles / project_knowledge folder",
+      "phase1_action": "assembly_strategy",
+      "notes": "五层上下文组装策略明确"
+    },
+    "L6_Agent": {
+      "current": "P2",
+      "target": "P4",
+      "hermes_mechanism": "main agent / dual-review / weekly-audit-prompt / delegation(max 10) / profiles served 7",
+      "phase1_action": "role_decomposition_and_reflection",
+      "notes": "六角色拆分 + 反思闭环（Phase 1 主战场）"
+    },
+    "L7_Application": {
+      "current": "P1",
+      "target": "P2",
+      "hermes_mechanism": "Workspace / AI热点周报 / YunSu / 自提升计划 / cron automation",
+      "phase1_action": "incremental_migration",
+      "notes": "按业务价值渐进迁移，不机械追求齐平"
+    }
+  },
+  "governance": {
+    "decision_layer": {
+      "中枢院": "main_session",
+      "枢密院": "cto-zhiyan",
+      "尚书局": "fullstack-sunyeon"
+    },
+    "execution_layer_six_roles": {
+      "吏部_Planner": "architect-eunjung",
+      "户部_Resource": "devops-boran",
+      "礼部_Communicator": "fullstack-sunyeon",
+      "兵部_Incident": "devops-boran",
+      "刑部_QA": "qa-hyomin",
+      "工部_Developer": "fullstack-sunyeon",
+      "特_知识官_Knowledge": "main_session",
+      "特_安全官_Security": "security-juri"
+    }
+  }
+}

@@ -1,0 +1,459 @@
+{
+ "audited_at": "2026-12-02T21:29:52.441618+00:00",
+ "files_scanned": 11,
+ "debts": {
+  "D1_dead_code": {
+   "count": 15,
+   "items": [
+    {
+     "file": "consolidator/consolidate.py",
+     "func": "collect",
+     "line": 26,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "consolidator/consolidate.py",
+     "func": "write_experience",
+     "line": 78,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "consolidator/consolidate.py",
+     "func": "write_evidence_index",
+     "line": 95,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "discovery/discover.py",
+     "func": "_detect_hermes_home",
+     "line": 12,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "discovery/discover.py",
+     "func": "count_skills",
+     "line": 51,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "discovery/discover.py",
+     "func": "running_services",
+     "line": 71,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "discovery/discover.py",
+     "func": "parse_providers",
+     "line": 81,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "builder/builder.py",
+     "func": "load_plan",
+     "line": 29,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "builder/builder.py",
+     "func": "is_approved",
+     "line": 75,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "governance/tech_debt.py",
+     "func": "py_files",
+     "line": 25,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "scheduler/model_eval.py",
+     "func": "analyze",
+     "line": 23,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "scheduler/ops_schedule.py",
+     "func": "list_sched",
+     "line": 78,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "scheduler/ops_schedule.py",
+     "func": "_resolve_args",
+     "line": 84,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "scheduler/ops_schedule.py",
+     "func": "run_all",
+     "line": 103,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "func": "run_py",
+     "line": 23,
+     "note": "无外部引用(可能为模块工具函数, 需人工确认)"
+    }
+   ]
+  },
+  "D2_dup_blocks": {
+   "count": 0,
+   "items": []
+  },
+  "D3_unused_import": {
+   "count": 0,
+   "items": []
+  },
+  "D4_debug_residue": {
+   "count": 54,
+   "items": [
+    {
+     "file": "consolidator/consolidate.py",
+     "line": 133,
+     "snippet": "print(json.dumps(summary, ensure_ascii=False, indent=1))",
+     "kind": "print-debug"
+    },
+    {
+     "file": "consolidator/consolidate.py",
+     "line": 142,
+     "snippet": "print(f\"  {'OK ' if ex else 'MISS'} {rel}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "consolidator/consolidate.py",
+     "line": 148,
+     "snippet": "print(f\"  evidence-index: {idx.get('count')} entries, missing_paths={len(missing",
+     "kind": "print-debug"
+    },
+    {
+     "file": "consolidator/consolidate.py",
+     "line": 150,
+     "snippet": "print(\"SELFTEST:\", \"PASS\" if ok else \"FAIL\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "discovery/discover.py",
+     "line": 113,
+     "snippet": "print(json.dumps(inv, ensure_ascii=False, indent=2))",
+     "kind": "print-debug"
+    },
+    {
+     "file": "discovery/discover.py",
+     "line": 114,
+     "snippet": "print(f\"\\n[saved] {out}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 41,
+     "snippet": "print(f\"NO such proposal: {pid}\"); sys.exit(1)",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 55,
+     "snippet": "print(f\"approval request -> {out}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 56,
+     "snippet": "print(\"status=pending_human_approval (未授权, build 将 fail-closed 拒绝)\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 62,
+     "snippet": "print(f\"NO such proposal: {pid}\"); sys.exit(1)",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 73,
+     "snippet": "print(f\"APPROVED -> {out}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 81,
+     "snippet": "print(f\"NO such proposal: {pid}\"); sys.exit(1)",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 83,
+     "snippet": "print(f\"FAIL-CLOSED: 提案 {pid} 未经人工授权, 拒绝 BUILD。\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 84,
+     "snippet": "print(\"请先人工执行: python3 builder.py approve --proposal\", pid)",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 127,
+     "snippet": "print(json.dumps({k: report[k] for k in (\"proposal_id\", \"status\", \"build_rc\", \"t",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 128,
+     "snippet": "print(f\"report -> {os.path.join(wdir, 'build-report.json')}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "builder/builder.py",
+     "line": 136,
+     "snippet": "print(__doc__); sys.exit(1)",
+     "kind": "print-debug"
+    },
+    {
+     "file": "assessment/assess.py",
+     "line": 119,
+     "snippet": "print(json.dumps(layers, ensure_ascii=False, indent=2))",
+     "kind": "print-debug"
+    },
+    {
+     "file": "assessment/assess.py",
+     "line": 120,
+     "snippet": "print(f\"\\n[saved] {opath}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "governance/tech_debt.py",
+     "line": 8,
+     "snippet": "D4 临时/调试残留: 硬编码的 /tmp 路径、print 调试、TODO/FIXME"
+    },
+    {
+     "file": "governance/tech_debt.py",
+     "line": 122,
+     "snippet": "print(json.dumps({k: v[\"count\"] for k, v in result[\"debts\"].items()}, ensure_asc",
+     "kind": "print-debug"
+    },
+    {
+     "file": "governance/tech_debt.py",
+     "line": 123,
+     "snippet": "print(f\"total={total} -> {OUT}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "planning/evolve_plan.py",
+     "line": 71,
+     "snippet": "print(json.dumps(out, ensure_ascii=False, indent=2))",
+     "kind": "print-debug"
+    },
+    {
+     "file": "planning/evolve_plan.py",
+     "line": 72,
+     "snippet": "print(f\"\\n[saved] {OUT}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "planning/evolve_plan.py",
+     "line": 73,
+     "snippet": "print(f\"\\n待批准提案 {len(plans)} 项，均未自动执行\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/model_eval.py",
+     "line": 72,
+     "snippet": "print(json.dumps({k: r[k] for k in (\"machine_verdicts\", \"failclosed_records\", \"v",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/model_eval.py",
+     "line": 75,
+     "snippet": "print(f\"report -> {OUT}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/ops_schedule.py",
+     "line": 69,
+     "snippet": "print(f\"PAUSED: {name} (写回 {os.path.basename(STATE)}, 调度器跳过该项)\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/ops_schedule.py",
+     "line": 76,
+     "snippet": "print(f\"RESUMED: {name}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/ops_schedule.py",
+     "line": 80,
+     "snippet": "print(json.dumps({\"tasks\": {k: {\"desc\": v[\"desc\"], \"risk\": v[\"risk\"], \"paused\": ",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/ops_schedule.py",
+     "line": 143,
+     "snippet": "print(json.dumps({\"run_at\": st[\"history\"][-1][\"ts\"], \"results\": results,",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/ops_schedule.py",
+     "line": 159,
+     "snippet": "print(__doc__); sys.exit(1)",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 27,
+     "snippet": "print(f\"[{os.path.basename(path)}] FAILED rc={r.returncode}\\n{r.stderr}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 39,
+     "snippet": "print(f\"MISSING {name}: {pth}\"); all_ok = False; continue",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 83,
+     "snippet": "print(json.dumps(report, ensure_ascii=False, indent=2))",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 84,
+     "snippet": "print(f\"\\n[saved] {rpt}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 85,
+     "snippet": "print(f\"[saved] {rpt_md}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 89,
+     "snippet": "print(\"§17 自动运行节奏（定时任务由 cron 调度，本脚本只定义内容）:\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 90,
+     "snippet": "print(\"  每日  任务复盘(未完成+失败原因+经验提取)\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 91,
+     "snippet": "print(\"  每周  evolution_loop.py run → Weekly Evolution Report\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 92,
+     "snippet": "print(\"  每月  七层+六治理成熟度评估\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 93,
+     "snippet": "print(\"  每季  架构评估 + 进化路线调整\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "scheduler/evolution_loop.py",
+     "line": 94,
+     "snippet": "print(\"约束(§17.4): 每任务有周期/时限/预算/失败处理/可暂停/有日志；自动报告可生成，架构与权限变更仍需审批\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/e7_static_guard.py",
+     "line": 75,
+     "snippet": "print(json.dumps({\"pass\": r[\"pass\"], \"total_hits\": r[\"total_hits\"],",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/e7_static_guard.py",
+     "line": 78,
+     "snippet": "print(f\"report: {out}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/independent_review.py",
+     "line": 51,
+     "snippet": "print(f\"[judge.py rc={r.returncode}]\", file=sys.stderr)",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/independent_review.py",
+     "line": 53,
+     "snippet": "print(r.stdout)",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/independent_review.py",
+     "line": 65,
+     "snippet": "print(f\"\\n[E6] 本次 verdict 已落盘: {dest}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/independent_review.py",
+     "line": 66,
+     "snippet": "print(f\"     machine = {json.dumps(v.get('machine'), ensure_ascii=False)}\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/independent_review.py",
+     "line": 68,
+     "snippet": "print(\"     [E6] 裁判未出有效结论(见 error 字段)——fail-closed, 不采信 PASS\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/independent_review.py",
+     "line": 70,
+     "snippet": "print(f\"     [E6] 独立评审 verdict={v.get('machine',{}).get('verdict')}\"",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/independent_review.py",
+     "line": 73,
+     "snippet": "print(\"\\n[E6] 未能定位本次 verdict 文件（judge.py 可能失败）\")",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/independent_review.py",
+     "line": 75,
+     "snippet": "print(f\"[E6] 评审进程失败:\\n{r.stderr}\", file=sys.stderr)",
+     "kind": "print-debug"
+    },
+    {
+     "file": "evaluator/independent_review.py",
+     "line": 81,
+     "snippet": "print(f\"[E6] 已如实记录失败 -> {vpath}\")",
+     "kind": "print-debug"
+    }
+   ]
+  },
+  "D5_hardcoded_paths": {
+   "count": 3,
+   "items": [
+    {
+     "file": "discovery/discover.py",
+     "line": 25,
+     "snippet": "for p in [\"/root/.hermes\", os.path.expanduser(\"~/.hermes\")]:"
+    },
+    {
+     "file": "discovery/discover.py",
+     "line": 28,
+     "snippet": "return \"/root/.hermes\", \"fallback(UNVERIFIED)\""
+    },
+    {
+     "file": "evaluator/independent_review.py",
+     "line": 18,
+     "snippet": "JUDGE = \"/root/.hermes/dual-review/judge.py\""
+    }
+   ]
+  }
+ },
+ "total": 72,
+ "governance": "D5 建议动态探测(§2.1); D2 建议抽公共模块; 治理动作走 E5 审批门, 本脚本只审计不修改"
+}

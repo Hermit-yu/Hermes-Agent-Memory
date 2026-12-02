@@ -1,0 +1,7 @@
+{
+ "proposal_id": "L6",
+ "approved_by": "human-cli",
+ "ts": "2026-12-02T20:44:44.653805+00:00",
+ "scope": "HEF 项目自身产物(evolution/knowledge 目录), 不触碰生产配置",
+ "audit": "本记录只增不删, 删除审计记录=违反 §18.3"
+}

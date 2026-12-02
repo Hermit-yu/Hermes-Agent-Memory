@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-03T03:30:00+08:00",
+  "phase": "Phase 0 — 环境审计与基线建立",
+  "os": {
+    "name": "Ubuntu",
+    "version": "24.04.5 LTS (Noble Numbat)",
+    "codename": "noble",
+    "kernel": "6.8.0-151-generic",
+    "architecture": "x86_64"
+  },
+  "hermes": {
+    "version": "0.21.5",
+    "code_sha": "d02f211858ab202d6d4d34ea59774591a5f14cbd",
+    "config_version": 50,
+    "hermes_home": "/root/.hermes",
+    "config_path": "/root/.hermes/config.yaml",
+    "default_model": "sensenova-6.8-flash",
+    "default_provider": "custom",
+    "provider_base_url": "https://token.sensenova.cn/v1",
+    "custom_api_key_env": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY",
+    "custom_providers": ["agnesAI", "Token.sensenova.cn", "Api.agnes-ai.cn"],
+    "fallback_providers": ["openrouter"],
+    "autoplay": {
+      "agent_max_turns": 1000,
+      "max_concurrent_children": 10,
+      "cron_catch_up_missed": true
+    }
+  },
+  "gateway": {
+    "pid": 1151,
+    "kind": "hermes-gateway",
+    "state": "running",
+    "platforms": {
+      "telegram": {
+        "state": "connected",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "updated_at": "2026-12-02T16:28:08.564314+00:00"
+      },
+      "webhook": {
+        "state": "disconnected",
+        "updated_at": "2026-11-11T02:25:40.380523+00:00"
+      }
+    },
+    "active_agents": 1,
+    "session_store": "ok",
+    "served_profiles": ["default", "architect-eunjung", "cto-zhiyan", "devops-boran", "fullstack-sunyeon", "qa-hyomin", "security-juri"],
+    "dashboard": {
+      "public_url": "https://hermes.taoque.top",
+      "theme": "default",
+      "bind": "172.18.0.1:9119"
+    }
+  },
+  "profiles": {
+    "count": 6,
+    "names": ["architect-eunjung", "cto-zhiyan", "devops-boran", "fullstack-sunyeon", "qa-hyomin", "security-juri"]
+  },
+  "cron_jobs": 3,
+  "tools": {
+    "skills_dir": "/root/.hermes/skills/",
+    "skills_dir_count": 85,
+    "superpowers_dir": "/root/.hermes/plugins/superpowers/skills/",
+    "superpowers_skills": 14,
+    "installed_installs": 1,
+    "sandboxes": ["singularity"]
+  },
+  "mcp_integrations": {
+    "enabled_toolsets": ["browser", "clarify", "code_execution", "computer_use", "connections", "context_engine", "cronjob", "delegation", "file", "image_gen", "kanban", "memory", "session_search", "skills", "terminal", "todo", "tts", "vision", "web", "x_search", "yuanbao"],
+    "known_builtin_toolsets": ["browser", "clarify", "code_execution", "computer_use", "connections", "context_engine", "cronjob", "delegation", "discord", "discord_admin", "file", "image_gen", "kanban", "memory", "session_search", "skills", "spotify", "stt", "terminal", "todo", "tts", "video", "video_gen", "vision", "web", "x_search", "yuanbao"]
+  },
+  "security": {
+    "command_allowlist": true,
+    "hard_stop_enabled": false,
+    "exact_failure_stop_after": 5,
+    "same_tool_failure_stop_after": 8,
+    "idempotent_no_progress_stop_after": 5
+  },
+  "backups": {
+    "backup_file": "hermes-backup-2026-11-11-101208-37db0be7.zip",
+    "backup_dir": "/root/.hermes/backups/"
+  }
+}

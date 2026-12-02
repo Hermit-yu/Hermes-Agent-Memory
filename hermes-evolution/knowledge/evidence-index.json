@@ -1,0 +1,206 @@
+{
+ "index_generated_at": "2026-12-02T21:29:52.130295+00:00",
+ "count": 40,
+ "evidence": [
+  {
+   "kind": "build",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/workspaces/L6/build-report.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-041353.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-041859.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042228.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042631.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042631.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042946.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042946.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043214.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043402.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043402.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043546.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043546.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043921.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043921.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044108.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044108.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044206.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044543.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044703.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044703.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044739.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044836.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044836.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044920.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044920.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045026.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045144.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045525.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045525.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045540.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045540.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-050034.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-050616.json",
+   "exists": true
+  },
+  {
+   "kind": "failure",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-050616.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-051521.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-052134.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-052503.json",
+   "exists": true
+  },
+  {
+   "kind": "proposal",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/planning/evolve-plan.json",
+   "exists": true
+  },
+  {
+   "kind": "capability_snapshot",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/assessment/capability-assessment.json",
+   "exists": true
+  }
+ ]
+}

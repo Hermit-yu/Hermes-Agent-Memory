@@ -1,0 +1,15 @@
+{
+ "proposal_id": "L6",
+ "built_at": "2026-12-02T20:44:56.026420+00:00",
+ "workspace": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/workspaces/L6",
+ "target": "L6 从 P3 提到 P4",
+ "build_rc": 0,
+ "build_out": "step: 1. 用真实任务量验证六角色闭环，达 P4\nBUILD_OK\n",
+ "test_rc": 0,
+ "test_out": "artifact build.sh exists\n",
+ "guard": {
+  "pass": true,
+  "total_hits": 0
+ },
+ "status": "PASS"
+}

@@ -1,0 +1,1366 @@
+{
+ "schema_version": 1,
+ "updated_at": "2026-12-03",
+ "experiences": [
+  {
+   "id": "EXP-001",
+   "topic": "清理主机凭据文件",
+   "lesson": "先查近 7 天登录日志，用成功记录里的 key 指纹对齐，确认每条要删的记录是否仍被实际使用",
+   "type": "failure",
+   "event": "按注释删掉标注 yuntong-mgr 的记录，实际是哥哥家用在用的 key，导致连不上机器",
+   "recovery": "凭拆除记录里的完整 base64 按指纹 0DCZoMja 双向校验后恢复",
+   "applicable_when": "删除/清理 SSH 凭据、authorized_keys、.bak 文件",
+   "not_applicable_when": "凭据文件刚创建且无任何登录记录",
+   "source": "MEMORY 事故教训 2026-10-23"
+  },
+  {
+   "id": "EXP-002",
+   "topic": "ufw 防火墙规则变更",
+   "lesson": "改完必须当场 canary 验证（发包探测），未验证=未生效",
+   "type": "failure",
+   "event": "两次翻车：139 误全拒 / 167 的 enable 被管道吞掉未生效",
+   "applicable_when": "ufw/iptables/nftables 任何规则变更、enable/disable",
+   "not_applicable_when": "纯查询操作（ufw status）",
+   "source": "MEMORY 139.28.232.33 hysteria2 条目"
+  },
+  {
+   "id": "EXP-003",
+   "topic": "网络调优 A/B 测试",
+   "lesson": "先基线，逐项 A/B 可回滚，禁重启；已合理的参数输出 Level 0 不改",
+   "type": "success",
+   "event": "YunSu autotune 闭环：基准→应用→重测→回退>30% 自动回滚；45 客户端实测 +19%",
+   "applicable_when": "sysctl/网卡/拥塞控制类调优",
+   "not_applicable_when": "一次性脚本任务",
+   "source": "MEMORY 网络优化项目交付标准 2026-11-01"
+  },
+  {
+   "id": "EXP-004",
+   "topic": "sing-box 1.14 配置坑",
+   "lesson": "hyst2 inbound 只认 up_mbps/down_mbps（写 gbps 会 FATAL）；raw_inbound 不存在；DNS server 条目禁写 strategy；配 DNS 后 dial 出站必须显式 domain_resolver",
+   "type": "failure",
+   "event": "误写 up_gbps/down_gbps 导致 restart 连续失败，已删字段并留备份",
+   "applicable_when": "sing-box ≥1.14 hyst2/hy2 配置编写",
+   "not_applicable_when": "独立版 Hysteria2（YAML 语法可写 gbps）",
+   "source": "MEMORY 139隧道服务端条目"
+  },
+  {
+   "id": "EXP-005",
+   "topic": "成品类交付",
+   "lesson": "交付前多轮自审+迭代（抽帧/全量对账），修完复验；自行获取的素材须核实版权并署名；成品与参考素材同目录区别命名",
+   "type": "success",
+   "event": "2026-10-26 视频任务确立的质量门，跨任务适用",
+   "applicable_when": "视频/报告/PPT 等成品交付",
+   "not_applicable_when": "纯只读分析任务",
+   "source": "MEMORY 交付质量门 2026-10-26"
+  },
+  {
+   "id": "EXP-006",
+   "topic": "终端 heredoc 注入测试数据",
+   "lesson": "在 terminal 工具里用 python heredoc 写文件/追加日志容易因工作目录指针异常（如指向已删除的 /opt/OrangeCatPanel）整体 126；改用独立脚本文件 + workdir 参数执行",
+   "type": "failure",
+   "event": "Phase 2 注入审计测试记录时 heredoc 触发 126，改用 workdir 指定目录成功",
+   "applicable_when": "terminal 内执行多行 Python 时",
+   "not_applicable_when": "单行命令",
+   "source": "本次 HEF 执行记录 2026-12-03"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.909452+00:00",
+   "kind": "build",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/workspaces/L6/build-report.json",
+   "proposal": "L6",
+   "status": "PASS",
+   "build_rc": 0,
+   "test_rc": 0,
+   "guard": {
+    "pass": true,
+    "total_hits": 0
+   }
+  },
+  {
+   "ts": "2026-12-02T20:45:28.910230+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-041353.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T20:45:28.910426+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-041859.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T20:45:28.910593+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042228.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T20:45:28.910752+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042631.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T20:45:28.910956+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042946.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 1,
+   "FAIL_COUNT": 6,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911164+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043214.json",
+   "verdict": null,
+   "PASS_COUNT": 6,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911302+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043402.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911401+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043546.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911522+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043921.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 5,
+   "FAIL_COUNT": 2,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911651+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044108.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 6,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911742+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044206.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 7,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911838+00:00",
+   "kind": "proposal",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/planning/evolve-plan.json",
+   "layer": "L6",
+   "goal": "L6 从 P3 提到 P4",
+   "status": "planned",
+   "rollback_plan": "删 hermes-evolution 下对应产物即可，无生产影响"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911964+00:00",
+   "kind": "capability_snapshot",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/assessment/capability-assessment.json",
+   "L1": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L2": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L3": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L4": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L5": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L6": {
+    "cur": 3,
+    "tgt": 4,
+    "gap": 1
+   },
+   "L7": {
+    "cur": 2,
+    "tgt": 2,
+    "gap": 0
+   }
+  },
+  {
+   "ts": "2026-12-02T20:48:30.715854+00:00",
+   "kind": "build",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/workspaces/L6/build-report.json",
+   "proposal": "L6",
+   "status": "PASS",
+   "build_rc": 0,
+   "test_rc": 0,
+   "guard": {
+    "pass": true,
+    "total_hits": 0
+   }
+  },
+  {
+   "ts": "2026-12-02T20:48:30.716398+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-041353.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T20:48:30.716561+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-041859.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T20:48:30.716747+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042228.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T20:48:30.716875+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042631.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717036+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042946.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 1,
+   "FAIL_COUNT": 6,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717219+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043214.json",
+   "verdict": null,
+   "PASS_COUNT": 6,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717320+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043402.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717436+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043546.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717565+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043921.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 5,
+   "FAIL_COUNT": 2,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717674+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044108.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 6,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717820+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044206.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 7,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717941+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044543.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.718046+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044703.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 8,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.718171+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044739.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.718267+00:00",
+   "kind": "proposal",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/planning/evolve-plan.json",
+   "layer": "L6",
+   "goal": "L6 从 P3 提到 P4",
+   "status": "planned",
+   "rollback_plan": "删 hermes-evolution 下对应产物即可，无生产影响"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.718398+00:00",
+   "kind": "capability_snapshot",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/assessment/capability-assessment.json",
+   "L1": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L2": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L3": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L4": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L5": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L6": {
+    "cur": 3,
+    "tgt": 4,
+    "gap": 1
+   },
+   "L7": {
+    "cur": 2,
+    "tgt": 2,
+    "gap": 0
+   }
+  },
+  {
+   "ts": "2026-12-02T21:28:57.446622+00:00",
+   "kind": "build",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/workspaces/L6/build-report.json",
+   "proposal": "L6",
+   "status": "PASS",
+   "build_rc": 0,
+   "test_rc": 0,
+   "guard": {
+    "pass": true,
+    "total_hits": 0
+   }
+  },
+  {
+   "ts": "2026-12-02T21:28:57.447108+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-041353.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T21:28:57.447334+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-041859.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T21:28:57.447604+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042228.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T21:28:57.447789+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042631.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T21:28:57.447951+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042946.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 1,
+   "FAIL_COUNT": 6,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448122+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043214.json",
+   "verdict": null,
+   "PASS_COUNT": 6,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448239+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043402.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448373+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043546.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448548+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043921.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 5,
+   "FAIL_COUNT": 2,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448662+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044108.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 6,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448782+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044206.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 7,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448921+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044543.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449038+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044703.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 8,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449158+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044739.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449289+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044836.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 8,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449412+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044920.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 8,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449570+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045026.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449660+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045144.json",
+   "verdict": null,
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 9,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449825+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045525.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 7,
+   "FAIL_COUNT": 2,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449977+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045540.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 8,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.450146+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-050034.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.450306+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-050616.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 5,
+   "FAIL_COUNT": 4,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.450472+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-051521.json",
+   "verdict": null,
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.450623+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-052134.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.450727+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-052503.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.450837+00:00",
+   "kind": "proposal",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/planning/evolve-plan.json",
+   "layer": "L6",
+   "goal": "L6 从 P3 提到 P4",
+   "status": "planned",
+   "rollback_plan": "删 hermes-evolution 下对应产物即可，无生产影响"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.450977+00:00",
+   "kind": "capability_snapshot",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/assessment/capability-assessment.json",
+   "L1": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L2": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L3": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L4": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L5": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L6": {
+    "cur": 3,
+    "tgt": 4,
+    "gap": 1
+   },
+   "L7": {
+    "cur": 2,
+    "tgt": 2,
+    "gap": 0
+   }
+  },
+  {
+   "ts": "2026-12-02T21:29:52.121314+00:00",
+   "kind": "build",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/workspaces/L6/build-report.json",
+   "proposal": "L6",
+   "status": "PASS",
+   "build_rc": 0,
+   "test_rc": 0,
+   "guard": {
+    "pass": true,
+    "total_hits": 0
+   }
+  },
+  {
+   "ts": "2026-12-02T21:29:52.121921+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-041353.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T21:29:52.122098+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-041859.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T21:29:52.122289+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042228.json",
+   "verdict": null,
+   "PASS_COUNT": null,
+   "FAIL_COUNT": null,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T21:29:52.122424+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042631.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": null
+  },
+  {
+   "ts": "2026-12-02T21:29:52.122672+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042946.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 1,
+   "FAIL_COUNT": 6,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.122936+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043214.json",
+   "verdict": null,
+   "PASS_COUNT": 6,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.123060+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043402.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.123207+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043546.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 4,
+   "FAIL_COUNT": 3,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.123387+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043921.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 5,
+   "FAIL_COUNT": 2,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.123578+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044108.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 6,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.123777+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044206.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 7,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.124029+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044543.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.124173+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044703.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 8,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.124339+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044739.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.124534+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044836.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 8,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.124687+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044920.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 8,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.124809+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045026.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.124913+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045144.json",
+   "verdict": null,
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 9,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.125073+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045525.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 7,
+   "FAIL_COUNT": 2,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.125272+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045540.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 8,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.125477+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-050034.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.125654+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-050616.json",
+   "verdict": "FAIL",
+   "PASS_COUNT": 5,
+   "FAIL_COUNT": 4,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.125775+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-051521.json",
+   "verdict": null,
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 1,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.125877+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-052134.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.125984+00:00",
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-052503.json",
+   "verdict": "PASS",
+   "PASS_COUNT": 9,
+   "FAIL_COUNT": 0,
+   "source_judge": "itemize"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.126094+00:00",
+   "kind": "proposal",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/planning/evolve-plan.json",
+   "layer": "L6",
+   "goal": "L6 从 P3 提到 P4",
+   "status": "planned",
+   "rollback_plan": "删 hermes-evolution 下对应产物即可，无生产影响"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.126265+00:00",
+   "kind": "capability_snapshot",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/assessment/capability-assessment.json",
+   "L1": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L2": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L3": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L4": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L5": {
+    "cur": 3,
+    "tgt": 3,
+    "gap": 0
+   },
+   "L6": {
+    "cur": 3,
+    "tgt": 4,
+    "gap": 1
+   },
+   "L7": {
+    "cur": 2,
+    "tgt": 2,
+    "gap": 0
+   }
+  }
+ ],
+ "failures": [
+  {
+   "ts": "2026-12-02T20:45:28.910763+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042631.json",
+   "kind": "review_fail",
+   "fails": null,
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.910965+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042946.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911309+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043402.json",
+   "kind": "review_fail",
+   "fails": [
+    2,
+    4,
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911406+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043546.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    5,
+    6
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911527+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043921.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:45:28.911657+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044108.json",
+   "kind": "review_fail",
+   "fails": [
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.716882+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042631.json",
+   "kind": "review_fail",
+   "fails": null,
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717042+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042946.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717327+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043402.json",
+   "kind": "review_fail",
+   "fails": [
+    2,
+    4,
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717442+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043546.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    5,
+    6
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717571+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043921.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.717681+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044108.json",
+   "kind": "review_fail",
+   "fails": [
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T20:48:30.718052+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044703.json",
+   "kind": "review_fail",
+   "fails": [
+    7
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.447798+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042631.json",
+   "kind": "review_fail",
+   "fails": null,
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.447957+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042946.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448246+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043402.json",
+   "kind": "review_fail",
+   "fails": [
+    2,
+    4,
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448381+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043546.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    5,
+    6
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448554+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043921.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.448667+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044108.json",
+   "kind": "review_fail",
+   "fails": [
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449044+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044703.json",
+   "kind": "review_fail",
+   "fails": [
+    7
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449295+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044836.json",
+   "kind": "review_fail",
+   "fails": [
+    6
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449418+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044920.json",
+   "kind": "review_fail",
+   "fails": [
+    2
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449832+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045525.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    2
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.449983+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045540.json",
+   "kind": "review_fail",
+   "fails": [
+    2
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:28:57.450313+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-050616.json",
+   "kind": "review_fail",
+   "fails": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.122434+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042631.json",
+   "kind": "review_fail",
+   "fails": null,
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.122684+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-042946.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.123067+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043402.json",
+   "kind": "review_fail",
+   "fails": [
+    2,
+    4,
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.123216+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043546.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    5,
+    6
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.123396+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-043921.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.123588+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044108.json",
+   "kind": "review_fail",
+   "fails": [
+    5
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.124180+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044703.json",
+   "kind": "review_fail",
+   "fails": [
+    7
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.124542+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044836.json",
+   "kind": "review_fail",
+   "fails": [
+    6
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.124694+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-044920.json",
+   "kind": "review_fail",
+   "fails": [
+    2
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.125080+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045525.json",
+   "kind": "review_fail",
+   "fails": [
+    1,
+    2
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.125279+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-045540.json",
+   "kind": "review_fail",
+   "fails": [
+    2
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  },
+  {
+   "ts": "2026-12-02T21:29:52.125661+00:00",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-050616.json",
+   "kind": "review_fail",
+   "fails": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "note": "独立评审判定未全通过, 保留 FAIL 原因供改进"
+  }
+ ],
+ "consolidated_at": "2026-12-02T20:45:28.912136+00:00"
+}

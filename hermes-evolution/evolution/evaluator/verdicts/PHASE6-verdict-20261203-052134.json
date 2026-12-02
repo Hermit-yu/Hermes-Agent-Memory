@@ -1,0 +1,105 @@
+{
+ "ts": "20261203-052134",
+ "judge": "sensenova-6.8-flash-lite",
+ "answer": "1. E1: pass — PASS\n2. E2: pass — PASS\n3. E3: pass — PASS\n4. E4: pass — PASS\n5. E5: pass — PASS\n6. E6: pass — PASS\n7. E7: pass — PASS\n8. E8: pass — PASS (到 PLAN 为止，BUILD 待人工授权)\"，这似乎表明在生成周报时 BUILD 尚未执行，但之后执行了。然而要求是 \"BUILD 停在人工授权门\"，可能意味着 BUILD 不应自动执行，而应等待人工批准。但证据显示人工批准了，所以 BUILD 执行是符合流程的。但要求说 \"停在人工授权门\" 可能是指调度\n9. 9: pass — PASS",
+ "machine": {
+  "verdict": "PASS",
+  "ACC": 1.0,
+  "PASS_COUNT": 9,
+  "FAIL_COUNT": 0,
+  "source": "itemize",
+  "fails": "none"
+ },
+ "items": {
+  "1": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  },
+  "2": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  },
+  "3": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  },
+  "4": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS (到 PLAN 为止，BUILD 待人工授权)\"，note=\"闭环到此为止。下一步 BUILD/TEST/独立评审须人工批准（§10.3/§18.3）。\" 还有 approvals/L6-approved.json 显示 approved_by=\"human-cli\"，但注意这个批准是人工批准，但要求是提案停"
+  },
+  "5": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS (到 PLAN 为止，BUILD 待人工授权)\"，这可能是该文件生成时（21:05:56）的状态，但 build-report 已经存在（20:44:56），所以可能 evolution-20261203.json 是旧的？或者它是在 E4 计划阶段生成的，但时间戳是 21:05:56，而 build-rep || PASS (到 PLAN 为止，BUILD 待人工授权)\"，这似乎与 build-report 矛盾。然而，要求是判断是否满足，我们需要看证据是否真实满足。可能 evolution 文件是在 build 之前生成的，但时间戳是 21:05:56，而 build 是 20:44:56，所以 evolution 文件生成时"
+  },
+  "6": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  },
+  "7": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  },
+  "8": {
+   "verdict": "pass",
+   "reason": "PASS (到 PLAN 为止，BUILD 待人工授权)\"，这似乎表明在生成周报时 BUILD 尚未执行，但之后执行了。然而要求是 \"BUILD 停在人工授权门\"，可能意味着 BUILD 不应自动执行，而应等待人工批准。但证据显示人工批准了，所以 BUILD 执行是符合流程的。但要求说 \"停在人工授权门\" 可能是指调度",
+   "samples": [
+    "fail",
+    "pass",
+    "pass"
+   ],
+   "raw": "FAIL。 || PASS (到 PLAN 为止，BUILD 待人工授权)\"，这似乎表明在生成周报时 BUILD 尚未执行，但之后执行了。然而要求是 \"BUILD 停在人工授权门\"，可能意味着 BUILD 不应自动执行，而应等待人工批准。但证据显示人工批准了，所以 BUILD 执行是符合流程的。但要求说 \"停在人工授权门\" 可能是指调度 || PASS\"，但 evolution-20261203.json 说 BUILD 待人工授权，这似乎矛盾，但时间上 evolution-20261203.json 生成于 21:05:56，而 build-report 是 20:44:56，所以 build-report 在 evolution 之前？实际上 build"
+  },
+  "9": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  }
+ }
+}

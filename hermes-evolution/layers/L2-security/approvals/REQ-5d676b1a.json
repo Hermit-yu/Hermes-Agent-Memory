@@ -1,0 +1,9 @@
+{
+  "request_id": "5d676b1a",
+  "operation": "modify_system_config",
+  "target": "/etc/sing-box/hyst2.json",
+  "risk_level": "L3",
+  "ts": "2026-12-02T19:39:48.010368+00:00",
+  "status": "pending",
+  "actor": "hef"
+}

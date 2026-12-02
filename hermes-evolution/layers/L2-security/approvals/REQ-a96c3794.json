@@ -1,0 +1,9 @@
+{
+  "request_id": "a96c3794",
+  "operation": "delete_data",
+  "target": "/root/backups",
+  "risk_level": "L4",
+  "ts": "2026-12-02T19:39:50.794183+00:00",
+  "status": "pending",
+  "actor": "hef"
+}

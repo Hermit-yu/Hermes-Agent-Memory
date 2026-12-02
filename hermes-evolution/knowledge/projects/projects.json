@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "updated_at": "2026-12-03",
+ "projects": [
+  {
+   "id": "HEF",
+   "name": "Hermes Evolution Framework 自我提升计划",
+   "status": "IN_PROGRESS",
+   "goal": "把 Hermes 建成持续积累能力的个人智能工作系统（七层+六治理+进化引擎）",
+   "key_decisions": [
+    "分八阶段执行，未通过验收不进下一阶段",
+    "证据为本，文档不代替功能"
+   ],
+   "artifacts_dir": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/",
+   "current_phase": "Phase 3"
+  },
+  {
+   "id": "YUNSU",
+   "name": "YunSu(云速)网络优化",
+   "status": "DELIVERED",
+   "goal": "数据驱动网络调优：detect 实测→recommend BDP 算参→autotune 闭环",
+   "artifacts_dir": "/opt/YunSu/, GitHub: Hermit-yu/Yunsu",
+   "outcome": "45 客户端闭环 +19%；139/45 实测基线留存"
+  },
+  {
+   "id": "HORIZON",
+   "name": "Horizon 新闻雷达",
+   "status": "DELIVERED",
+   "goal": "每日 AI 科技圈热点简报",
+   "artifacts_dir": "/opt/horizon, 输出 /opt/AI NEWS/",
+   "outcome": "docker compose 一次性流水线；周一 cron 168h 简报；未决: horizon.taoque.top DNS 记录"
+  },
+  {
+   "id": "NETOPT139",
+   "name": "139 隧道延迟优化",
+   "status": "DELIVERED",
+   "goal": "降低 45→139 隧道 CF TTFB",
+   "outcome": "p90 334.7→189.2ms，加载惩罚 +5.4→+1.0ms；sing-box hyst2 + 内带 DNS(1.1.1.1)；中位 156ms 物理极限"
+  },
+  {
+   "id": "YUNTONG",
+   "name": "云瞳平台",
+   "status": "DECOMMISSIONED",
+   "goal": "VPS 机群安全审计面板",
+   "outcome": "2026-10-23 整体拆除，哥哥要求不留后路（含备份）；DNS yuntong.taoque.top 仍指向旧 IP 未下线"
+  },
+  {
+   "name": "HEF-evolution",
+   "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution",
+   "description": "Hermes 自我提升框架",
+   "last_consolidated_at": "2026-12-02T21:29:52.131066+00:00",
+   "open_proposals": [
+    "L6"
+   ]
+  }
+ ]
+}

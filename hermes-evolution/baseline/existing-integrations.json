@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-03T03:34:00+08:00",
+  "phase": "Phase 0 — 环境审计与基线建立",
+  "integrations": {
+    "custom_providers": [
+      {
+        "name": "agnesAI",
+        "base_url": "https://apihub.agnes-ai.com/v1",
+        "api_key_env": "HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY",
+        "default_model": "agnes-3.0-flash",
+        "status": "ACTIVE"
+      },
+      {
+        "name": "Token.sensenova.cn",
+        "base_url": "https://token.sensenova.cn/v1",
+        "api_key_env": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY",
+        "default_model": "sensenova-6.8-flash",
+        "status": "ACTIVE"
+      },
+      {
+        "name": "Api.agnes-ai.cn",
+        "base_url": "https://api.agnes-ai.cn/v1",
+        "api_key_env": "HERMES_CUSTOM_APIHUB_AGNES_AI_API_COM_API_KEY",
+        "default_model": "agnes-3.0-flash",
+        "status": "AVAILABLE"
+      }
+    ],
+    "fallback_providers": [
+      {
+        "name": "openrouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "default_model": "openrouter/free",
+        "status": "FALLBACK"
+      }
+    ],
+    "model_aliases": [
+      "sensenova",
+      "sensenova-flash-lite",
+      "sensenova-img",
+      "deepseek-v41-flash",
+      "glm-52"
+    ],
+    "plugins": [
+      {
+        "name": "superpowers",
+        "path": "/root/.hermes/plugins/superpowers/",
+        "skills_count": 14,
+        "enabled": true,
+        "status": "ENABLED"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "telegram",
+        "chat_id": "8253910147",
+        "state": "connected",
+        "chat_type": "dm"
+      }
+    ],
+    "toolsets": {
+      "cli_and_telegram": [
+        "browser",
+        "clarify",
+        "code_execution",
+        "computer_use",
+        "connections",
+        "context_engine",
+        "cronjob",
+        "delegation",
+        "file",
+        "image_gen",
+        "kanban",
+        "memory",
+        "session_search",
+        "skills",
+        "terminal",
+        "todo",
+        "tts",
+        "vision",
+        "web",
+        "x_search",
+        "yuanbao"
+      ],
+      "known_builtin": [
+        "browser",
+        "clarify",
+        "code_execution",
+        "computer_use",
+        "connections",
+        "context_engine",
+        "cronjob",
+        "delegation",
+        "discord",
+        "discord_admin",
+        "file",
+        "image_gen",
+        "kanban",
+        "memory",
+        "session_search",
+        "skills",
+        "spotify",
+        "stt",
+        "terminal",
+        "todo",
+        "tts",
+        "video",
+        "video_gen",
+        "vision",
+        "web",
+        "x_search",
+        "yuanbao"
+      ]
+    }
+  }
+}

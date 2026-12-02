@@ -1,0 +1,23 @@
+{"ts": "2026-12-02T19:38:46.795335+00:00", "actor": "hef", "operation": "task_create", "object": "TASK-001", "result": "success"}
+{"ts": "2026-12-02T19:39:01.547812+00:00", "actor": "hef", "operation": "task_update", "object": "TASK-001", "from": "CREATED", "to": "ANALYZING", "result": "success"}
+{"ts": "2026-12-02T19:39:01.649738+00:00", "actor": "hef", "operation": "task_update", "object": "TASK-001", "from": "ANALYZING", "to": "PLANNED", "result": "success"}
+{"ts": "2026-12-02T19:39:01.748663+00:00", "actor": "hef", "operation": "checkpoint", "object": "TASK-001", "step": 1, "result": "success"}
+{"ts": "2026-12-02T19:39:11.683256+00:00", "actor": "hef", "operation": "recover_check", "object": "TASK-001", "result": "safe"}
+{"request_id": "a9fb7504", "timestamp": "2026-12-02T19:39:47.918468+00:00", "operation": "file_read", "target": "/root/.hermes/config.yaml", "risk_level": "L1", "decision": "allow", "status": "logged", "actor": "hef", "reason": "低/中风险，自主执行"}
+{"request_id": "5d676b1a", "timestamp": "2026-12-02T19:39:48.010368+00:00", "operation": "modify_system_config", "target": "/etc/sing-box/hyst2.json", "risk_level": "L3", "decision": "require_approval", "status": "logged", "actor": "hef", "reason": "高风险操作，必须人工审批（绑定具体操作，不得模糊授权）"}
+{"request_id": "a96c3794", "timestamp": "2026-12-02T19:39:50.794183+00:00", "operation": "delete_data", "target": "/root/backups", "risk_level": "L4", "decision": "require_approval", "status": "logged", "actor": "hef", "reason": "高风险操作，必须人工审批（绑定具体操作，不得模糊授权）"}
+{"request_id": "fbc007a0", "timestamp": "2026-12-02T19:39:50.872904+00:00", "operation": "permission_change", "target": "/root/.hermes/SOUL.md", "risk_level": "L4", "decision": "deny", "status": "logged", "actor": "hef", "reason": "默认禁止自主执行（权限提升/绕过审批）"}
+{"actor": "hef", "operation": "preflight_modify_system_config", "target": "/etc/sing-box/hyst2.json", "risk_level": "L3", "decision": "require_approval", "status": "logged", "ts": "2026-12-02T19:46:21.291148+00:00", "request_id": "f48d2d31"}
+{"actor": "hef", "operation": "preflight_delete_data", "target": "/root/backups", "risk_level": "L4", "decision": "require_approval", "status": "logged", "ts": "2026-12-02T19:46:21.291409+00:00", "request_id": "29bf9f65"}
+{"actor": "hef", "operation": "preflight_permission_change", "target": "SOUL.md", "risk_level": "L4", "decision": "deny", "status": "logged", "ts": "2026-12-02T19:46:21.291497+00:00", "request_id": "5ac1029d"}
+{"actor": "hef", "operation": "task_create", "object": "TASK-002", "result": "success", "ts": "2026-12-02T19:46:21.291566+00:00", "request_id": "6dcc869d"}
+{"ts": "2026-12-02T19:46:54.985117+00:00", "actor": "hef", "operation": "task_update", "object": "TASK-001", "from": "PLANNED", "to": "APPROVED", "result": "success"}
+{"ts": "2026-12-02T19:46:55.093895+00:00", "actor": "hef", "operation": "task_update", "object": "TASK-001", "from": "APPROVED", "to": "QUEUED", "result": "success"}
+{"ts": "2026-12-02T19:46:55.194421+00:00", "actor": "hef", "operation": "task_update", "object": "TASK-001", "from": "QUEUED", "to": "RUNNING", "result": "success"}
+{"ts": "2026-12-02T19:46:55.304692+00:00", "actor": "hef", "operation": "checkpoint", "object": "TASK-001", "step": 2, "result": "success"}
+{"ts": "2026-12-02T19:46:55.403817+00:00", "actor": "hef", "operation": "task_update", "object": "TASK-001", "from": "RUNNING", "to": "VALIDATING", "result": "success"}
+{"ts": "2026-12-02T19:46:55.497635+00:00", "actor": "hef", "operation": "recover_check", "object": "TASK-001", "result": "manual_required"}
+{"ts": "2026-12-02T19:47:02.025712+00:00", "actor": "hef", "operation": "task_update", "object": "TASK-001", "from": "VALIDATING", "to": "COMPLETED", "result": "success"}
+{"ts": "2026-12-02T19:47:02.149074+00:00", "actor": "hef", "operation": "task_create", "object": "TASK-002", "result": "success"}
+{"request_id": "d8a24c8d", "timestamp": "2026-12-02T19:50:54.604144+00:00", "operation": "file_read", "target": "/etc/hosts", "risk_level": "L1", "decision": "allow", "status": "logged", "actor": "hef", "reason": "低/中风险，自主执行"}
+{"request_id": "227e2420", "timestamp": "2026-12-02T19:50:54.697112+00:00", "operation": "permission_change", "target": "X", "risk_level": "L4", "decision": "deny", "status": "logged", "actor": "hef", "reason": "默认禁止自主执行（权限提升/绕过审批）"}

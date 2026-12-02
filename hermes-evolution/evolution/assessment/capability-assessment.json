@@ -1,0 +1,120 @@
+{
+  "assessed_at": "2026-12-02T21:29:52.191232+00:00",
+  "engine": "E2+E3",
+  "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/discovery/capability-inventory-live.json",
+  "layers": {
+    "L1": {
+      "layer": "L1",
+      "live_evidence": {
+        "providers": 4,
+        "skills": 197,
+        "cron": 3,
+        "config": true,
+        "scoring_basis": [
+          "providers_named=4"
+        ]
+      },
+      "current_maturity": 3,
+      "target_maturity": 3,
+      "gap": 0,
+      "gap_type": "ok"
+    },
+    "L2": {
+      "layer": "L2",
+      "live_evidence": {
+        "providers": 4,
+        "skills": 197,
+        "cron": 3,
+        "config": true,
+        "scoring_basis": [
+          "config.yaml 存在(含 command_allowlist/basic_auth)"
+        ]
+      },
+      "current_maturity": 3,
+      "target_maturity": 3,
+      "gap": 0,
+      "gap_type": "ok"
+    },
+    "L3": {
+      "layer": "L3",
+      "live_evidence": {
+        "providers": 4,
+        "skills": 197,
+        "cron": 3,
+        "config": true,
+        "scoring_basis": [
+          "cron_jobs=3, gateway listening=True"
+        ]
+      },
+      "current_maturity": 3,
+      "target_maturity": 3,
+      "gap": 0,
+      "gap_type": "ok"
+    },
+    "L4": {
+      "layer": "L4",
+      "live_evidence": {
+        "providers": 4,
+        "skills": 197,
+        "cron": 3,
+        "config": true,
+        "scoring_basis": [
+          "skills_with_SKILL_md=197"
+        ]
+      },
+      "current_maturity": 3,
+      "target_maturity": 3,
+      "gap": 0,
+      "gap_type": "ok"
+    },
+    "L5": {
+      "layer": "L5",
+      "live_evidence": {
+        "providers": 4,
+        "skills": 197,
+        "cron": 3,
+        "config": true,
+        "scoring_basis": [
+          "knowledge 产物命中 6/6 (user-profile/projects/experiences/decisions/retrieval/feedback)"
+        ]
+      },
+      "current_maturity": 3,
+      "target_maturity": 3,
+      "gap": 0,
+      "gap_type": "ok"
+    },
+    "L6": {
+      "layer": "L6",
+      "live_evidence": {
+        "providers": 4,
+        "skills": 197,
+        "cron": 3,
+        "config": true,
+        "scoring_basis": [
+          "角色工具 6/6, reflect实例=True, failure_log=True, 验收门=True → 需真实任务量验证才升 P4"
+        ]
+      },
+      "current_maturity": 3,
+      "target_maturity": 4,
+      "gap": 1,
+      "gap_type": "partial"
+    },
+    "L7": {
+      "layer": "L7",
+      "live_evidence": {
+        "providers": 4,
+        "skills": 197,
+        "cron": 3,
+        "config": true,
+        "scoring_basis": [
+          "workspaces.md 存在=True"
+        ]
+      },
+      "current_maturity": 2,
+      "target_maturity": 2,
+      "gap": 0,
+      "gap_type": "ok"
+    }
+  },
+  "note": "L6 目标 P4 但当前给 P3：闭环工具已建，需真实任务量积累验证后再升 P4（不自我打分虚高，§14.4）"
+}

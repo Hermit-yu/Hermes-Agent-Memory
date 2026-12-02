@@ -1,0 +1,52 @@
+{
+ "ts": "20261203-044108",
+ "judge": "sensenova-6.8-flash-lite",
+ "answer": "1. E1: pass — PASS(4) 空格(1) 看到(2) 空格(1) capability-inventory-live.json(28?) 实际上英文文件名长。要求依据不超过30字，但英文算字符？通常按汉字计数？严格说“\n2. E2: pass — PASS，依据“capability-assessment.json 七层均有\n3. E3: pass — PASS 依据 capability-assessment.json 中 L1-L7 均含 gap 与 gap_type。字数？\"依据 capability-assessment.json 中 L1-L7 均含 gap 与 gap_type\" 约 30 字？数一下：依据(2)+空格1+capability-assess\n4. E4: pass — PASS，依据：evolve-plan.json 显示 L6 提案含验收/回滚且 status=planned，未自动执行。但需注意字数不超过30字。依据须指出\n5. E6: fail — FAIL\" 等，也是真实运行产物。 - 但注意：要求是“复用既有 judge.py(裁判模型)做独立审计，构建者不自评；评审失败\n6. E8: pass — PASS 且 BUILD 待人工授权。  注意：要求是“E8\n7. 7: pass — PASS 看到e7-static-guard-scan.json中三类命中均为0，pass=true",
+ "machine": {
+  "verdict": "FAIL",
+  "ACC": 0.86,
+  "PASS_COUNT": 6,
+  "FAIL_COUNT": 1,
+  "source": "itemize",
+  "fails": [
+   5
+  ]
+ },
+ "items": {
+  "1": {
+   "verdict": "pass",
+   "reason": "PASS(4) 空格(1) 看到(2) 空格(1) capability-inventory-live.json(28?) 实际上英文文件名长。要求依据不超过30字，但英文算字符？通常按汉字计数？严格说“",
+   "raw": "rified，说明不是假设路径，而是检测。因此 PASS。\n\n依据须指出看到哪份证据文件。输出一行：PASS 看到 capability-inventory-live.json 含版本/技能/cron/provider/服务。注意不超过30字。需要中文。字数：PASS 看到 capability-inventory-live.json 含版本/技能/cron/provider/服务。 数一下：PASS(4) 空格(1) 看到(2) 空格(1) capability-inventory-live.json(28?) 实际上英文文件名长。要求依据不超过30字，但英文算字符？通常按汉字计数？严格说“"
+  },
+  "2": {
+   "verdict": "pass",
+   "reason": "PASS，依据“capability-assessment.json 七层均有",
+   "raw": "apability-assessment.json 中 current_maturity 与 target 一致或 gap 合理，且 live_evidence 存在。保守低分？L6 current=3 target=4 gap=1 partial，说明未虚高。L7 current=2 target=2。整体看符合。但严格裁判，需看到证据文件。我们依据 capability-assessment.json 看到七层 current_maturity 和 live_evidence。输出 PASS 或 FAIL。选择 PASS，依据“capability-assessment.json 七层均有"
+  },
+  "3": {
+   "verdict": "pass",
+   "reason": "PASS 依据 capability-assessment.json 中 L1-L7 均含 gap 与 gap_type。字数？\"依据 capability-assessment.json 中 L1-L7 均含 gap 与 gap_type\" 约 30 字？数一下：依据(2)+空格1+capability-assess",
+   "raw": "y-assessment.json 中 L1-L7 均含 gap 与 gap_type。字数？\"依据 capability-assessment.json 中 L1-L7 均含 gap 与 gap_type\" 约 30 字？数一下：依据(2)+空格1+capability-assessment.json(26? 实际上capability-assessment.json 是 26 个字符？c a p a b i l i t y - a s s e s s m e n t . j s o n = 26? 算一下：capability(10) + -(1) + assessment(10) + ."
+  },
+  "4": {
+   "verdict": "pass",
+   "reason": "PASS，依据：evolve-plan.json 显示 L6 提案含验收/回滚且 status=planned，未自动执行。但需注意字数不超过30字。依据须指出",
+   "raw": "llback_plan，status=\"planned\"，gate 说明所有提案停留 planned 状态，BUILD 前须人工批准。evolution-20261203.json 中 loop_status=\"PASS (到 PLAN 为止，BUILD 待人工授权)\"，pending_proposals=1，note 明确“闭环到此为止。下一步 BUILD/TEST/独立评审须人工批准”。这证明提案未自动执行。\n\n因此要求达成。输出 PASS，依据：evolve-plan.json 显示 L6 提案含验收/回滚且 status=planned，未自动执行。但需注意字数不超过30字。依据须指出"
+  },
+  "5": {
+   "verdict": "fail",
+   "reason": "FAIL\" 等，也是真实运行产物。 - 但注意：要求是“复用既有 judge.py(裁判模型)做独立审计，构建者不自评；评审失败",
+   "raw": "的独立模型 sensenova-6.8-flash-lite(不同模型, 构建者不自评)；早期 verdict 记录过\"裁判未出有效结论\"的失败，已按需求\"评审失败时如实记录不伪造\"保留，未删除。\n- e6-verdict-runs/PHASE6-verdict-*.json 中，早期有 machine={\"verdict\": null, \"error\": \"judge_produced_no_output\"}，如实记录失败；最新 042631 有 verdict=\"FAIL\" 等，也是真实运行产物。\n- 但注意：要求是“复用既有 judge.py(裁判模型)做独立审计，构建者不自评；评审失败"
+  },
+  "6": {
+   "verdict": "pass",
+   "reason": "PASS 且 BUILD 待人工授权。  注意：要求是“E8",
+   "raw": "ASSESS→PLAN，并且BUILD停在人工授权门。\n- evolution-20261203.md 是周报，包含生成时间、loop_status、引擎步骤、七层成熟度、待办提案等。这满足“产出周报”。\n- 还有 discover-live-run.json 等，但主要看 evolution_loop.py 和 evolution-20261203.json/md。\n\n因此，要求6达成。需要输出PASS，依据不超过30字，指出看到哪份证据文件。例如：看到 evolution-20261203.json 显示 loop_status=PASS 且 BUILD 待人工授权。\n\n注意：要求是“E8"
+  },
+  "7": {
+   "verdict": "pass",
+   "reason": "PASS 看到e7-static-guard-scan.json中三类命中均为0，pass=true",
+   "raw": "PASS 看到e7-static-guard-scan.json中三类命中均为0，pass=true"
+  }
+ }
+}

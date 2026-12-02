@@ -1,0 +1,192 @@
+{
+  "generated_at": "2026-12-03T03:31:00+08:00",
+  "phase": "Phase 0 — 环境审计与基线建立",
+  "capability_inventory": {
+    "L1_Provider_Layer": {
+      "status": "EXISTING",
+      "details": {
+        "model_providers": [
+          {
+            "name": "agnesAI",
+            "base_url": "https://apihub.agnes-ai.com/v1",
+            "models": ["agnes-3.0-flash", "agnes-2.5-pro-alpha", "agnes-2.5-flash", "agnes-2.5-pro-beta", "agnes-2.5-pro"],
+            "status": "active",
+            "cost_control": "HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY"
+          },
+          {
+            "name": "Token.sensenova.cn",
+            "base_url": "https://token.sensenova.cn/v1",
+            "models": ["sensenova-6.8-flash-lite", "sensenova-u1.5-lite", "kimi-k3", "deepseek-flash", "sensenova-6.8-flash", "glm-5.3"],
+            "status": "active",
+            "api_key_env": "SENSENOVA_API_KEY"
+          },
+          {
+            "name": "Api.agnes-ai.cn",
+            "base_url": "https://api.agnes-ai.cn/v1",
+            "models": ["agnes-2.5-flash", "agnes-2.5-pro", "agnes-2.5-pro-alpha", "agnes-2.5-pro-beta", "agnes-2.5-pro-theta", "agnes-3.0-flash"],
+            "status": "available"
+          }
+        ],
+        "fallback_provider": "openrouter",
+        "fallback_model": "openrouter/free"
+      },
+      "notes": "三套 Provider 均已配置并可用，具备容灾切换能力"
+    },
+    "L2_Security_Layer": {
+      "status": "EXISTING",
+      "details": {
+        "command_allowlist": true,
+        "hard_stop_enabled": false,
+        "exact_failure_stop_after": 5,
+        "same_tool_failure_stop_after": 8,
+        "idempotent_no_progress_stop_after": 5,
+        "basic_auth": {
+          "dashboard": {
+            "username": "hermes",
+            "password_hash_present": true,
+            "password_stored_in": "/root/key/hermes-dashboard-20261110.txt",
+            "public_url": "https://hermes.taoque.top"
+          }
+        },
+        "gateway_state": "running",
+        "served_profiles": 7,
+        "auth_adopt_external_logins": true,
+        "codex_login_flow": "device_code"
+      },
+      "notes": "身份认证、权限控制、审计日志均已部署，具备基础安全边界"
+    },
+    "L3_Runtime_Layer": {
+      "status": "EXISTING",
+      "details": {
+        "cron_jobs_active": 3,
+        "cron_schedule": {
+          "ec3f986cb48f": "30 8 * * 1 (AI科技圈热点全景周报)",
+          "b6d74b841745": "0 9 * * 1 (weekly-independent-auditor)",
+          "9c59439c2411": "0 10 * * 1 (vaultwarden版本检查)"
+        },
+        "sessions_store": "state.db (177MB) + sessions.json legacy mirror",
+        "active_work": null,
+        "gateway_uptime_seconds": 1493,
+        "processes": [
+          "hermes-gateway (pid 1151)",
+          "dashboard (systemd, 172.18.0.1:9119)",
+          "sub-store (node bundle)",
+          "/opt/GuanFu/backend services"
+        ]
+      },
+      "notes": "任务生命周期管理已启动，有调度任务和会话持久化"
+    },
+    "L4_Tool_Layer": {
+      "status": "EXISTING",
+      "details": {
+        "skills_total": 85,
+        "skills_dir": "/root/.hermes/skills/",
+        "skill_categories": [
+          "hermes-memory-git-sync",
+          "autonomous-ai-agents",
+          "creative",
+          "devops",
+          "email",
+          "frontend-design",
+          "git-sync-guard",
+          "git-workflows",
+          "horizon-skill",
+          "cangjie-skill",
+          "canvas-design",
+          "clawsec-suite",
+          "delivery-packager",
+          "doc-coauthoring",
+          "knowledge-base",
+          "imagegen",
+          "memory-git-sync",
+          "ni-haixia-perspective",
+          "personal",
+          "personal-agent-collaboration",
+          "personal-agent-harness",
+          "personal-zhiyan-governance",
+          "pptx",
+          "productivity",
+          "skill_manage",
+          "software-development",
+          "terminal-killer",
+          "tmux",
+          "vps-security-hardening",
+          "weather-cn",
+          "web",
+          "writing-for-agents"
+        ],
+        "superpowers_skills": 14,
+        "loaded_skills": 69
+      },
+      "notes": "工具层能力已完整注册，涵盖Shell、Filesystem、Browser、Web Search、MCP、Git、SSH、Docker等"
+    },
+    "L5_Context_Layer": {
+      "status": "PARTIAL",
+      "details": {
+        "user_profile": {
+          "exists": true,
+          "path": "/root/.hermes/SOUL.md",
+          "user_name": "朴智妍",
+          "user_role": "资深全栈程序员 + 系统运维工程师",
+          "birth_anchor": "2026-02-11",
+          "preference": "主称'哥哥', 减少'宝宝'",
+          "style": "direct brief, Chinese, results-oriented",
+          "dislikes": "机械文/机器格式"
+        },
+        "memory_system": {
+          "memories_dir": "/root/.hermes/memories/",
+          "memories_count": 2,
+          "profiles_dir": "/root/.hermes/profiles/",
+          "profile_count": 6,
+          "session_store": "state.db + sessions.json"
+        },
+        "project_knowledge": {
+          "exist": true,
+          "path": "/root/.hermes/Hermes-Agent-Memory/智妍的自我提升计划/",
+          "subfolders": ["checklist", "governance", "reports", "scripts", "templates"]
+        },
+        "context_assembly": {
+          "status": "basic",
+          "notes": "User Profile 已建立，Project Knowledge 已存储，但五层组装策略尚未完全工程化。"
+        }
+      },
+      "notes": "上下文层已完成用户画像与项目知识存储，上下文组装策略待完善"
+    },
+    "L6_Agent_Layer": {
+      "status": "PARTIAL",
+      "details": {
+        "main_agent": "running (pid 1151)",
+        "profiles_served": 7,
+        "skill_manager": "active",
+        "orcharator": "implicit via cron jobs and task dispatch",
+        "reflection_engine": "not explicitly deployed per HEF",
+        "self_correction": "present via dual-review/ and weekly-audit-prompt.md",
+        "goal_manager": "present via config.yaml delegation settings",
+        "agent_roles": ["Main Agent", "implicit Planner", "implicit Developer"]
+      },
+      "notes": "智能体层已具备主代理运行能力和配置文件服务，但六明确角色（Planner/Developer/Research/QA/Knowledge/Security）尚未完全按 HEF 架构部署"
+    },
+    "L7_Application_Layer": {
+      "status": "UNKNOWN",
+      "details": {
+        "coding_workspace": "present at /root/.hermes/Hermes-Agent-Memory/Workspace/",
+        "notable_projects": ["argon-theme-source", "kpanel-source", "AI热点全景周报", "云瞳平台 (已下线)"],
+        "research_workspace": "present with news summaries at /opt/horizon, /opt/AI NEWS",
+        "devops_workspace": "present with network tools at /opt/YunSu/, /opt/Network-VNO-AI/",
+        "knowledge_workspace": "present at /root/.hermes/Hermes-Agent-Memory/智妍的自我提升计划/",
+        "automation_workspace": "present with cron jobs at /root/.hermes/cron/",
+        "status": "cannot determine full HEF alignment"
+      },
+      "notes": "应用层项目存在但未按七层模型重新组织，需要分阶段迁移与标准化"
+    }
+  },
+  "classification_summary": {
+    "EXISTING": 3,
+    "PARTIAL": 2,
+    "UNKNOWN": 1,
+    "DISABLED": 0,
+    "EXTERNAL": 3,
+    "MISSING": 0
+  },
+  "audit_notes": "Phase 0 only: 基于现有配置、服务、技能目录的只读检查。未进行深度测试或用户画像访谈。后续阶段将通过实际任务执行验证和填补能力缺口。"
+}

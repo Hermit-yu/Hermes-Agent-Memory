@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-03T03:32:00+08:00",
+  "phase": "Phase 0 — 环境审计与基线建立",
+  "services": {
+    "running_processes": [
+      {
+        "name": "hermes-gateway",
+        "pid": 1151,
+        "cmd": "python3 hermes_cli.main gateway run",
+        "state": "running"
+      },
+      {
+        "name": "dashboard",
+        "pid": null,
+        "cmd": "hermes-dashboard.service",
+        "bind": "172.18.0.1:9119",
+        "state": "enabled"
+      },
+      {
+        "name": "sub-store",
+        "pid": null,
+        "cmd": "node hermes sub-store",
+        "state": "active"
+      },
+      {
+        "name": "/opt/GuanFu/backend services",
+        "pid": null,
+        "cmd": "uvicorn/fastapi services",
+        "state": "running"
+      }
+    ],
+    "cron_jobs": [
+      {
+        "id": "ec3f986cb48f",
+        "name": "AI科技圈热点全景周报",
+        "schedule": "30 8 * * 1",
+        "workdir": "/opt/horizon",
+        "deliver": "origin",
+        "enabled": true,
+        "last_status": "ok",
+        "last_failure": "429 rate limit on 2026-11-23",
+        "next_run": "2026-12-07T08:30:00+08:00",
+        "output": "/opt/AI NEWS/"
+      },
+      {
+        "id": "b6d74b841745",
+        "name": "weekly-independent-auditor",
+        "schedule": "0 9 * * 1",
+        "skills": ["zhiyan-shouzhangben", "multiagent-guardrails"],
+        "enabled_toolsets": ["terminal", "skill", "file"],
+        "deliver": "origin",
+        "enabled": true,
+        "last_status": "ok",
+        "next_run": "2026-12-07T09:00:00+08:00"
+      },
+      {
+        "id": "9c59439c2411",
+        "name": "vaultwarden版本检查",
+        "schedule": "0 10 * * 1",
+        "monitor": "vaultwarden-version-check.sh",
+        "deliver": "origin",
+        "enabled": true,
+        "next_run": "2026-12-07T10:00:00+08:00"
+      }
+    ],
+    "directories": {
+      "hermes_home": "/root/.hermes/",
+      "sessions": "/root/.hermes/sessions/",
+      "state_db": "/root/.hermes/state/state.db (177MB)",
+      "shared_state_db": "/root/.hermes/state/shared-state.db (155KB)",
+      "memories": "/root/.hermes/memories/",
+      "profiles": "/root/.hermes/profiles/",
+      "skills": "/root/.hermes/skills/",
+      "superpowers": "/root/.hermes/plugins/superpowers/skills/",
+      "cron": "/root/.hermes/cron/",
+      "logs": "/root/.hermes/logs/",
+      "backups": "/root/.hermes/backups/",
+      "tools": "/root/.hermes/tools/",
+      "scripts": "/root/.hermes/scripts/",
+      "state": "/root/.hermes/state/",
+      "telemetry": "/root/.hermes/telemetry/",
+      "hooks": "/root/.hermes/hooks/",
+      "gateway": "/root/.hermes/gateway/"
+    },
+    "storage_sizes": {
+      "state_db_bytes": 185000000,
+      "shared_state_db_bytes": 158000,
+      "agent_log_bytes": 5242830,
+      "errors_log_bytes": 1195061,
+      "gateway_log_bytes": 1333320
+    },
+    "backup": {
+      "file": "hermes-backup-2026-11-11-101208-37db0be7.zip",
+      "size_bytes": 144940000,
+      "location": "/root/.hermes/backups/"
+    }
+  }
+}

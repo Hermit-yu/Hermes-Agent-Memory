@@ -1,0 +1,37 @@
+{
+  "task_id": "TASK-001",
+  "goal": "Phase 2 L3 runtime task tracker, preflight gate, config snapshot, rollback manifest, audit log aligned to METRICS.md",
+  "type": "runtime",
+  "status": "COMPLETED",
+  "priority": "high",
+  "agent": "main",
+  "created_at": "2026-12-02T19:38:46.794967+00:00",
+  "updated_at": "2026-12-02T19:47:02.025048+00:00",
+  "dependencies": [],
+  "acceptance_criteria": "工具可运行，状态机转换合法，checkpoint 和恢复检查可验证",
+  "final_result": null,
+  "checkpoints": [
+    {
+      "ts": "2026-12-02T19:39:01.748015+00:00",
+      "step": 1,
+      "position": "建立任务状态机、持久化目录、审计日志",
+      "files": [
+        "task-tracker.py"
+      ],
+      "test_result": "工具已实现并运行通过",
+      "next": "实现 preflight 权限网关 + config snapshot"
+    },
+    {
+      "ts": "2026-12-02T19:46:55.304061+00:00",
+      "step": 2,
+      "position": "preflight+config snapshot+rollback manifest+observability 全部实现并实测",
+      "files": [
+        "layers/L2-security/preflight.py",
+        "governance/G5-configuration/config_snapshot.py",
+        "governance/G1-observability/observability_report.py"
+      ],
+      "test_result": "实测通过: preflight rc 0/2/3; 回滚闭环 hash PASS; G1 strict coverage=1.0",
+      "next": ""
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-02T21:05:56.356900+00:00",
+  "engine": "E1 Capability Discovery",
+  "hermes_home": "/root/.hermes",
+  "hermes_home_detection": "env:HERMES_HOME",
+  "hermes_home_path_verified": true,
+  "hermes_agent_dir_exists": true,
+  "hermes_version": "Hermes Agent v0.21.5+8817.gd02f211 (2026.9.24) · upstream d02f2118",
+  "config_exists": true,
+  "skills_with_SKILL_md": 197,
+  "cron_jobs": 3,
+  "providers_named": [
+    "agnesAI",
+    "Token.sensenova.cn",
+    "Api.agnes-ai.cn",
+    "Hermit"
+  ],
+  "services": {
+    "hermes-gateway": {
+      "found": true,
+      "sample": "LISTEN 0      2048      172.18.0.1:9119      0.0.0.0:*    users:((\"hermes\",pid=3215,fd=14))"
+    }
+  }
+}

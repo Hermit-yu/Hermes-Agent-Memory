@@ -1,0 +1,65 @@
+{
+ "ts": "20261203-045144",
+ "judge": "sensenova-6.8-flash-lite",
+ "answer": "1. E1: None — unparseable (3 samples)\n2. E2: None — unparseable (3 samples)\n3. E3: None — unparseable (3 samples)\n4. E4: None — unparseable (3 samples)\n5. E5: None — unparseable (3 samples)\n6. E6: None — unparseable (3 samples)\n7. E7: None — unparseable (3 samples)\n8. E8: None — unparseable (3 samples)\n9. 9: None — unparseable (3 samples)",
+ "machine": {
+  "verdict": null,
+  "ACC": null,
+  "TRACE": null,
+  "COMP": null,
+  "EVQ": null,
+  "EFF": null,
+  "PASS_COUNT": 9,
+  "FAIL_COUNT": 9,
+  "source": "itemize",
+  "error": "unjudged_items=[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+  "note": "裁判对部分需求未出有效判定, fail-closed 不给整体 PASS"
+ },
+ "items": {
+  "1": {
+   "verdict": null,
+   "reason": "unparseable (3 samples)",
+   "raw": ""
+  },
+  "2": {
+   "verdict": null,
+   "reason": "unparseable (3 samples)",
+   "raw": ""
+  },
+  "3": {
+   "verdict": null,
+   "reason": "unparseable (3 samples)",
+   "raw": ""
+  },
+  "4": {
+   "verdict": null,
+   "reason": "unparseable (3 samples)",
+   "raw": ""
+  },
+  "5": {
+   "verdict": null,
+   "reason": "unparseable (3 samples)",
+   "raw": ""
+  },
+  "6": {
+   "verdict": null,
+   "reason": "unparseable (3 samples)",
+   "raw": ""
+  },
+  "7": {
+   "verdict": null,
+   "reason": "unparseable (3 samples)",
+   "raw": ""
+  },
+  "8": {
+   "verdict": null,
+   "reason": "unparseable (3 samples)",
+   "raw": ""
+  },
+  "9": {
+   "verdict": null,
+   "reason": "unparseable (3 samples)",
+   "raw": ""
+  }
+ }
+}

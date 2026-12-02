@@ -1,0 +1,6 @@
+{
+  "phase": "PHASE6",
+  "status": "FAILED",
+  "ts": "2026-12-02T20:55:40.302651+00:00",
+  "error": "Traceback (most recent call last):\n  File \"/root/.hermes/dual-review/judge.py\", line 351, in <module>\n  File \"/root/.hermes/dual-review/judge.py\", line 199, in itemize\n    n_pass = sum(1 for s in samples if s[\"verdict\"] == \"pass\")\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n"
+}

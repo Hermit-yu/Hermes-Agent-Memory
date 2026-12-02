@@ -1,0 +1,55 @@
+{
+  "config": {
+    "current_hash": "4a27c2fc5774527dcc6dd213273aec512f854b920f6d1a2565543c7b49e30f0e",
+    "history": [
+      {
+        "id": "SNAP-20261203-034553-4a27c2fc",
+        "timestamp": "2026-12-02T19:45:53.979644+00:00",
+        "hash": "4a27c2fc5774527dcc6dd213273aec512f854b920f6d1a2565543c7b49e30f0e",
+        "file": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/G5-configuration/../../governance/G5-configuration/config-snapshots/SNAP-20261203-034553-4a27c2fc.yaml",
+        "action": "baseline",
+        "note": "snap1"
+      },
+      {
+        "id": "SNAP-20261203-034554-beb00102",
+        "timestamp": "2026-12-02T19:45:54.072727+00:00",
+        "hash": "beb001028cf333b7841a23502d13a652f4d88fd42b3df2377e3a5c8b5359f08b",
+        "file": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/G5-configuration/../../governance/G5-configuration/config-snapshots/SNAP-20261203-034554-beb00102.yaml",
+        "action": "change",
+        "note": "snap2"
+      },
+      {
+        "id": "ROLL-20261203-034554",
+        "timestamp": "2026-12-02T19:45:54.179841+00:00",
+        "hash": "4a27c2fc5774527dcc6dd213273aec512f854b920f6d1a2565543c7b49e30f0e",
+        "file": "/root/.hermes/cache/scratch/hef-test-config.yaml",
+        "action": "rollback",
+        "note": "rolled to SNAP-20261203-034553-4a27c2fc"
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "id": "SNAP-20261203-034553-4a27c2fc",
+      "type": "config_snapshot",
+      "timestamp": "2026-12-02T19:45:53.979644+00:00",
+      "hash": "4a27c2fc5774527dcc6dd213273aec512f854b920f6d1a2565543c7b49e30f0e",
+      "action": "baseline"
+    },
+    {
+      "id": "SNAP-20261203-034554-beb00102",
+      "type": "config_snapshot",
+      "timestamp": "2026-12-02T19:45:54.072727+00:00",
+      "hash": "beb001028cf333b7841a23502d13a652f4d88fd42b3df2377e3a5c8b5359f08b",
+      "action": "change"
+    },
+    {
+      "id": "ROLL-20261203-034554",
+      "type": "rollback",
+      "timestamp": "2026-12-02T19:45:54.179841+00:00",
+      "rolled_to": "SNAP-20261203-034553-4a27c2fc",
+      "target_hash": "4a27c2fc5774527dcc6dd213273aec512f854b920f6d1a2565543c7b49e30f0e",
+      "result_hash": "4a27c2fc5774527dcc6dd213273aec512f854b920f6d1a2565543c7b49e30f0e"
+    }
+  ]
+}

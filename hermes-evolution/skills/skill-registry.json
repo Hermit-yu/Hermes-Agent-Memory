@@ -1,0 +1,29 @@
+{
+  "skills": [
+    {
+      "name": "netopt-canary",
+      "stage": "approved",
+      "created": "2026-12-02T19:51:33.056396+00:00",
+      "history": [
+        {
+          "ts": "2026-12-02T19:51:33.056422+00:00",
+          "from": null,
+          "to": "draft",
+          "reason": "created"
+        },
+        {
+          "ts": "2026-12-02T19:51:41.852813+00:00",
+          "from": "draft",
+          "to": "testing",
+          "reason": "promote_after_quality_gate"
+        },
+        {
+          "ts": "2026-12-02T19:51:59.241634+00:00",
+          "from": "testing",
+          "to": "approved",
+          "reason": "tests_passed"
+        }
+      ]
+    }
+  ]
+}

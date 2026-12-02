@@ -1,0 +1,17 @@
+{
+  "task_id": "TASK-002",
+  "title": "G3 重试封装",
+  "answers": {
+    "goal_understood": true,
+    "plan_reasonable": true,
+    "execution_effective": true,
+    "tools_correct": true,
+    "no_repeat_errors": true,
+    "user_rework_needed": false,
+    "worth_distilling": true
+  },
+  "evidence": [
+    "python3 retry_policy.py 三路径输出 ok/degraded-mode/PASS"
+  ],
+  "distill_route": "experiences: 熔断测试须用真实冷却期"
+}
