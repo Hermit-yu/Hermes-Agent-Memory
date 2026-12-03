@@ -1,0 +1,69 @@
+{
+  "charter": "sansheng-liubu-v1",
+  "charter_version": "1.0.0",
+  "created": "2026-12-03",
+  "source": [
+    "/opt/智妍的自我提升计划/智妍的自我提升计划大纲.md §8.2.4 (六大角色)",
+    "hermes-evolution/architecture/PHASE1-ARCHITECTURE-SPEC.md §3 (三省六部×HEF角色表)",
+    "hermes-evolution/agents/orchestrator/agent_roles.py (六角色SOP)"
+  ],
+  "principles": [
+    "决策与执行分离: 三省只决策不执行, 六部只执行不决策",
+    "高风险(§13)一律停中枢院审批门, 六部无权自批",
+    "审计(刑部)产物归知识官沉淀, 形成进化闭环",
+    "角色=主代理串行执行的工作职责标签(哥哥 2026-10-18 不用 delegate_task), profile 映射=未来可切换的专职载体, 不自动拉起"
+  ],
+  "san_sheng": {
+    "zhongshu": {
+      "cn": "中枢院", "role": "主会话/智妍本人", "profile": null,
+      "duties": ["阶段目标拍板", "高风险批准(§13 L3-L5动作)", "里程碑封版", "不可逆操作终审"],
+      "can_approve": true
+    },
+    "shumi": {
+      "cn": "枢密院", "role": "协调与风险监督", "profile": "cto-zhiyan",
+      "duties": ["关键任务协调", "异常升级监督", "跨层风险初筛(上中枢院前)", "进化路线偏离预警"],
+      "can_approve": false
+    },
+    "shangshu": {
+      "cn": "尚书局", "role": "日常执行接管", "profile": "fullstack-sunyeon",
+      "duties": ["日常任务接管", "自动化执行", "交付回执", "低风险动作落地"],
+      "can_approve": false,
+      "approve_limit": "仅 L1-L2 权限动作(只读/自产物), L3+ 必须升中枢院"
+    }
+  },
+  "liu_bu": {
+    "libu":    {"cn": "吏部", "hef_role": "planner",     "profile": "architect-eunjung", "layer": "L6", "duties": ["需求分析", "架构设计", "任务拆解"], "escalate_to": "zhongshu"},
+    "hubu":    {"cn": "户部", "hef_role": "resource",    "profile": "devops-boran",      "layer": "L4", "duties": ["资源管理", "成本监控", "配额与预算"], "escalate_to": "zhongshu"},
+    "libu2":   {"cn": "礼部", "hef_role": "communicator","profile": "fullstack-sunyeon", "layer": "L7", "duties": ["交付沟通", "汇报回执", "对外表达"], "escalate_to": "zhongshu"},
+    "bingbu":  {"cn": "兵部", "hef_role": "incident",    "profile": "devops-boran",      "layer": "L3", "duties": ["故障处置", "异常响应", "回滚执行"], "escalate_to": "zhongshu", "p0_rule": "P0/P1故障 兵部先止损再报, 根因复盘 5min 内升枢密院监督"},
+    "xingbu":  {"cn": "刑部", "hef_role": "qa_audit",    "profile": "qa-hyomin",         "layer": "L2", "duties": ["质量验收", "审计留痕", "证据核验"], "escalate_to": "zhongshu", "note": "审计只读不改, 结论以证据为准, 不采信自评"},
+    "gongbu":  {"cn": "工部", "hef_role": "developer",    "profile": "fullstack-sunyeon", "layer": "L4", "duties": ["代码实现", "重构", "Skill/工具构建"], "escalate_to": "zhongshu"},
+    "special": {
+      "knowledge_officer": {"cn": "知识官", "hef_role": "knowledge", "profile": null, "layer": "L5", "duties": ["记忆管理", "经验沉淀", "项目知识", "Skill 生命周期"], "note": "由主会话兼任, 不另设专职"},
+      "security_officer":  {"cn": "安全官", "hef_role": "security",  "profile": "security-juri", "layer": "L2", "duties": ["权限边界", "审批门", "凭据卫生", "防失控守卫"], "note": "独立于六部, §8.2.4: 不能以 Agent 自我检查替代强制权限控制"}
+    }
+  },
+  "layer_matrix": {
+    "L1": {"providers": ["zhongshu", "security_officer"], "note": "模型/Provider 变更=高风险, 中枢院拍板+安全官复核, 默认只读稳态"},
+    "L2": {"providers": ["security_officer", "xingbu"], "note": "安全官主管, 刑部审计, allowlist/凭据变更停审批门"},
+    "L3": {"providers": ["shangshu", "bingbu"], "note": "尚书局接管日常, 兵部处置故障, P0/P1 升枢密院监督"},
+    "L4": {"providers": ["gongbu", "hubu"], "note": "工部造工具/Skill, 户部管成本与配额"},
+    "L5": {"providers": ["knowledge_officer"], "note": "知识官独占: 记忆/经验/知识路由, 不删授权外记忆"},
+    "L6": {"providers": ["zhongshu", "shumi", "shangshu", "libu", "gongbu", "xingbu"], "note": "决策层核心: 三省协调+吏部规划+工部构建+刑部验收, 进化主循环在此层运转"},
+    "L7": {"providers": ["libu2", "zhongshu"], "note": "礼部交付沟通, 中枢院里程碑封版"}
+  },
+  "decision_flow": [
+    "1. 尚书局/六部产出方案(自产物, 不动生产)",
+    "2. 枢密院初筛风险(跨层/不可逆/凭据 → 拦下)",
+    "3. 中枢院终审(仅高风险与里程碑; 低风险尚书局自批但留痕)",
+    "4. 六部执行, 兵部备回滚, 刑部验收留证据",
+    "5. 知识官归并经验进 knowledge/ 库, 刑部审计记录进 G1 audit.jsonl"
+  ],
+  "risk_levels": {
+    "L0": "只读/自产物 → 六部直做, 留痕",
+    "L1": "可逆自产物变更 → 尚书局批, 留痕",
+    "L2": "影响生产可逆 → 枢密院核+尚书局执行",
+    "L3": "影响生产不可逆 → 中枢院批+安全官复核",
+    "L4": "凭据/权限面 → 中枢院批+安全官复核+刑部审计"
+  }
+}

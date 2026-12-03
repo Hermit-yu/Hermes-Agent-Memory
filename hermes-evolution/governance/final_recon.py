@@ -107,6 +107,23 @@ p1, p2_ = f"{BASE}/knowledge/evidence-index.json", f"{BASE}/knowledge/experience
 ok = os.path.exists(p1) and os.path.exists(p2_)
 check("E7 知识归并产物", ok, f"evidence-index={os.path.exists(p1)}, experience-library={os.path.exists(p2_)}")
 
+# 三省六部制度 live 引擎
+charter_f = f"{BASE}/governance/sansheng-liubu/charter.json"
+council_f = f"{BASE}/governance/sansheng-liubu/council.py"
+lastchk = f"{BASE}/governance/sansheng-liubu/decisions/last-check.json"
+ok = os.path.exists(charter_f) and os.path.exists(council_f) and os.path.exists(lastchk)
+det = "charter+council+last-check 缺失"
+if ok:
+    chk = jload(lastchk)
+    ch = jload(charter_f)
+    ok = chk.get("verdict") == "PASS" and not chk.get("problems") \
+         and len(ch["san_sheng"]) == 3 and len([k for k in ch["liu_bu"] if k != "special"]) == 6 \
+         and len(ch["liu_bu"]["special"]) == 2 and len(ch["layer_matrix"]) == 7
+    det = (f"last-check verdict={chk.get('verdict')}, problems={chk.get('problems')}, "
+           f"三省={len(ch['san_sheng'])}, 六部={len([k for k in ch['liu_bu'] if k!='special'])}, "
+           f"特职=2, 七层矩阵={len(ch['layer_matrix'])}层, 风险级={list(ch['risk_levels'])}")
+check("三省六部制度(charter+council live)", ok, det)
+
 print("=" * 50)
 n_pass = sum(1 for _, o, _ in results if o)
 print(f"  最终确定性对账: {n_pass}/{len(results)}")

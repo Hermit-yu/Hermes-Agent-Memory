@@ -1,6 +1,6 @@
 {
- "index_generated_at": "2026-12-02T21:29:52.130295+00:00",
- "count": 40,
+ "index_generated_at": "2026-12-03T04:48:39.907300+00:00",
+ "count": 41,
  "evidence": [
   {
    "kind": "build",
@@ -190,6 +190,11 @@
   {
    "kind": "review",
    "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-052503.json",
+   "exists": true
+  },
+  {
+   "kind": "review",
+   "source": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/verdicts/PHASE6-verdict-20261203-053324.json",
    "exists": true
   },
   {

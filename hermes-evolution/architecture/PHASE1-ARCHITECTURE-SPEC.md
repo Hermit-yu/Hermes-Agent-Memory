@@ -53,6 +53,8 @@
 | (特) 知识官 | Knowledge | 主会话 | — | 枢密院 |
 | (特) 安全官 | Security | security-juri | 尚书局 | 枢密院 |
 
+**Live 引擎（2026-12-03 落地）**: 上表制度已实装为 `governance/sansheng-liubu/charter.json`（七层映射+风险级 L0-L4+审批链）+ `council.py`（`route` 出决策单、`check` 校验 profile 存在性/矩阵悬空引用，fail-closed）。P7 调度器 `council-check` 任务每日跑 `check`。角色仍是工作职责标签（不用 delegate_task），profile 列为未来可切换的专职载体。
+
 ## 4. Phase 1 交付物清单
 
 - [x] 七层映射规范（本文档）

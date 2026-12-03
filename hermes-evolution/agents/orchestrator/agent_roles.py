@@ -11,7 +11,7 @@ delegate_task，角色作为工作流职责标签使用，由主代理按角色 
 import json, sys
 
 ROLES = {
-    "main":      {"duties": ["总目标", "统筹", "最终交付", "阶段验收结论"], "sop": "决策拍板+风险升级，见 governance/三省六部"},
+    "main":      {"duties": ["总目标", "统筹", "最终交付", "阶段验收结论"], "sop": "决策拍板+风险升级; 三省六部制度见 governance/sansheng-liubu/charter.json, 路由走 council.py route"},
     "planner":   {"duties": ["需求分析", "架构设计", "任务拆解"], "sop": "产出 plan.json 并过 validate_plan.py check，8 项缺一不可"},
     "developer": {"duties": ["代码实现", "重构", "工程修改"], "sop": "优先复用现有能力；工作区隔离；每次修改带测试"},
     "research":  {"duties": ["技术研究", "信息收集", "方案比较"], "sop": "结论区分 事实/推断/假设；多来源对比；附证据链接"},

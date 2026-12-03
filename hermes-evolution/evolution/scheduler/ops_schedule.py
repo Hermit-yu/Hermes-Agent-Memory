@@ -41,6 +41,8 @@ TASKS = {
                         "args": ["audit"], "risk": "low"},
     "security-check":  {"desc": "安全检查(静态守卫+配置面)", "script": os.path.join(BASE, "evaluator", "e7_static_guard.py"),
                         "args": [], "risk": "low"},
+    "council-check":   {"desc": "三省六部制度健康检查(profile/矩阵/路由)", "script": os.path.join(os.path.dirname(BASE), "governance", "sansheng-liubu", "council.py"),
+                        "args": ["check"], "risk": "low"},
     "quarterly-arch":  {"desc": "每季度架构评估",        "script": None, "args": [], "risk": "approval",
                         "note": "生成成熟度重评+架构调整提案, 需人工审批后执行(§17)"},
     "route-adjust":    {"desc": "进化路线调整",          "script": os.path.join(BASE, "planning", "evolve_plan.py"),

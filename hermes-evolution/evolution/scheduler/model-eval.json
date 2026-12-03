@@ -1,18 +1,14 @@
 {
- "evaluated_at": "2026-12-02T21:29:52.346053+00:00",
+ "evaluated_at": "2026-12-03T04:48:40.146110+00:00",
  "judge_model": "sensenova-6.8-flash-lite (via judge.py itemize 3-sample majority)",
- "verdict_files_scanned": 30,
- "machine_verdicts": 19,
+ "verdict_files_scanned": 31,
+ "machine_verdicts": 20,
  "failclosed_records": 11,
- "valid_rate": 0.63,
- "fully_consistent_runs": 0,
+ "valid_rate": 0.65,
+ "fully_consistent_runs": 1,
  "verdict_flips_between_runs": 9,
  "drift_note": "flips>0 = 同证据不同时间 verdict 翻转, 如实记录; 处置=证据消歧+采样多数决, 非掩盖",
  "verdict_history": [
-  [
-   "PHASE6-verdict-20261203-044543.json",
-   "PASS"
-  ],
   [
    "PHASE6-verdict-20261203-044703.json",
    "FAIL"
@@ -55,6 +51,10 @@
   ],
   [
    "PHASE6-verdict-20261203-052503.json",
+   "PASS"
+  ],
+  [
+   "PHASE6-verdict-20261203-053324.json",
    "PASS"
   ]
  ]
