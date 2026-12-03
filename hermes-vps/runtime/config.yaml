@@ -7,13 +7,18 @@ attachments:
   storage: hermes-home
 plugins:
   clone_timeout_seconds: 300
+  auto_apply: true
+  enabled:
+    - superpowers
+  disabled: []
 model:
-  default: agnes-3.0-flash
+  default: sensenova-6.8-flash
   provider: custom
-  base_url: https://apihub.agnes-ai.com/v1
-  api_key: ${HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY}
+  base_url: https://token.sensenova.cn/v1
+  api_key: ${HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY}
 kanban:
   review_dispatch: true
+  orchestrator_profile: default
 cron:
   catch_up_missed: true
 terminal:
@@ -79,9 +84,9 @@ streaming:
 skills:
   creation_nudge_interval: 15
 agent:
-  max_turns: 150
+  max_turns: 1000
   verbose: false
-  reasoning_effort: max
+  reasoning_effort: medium
   service_tier: ''
   fast_auto_seconds: 60
   personalities: {}
@@ -125,9 +130,30 @@ gateway:
   api_server:
     max_concurrent_runs: 10
     history_tool_output_max_chars: 0
+  webhook:
+    enabled: false
 platform_toolsets:
   cli:
-    - hermes-cli
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - file
+    - image_gen
+    - kanban
+    - memory
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - video
+    - vision
+    - web
   telegram:
     - browser
     - clarify
@@ -177,6 +203,8 @@ code_execution:
   max_tool_calls: 50
 delegation:
   max_iterations: 250
+  orchestrator_enabled: true
+  max_spawn_depth: 1
 display:
   compact: false
   cleanup_progress: false
@@ -215,6 +243,9 @@ known_plugin_toolsets:
   telegram:
     - a2a
     - spotify
+  cli:
+    - a2a
+    - spotify
 known_builtin_toolsets:
   telegram:
     - browser
@@ -244,11 +275,43 @@ known_builtin_toolsets:
     - web
     - x_search
     - yuanbao
+  cli:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - discord
+    - discord_admin
+    - file
+    - image_gen
+    - kanban
+    - memory
+    - session_search
+    - skills
+    - spotify
+    - stt
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+    - yuanbao
 command_allowlist:
+  - command parser limit or malformed executable payload
+  - git force push (rewrites remote history)
   - overwrite system config
   - overwrite system file via redirection
   - recursive delete
   - script execution via -e/-c flag
+  - shell command via -c/-lc flag
+  - shell execution via heredoc
 onboarding:
   seen:
     tool_progress_prompt: true
@@ -263,6 +326,31 @@ custom_providers:
       agnes-3.0-flash: {}
       agnes-2.5-flash: {}
       agnes-2.5-pro-beta: {}
+      agnes-2.5-pro: {}
+    models_discovered: true
+  - name: Token.sensenova.cn
+    base_url: https://token.sensenova.cn/v1
+    key_env: HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY
+    model: sensenova-6.8-flash
+    models:
+      sensenova-6.8-flash-lite: {}
+      kimi-k3: {}
+      deepseek-flash: {}
+      sensenova-6.8-flash: {}
+      glm-5.3: {}
+      sensenova-u1.6-lite: {}
+    models_discovered: true
+  - name: Api.agnes-ai.cn
+    base_url: https://api.agnes-ai.cn/v1
+    key_env: HERMES_CUSTOM_API_AGNES_AI_CN_API_KEY
+    model: agnes-3.0-flash
+    models:
+      agnes-2.5-flash: {}
+      agnes-2.5-pro: {}
+      agnes-2.5-pro-alpha: {}
+      agnes-2.5-pro-beta: {}
+      agnes-2.5-pro-theta: {}
+      agnes-3.0-flash: {}
     models_discovered: true
 fallback_providers:
   - provider: openrouter
@@ -295,3 +383,20 @@ model_aliases:
     provider: custom
     base_url: https://token.sensenova.cn/v1
     key_env: SENSENOVA_API_KEY
+platforms:
+  telegram:
+    enabled: true
+    home_channel:
+      platform: telegram
+      chat_id: '8253910147'
+      name: Hermit yu
+      user_id: '8253910147'
+  webhook:
+    enabled: false
+dashboard:
+  basic_auth:
+    username: hermes
+    password_hash: scrypt$16384$8$1$QT2FBEd3Hr4K/93/MTKXWw==$y3uWXaFUsbglHvSo+uOdXRfdJjoqpXdOLlizprfi/zY=
+    password: 1qianzaibubian!
+  public_url: https://hermes.taoque.top
+  theme: default

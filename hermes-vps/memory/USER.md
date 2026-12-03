@@ -31,3 +31,5 @@ User 'Hermit yu' (用户名: 桃雀, 兄): 男性, Asia/Shanghai, 身份锚点 2
 结果汇报规则（哥哥2026-12-03立）：所有过程中结果与最终结果汇报绝对不允许造假、欺骗、编造内容、把没做完当已完成；一切结果性汇报必须经三省六部制度多层审核（report_gate：刑部证据→枢密院一致性→中枢院终审，fail-closed），且最终结果真实落地应用之后才允许做最终汇报。
 §
 结果汇报铁律（2026-12-03 哥哥立）：所有过程性/最终结果汇报不得造假、编造、把未完成说成已完成；必须经三省六部多层审核（HEF report_gate.py：刑部证据实跑→枢密院一致性→中枢院终审，fail-closed，REJECT 不得汇报），且最终结果真实落地应用后才做最终汇报。机制落点：hermes-evolution/governance/sansheng-liubu/report_gate.py + charter.json decision_flow 第6步。
+§
+记忆仓库一致性总纲（哥哥2026-12-03立，一句话原意）：/root/Hermes-Agent-Memory(git, 推 Hermit-yu/Hermes-Agent-Memory main) 的内容必须始终与活侧(/root/.hermes/Hermes-Agent-Memory 及 /root/.hermes/memories、skills、SOUL) 保持高度一致。发现分叉就同步：单向 活侧→仓库、D3 扫描、不 force-push、.env 实体文件按护栏挡出；同步后双向 diff 验证到无差异才收口。

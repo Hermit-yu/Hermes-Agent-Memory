@@ -47,3 +47,7 @@ hermes-vps/profiles/*/state.db*
 # 编程团队工作区运行态/产物 (只镜像结构+README)
 coding-team/src/
 coding-team/tests/
+
+# 嵌套 git 仓 (git 无法镜像嵌套 .git; MANIFEST 纪律: 登记 re-clone 坐标, 内容见 Workspace/MANIFEST.md)
+/Workspace/kpanel-source/
+/Workspace/argon-theme-source/
