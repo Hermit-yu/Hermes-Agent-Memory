@@ -1,4 +1,6 @@
-# 云瞳架构 — Seven-Layer Architecture (L1–L7)
+# Hermes 七层架构快照 — Seven-Layer Architecture (L1–L7)
+
+（本文件为当前 Hermes 环境 L1-L7 实际机制快照；"云瞳"项目已于 2026-10-23 整体拆除，本标题为生成时的误标，2026-12-03 已更正）
 
 **文件**: `hermes-evolution/architecture/ARCHITECTURE.md`
 **生成时间**: 2026-12-03
