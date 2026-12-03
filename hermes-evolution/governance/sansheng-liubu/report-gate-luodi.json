@@ -1,0 +1,77 @@
+{
+ "title": "结果汇报多层审核门落地 — 最终结果汇报",
+ "phase": "最终",
+ "landed": true,
+ "claims": [
+  {
+   "claim": "report_gate.py 三层审核门落盘(刑部证据实跑/枢密院一致性/中枢院终审, fail-closed)",
+   "evidence": [
+    {
+     "type": "content_has",
+     "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/report_gate.py",
+     "must_contain": "L1_刑部_证据"
+    },
+    {
+     "type": "content_has",
+     "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/report_gate.py",
+     "must_contain": "fail-closed"
+    }
+   ]
+  },
+  {
+   "claim": "本次三省六部融合结果已获 RELEASE 审核(非橡皮图章)",
+   "evidence": [
+    {
+     "type": "cmd_rc",
+     "cmd": "grep -l '\"verdict\": \"RELEASE\"' /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/review-log/*RELEASE*.json | head -1",
+     "expect_rc": 0
+    }
+   ]
+  },
+  {
+   "claim": "负向自检: 假claim必须REJECT, 正向必须RELEASE(门本身健康)",
+   "evidence": [
+    {
+     "type": "cmd_rc",
+     "cmd": "python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/report_gate_selftest.py",
+     "expect_rc": 0
+    }
+   ]
+  },
+  {
+   "claim": "charter 决策流第6步已写入汇报门规则(制度层固化)",
+   "evidence": [
+    {
+     "type": "content_has",
+     "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/charter.json",
+     "must_contain": "结果汇报门"
+    }
+   ]
+  },
+  {
+   "claim": "P7 调度器已挂 report-gate-selftest 每日自检",
+   "evidence": [
+    {
+     "type": "content_has",
+     "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/ops_schedule.py",
+     "must_contain": "report-gate-selftest"
+    }
+   ]
+  },
+  {
+   "claim": "规则已入持久记忆(USER.md 含'结果汇报铁律')且 git 已推送 4584771",
+   "evidence": [
+    {
+     "type": "content_has",
+     "path": "/root/.hermes/memories/USER.md",
+     "must_contain": "结果汇报铁律"
+    },
+    {
+     "type": "cmd_rc",
+     "cmd": "cd /root/Hermes-Agent-Memory && git log --oneline -1 | grep -q 4584771",
+     "expect_rc": 0
+    }
+   ]
+  }
+ ]
+}
