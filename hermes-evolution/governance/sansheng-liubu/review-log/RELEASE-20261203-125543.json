@@ -1,0 +1,196 @@
+{
+ "report": "report-sansheng-fusion.json",
+ "title": "三省六部制度融合进七层自学习引擎 — 最终结果汇报",
+ "phase": "最终",
+ "reviewed_at": "2026-12-03T04:55:43.012544+00:00",
+ "layers": {
+  "L1_刑部_证据": {
+   "pass": true,
+   "details": [
+    {
+     "claim_idx": 0,
+     "claim": "charter.json 落盘且结构完整(三省3/六部6/特职2/七层矩阵7层/风险级L0-L4)",
+     "evidence": [
+      {
+       "ev": {
+        "type": "file_exists",
+        "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/charter.json"
+       },
+       "ok": true,
+       "detail": "file_exists /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/charter.json -> True"
+      },
+      {
+       "ev": {
+        "type": "content_has",
+        "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/charter.json",
+        "must_contain": "layer_matrix"
+       },
+       "ok": true,
+       "detail": "content_has 'layer_matrix' in charter.json -> True"
+      },
+      {
+       "ev": {
+        "type": "content_has",
+        "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/charter.json",
+        "must_contain": "risk_levels"
+       },
+       "ok": true,
+       "detail": "content_has 'risk_levels' in charter.json -> True"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 1,
+     "claim": "council.py check 实跑 PASS: 6个profile全部真实存在, 矩阵0悬空 (fail-closed机制抓出过L6悬空并修复)",
+     "evidence": [
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/council.py check",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-l... rc=0 (期望0)"
+      },
+      {
+       "ev": {
+        "type": "json_assert",
+        "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/decisions/last-check.json",
+        "assert": ".verdict=='PASS'"
+       },
+       "ok": true,
+       "detail": "json_assert .verdict=='PASS' in last-check.json -> .verdict='PASS' (期望 'PASS')"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 2,
+     "claim": "route 决策单生成: 高风险任务(凭据)路由到安全官+L4+中枢院审批链",
+     "evidence": [
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/council.py route '轮换 LLM 密钥更新 allowlist' | grep -q '\"risk_level\": \"L4\"'",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-l... rc=0 (期望0)"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 3,
+     "claim": "P7 调度器已接入 council-check 任务, 全链路 overall=PASS, 8项ok+3张审批单",
+     "evidence": [
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/ops_schedule.py run | grep -q '\"overall\": \"PASS\"'",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/o... rc=0 (期望0)"
+      },
+      {
+       "ev": {
+        "type": "content_has",
+        "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/ops_schedule.py",
+        "must_contain": "council-check"
+       },
+       "ok": true,
+       "detail": "content_has 'council-check' in ops_schedule.py -> True"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 4,
+     "claim": "agent_roles.py 原悬空引用(governance/三省六部)已修正指向真实 charter/council",
+     "evidence": [
+      {
+       "ev": {
+        "type": "content_has",
+        "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/agents/orchestrator/agent_roles.py",
+        "must_contain": "sansheng-liubu"
+       },
+       "ok": true,
+       "detail": "content_has 'sansheng-liubu' in agent_roles.py -> True"
+      },
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "! grep -q 'governance/三省六部' /root/.hermes/Hermes-Agent-Memory/hermes-evolution/agents/orchestrator/agent_roles.py",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: ! grep -q 'governance/三省六部' /root/.hermes/Hermes-Agent-Memory/hermes-evolution/a... rc=0 (期望0)"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 5,
+     "claim": "P1 SPEC §3 已补 Live 引擎段落, 文档与代码对齐",
+     "evidence": [
+      {
+       "ev": {
+        "type": "content_has",
+        "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/architecture/PHASE1-ARCHITECTURE-SPEC.md",
+        "must_contain": "Live 引擎"
+       },
+       "ok": true,
+       "detail": "content_has 'Live 引擎' in PHASE1-ARCHITECTURE-SPEC.md -> True"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 6,
+     "claim": "总对账 final_recon 15/15(含新增'三省六部制度'项) 实跑通过",
+     "evidence": [
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/final_recon.py | tail -1 | grep -q '15/15'",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/final_reco... rc=0 (期望0)"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 7,
+     "claim": "git 已入库并推送: fa4ba1f 在 Hermit-yu/Hermes-Agent-Memory main 分支",
+     "evidence": [
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "cd /root/Hermes-Agent-Memory && git log --oneline -1 | grep -q fa4ba1f",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: cd /root/Hermes-Agent-Memory && git log --oneline -1 | grep -q fa4ba1f... rc=0 (期望0)"
+      }
+     ],
+     "all_ok": true
+    }
+   ]
+  },
+  "L2_枢密院_一致性": {
+   "orphan_claims": [],
+   "failed_claims": [],
+   "pass": true
+  },
+  "L3_中枢院_终审": {
+   "landed": true,
+   "pass": true
+  }
+ },
+ "verdict": "RELEASE",
+ "note": "REJECT=禁止按此内容对外汇报; 修复证据后重审 (fail-closed, 不降级放行)"
+}

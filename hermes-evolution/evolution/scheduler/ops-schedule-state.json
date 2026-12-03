@@ -573,6 +573,170 @@
      "file": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/approval-cron-install-20261203.json"
     }
    }
+  },
+  {
+   "ts": "2026-12-03T04:55:42.778879+00:00",
+   "results": {
+    "daily-reflect": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "check",
+      "TASK-002"
+     ],
+     "out": "{\n  \"task_id\": \"TASK-002\",\n  \"status\": \"PASS\",\n  \"missing\": [],\n  \"warnings\": []\n}\n"
+    },
+    "weekly-consolidate": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "run"
+     ],
+     "out": "gent-Memory/hermes-evolution/knowledge/experiences/experience-library.json\",\n  \"/root/.hermes/Hermes-Agent-Memory/hermes-evolution/knowledge/evidence-index.json\",\n  \"/root/.hermes/Hermes-Agent-Memory/hermes-evolution/knowledge/projects/projects.json\"\n ],\n \"evidence_missing\": [],\n \"status\": \"PASS\"\n}\n"
+    },
+    "monthly-assess": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [],
+     "out": " 3,\n      \"config\": true,\n      \"scoring_basis\": [\n        \"workspaces.md 存在=True\"\n      ]\n    },\n    \"current_maturity\": 2,\n    \"target_maturity\": 2,\n    \"gap\": 0,\n    \"gap_type\": \"ok\"\n  }\n}\n\n[saved] /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/assessment/capability-assessment.json\n"
+    },
+    "skill-eval": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "check",
+      "netopt-canary"
+     ],
+     "out": "{\n  \"skill\": \"netopt-canary\",\n  \"stage\": \"approved\",\n  \"quality_gates\": {\n    \"elements_ok\": true,\n    \"missing\": [],\n    \"test_dir\": true\n  }\n}\n"
+    },
+    "model-eval": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "run"
+     ],
+     "out": "{\"machine_verdicts\": 20, \"failclosed_records\": 11, \"valid_rate\": 0.65, \"fully_consistent_runs\": 1, \"verdict_flips_between_runs\": 9}\nreport -> /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/model-eval.json\n"
+    },
+    "tech-debt": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "audit"
+     ],
+     "out": "{\"D1_dead_code\": 15, \"D2_dup_blocks\": 0, \"D3_unused_import\": 0, \"D4_debug_residue\": 54, \"D5_hardcoded_paths\": 3}\ntotal=72 -> /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/governance/tech-debt.json\n"
+    },
+    "security-check": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [],
+     "out": "{\"pass\": true, \"total_hits\": 0, \"files_scanned\": 22, \"hits\": {\"auto_prod_config\": 0, \"auto_approve\": 0, \"delete_audit\": 0}}\nreport: /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/e7-static-guard-scan.json\n"
+    },
+    "council-check": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "check"
+     ],
+     "out": "{\n \"checked_at\": \"2026-12-03T12:55:42.768256\",\n \"charter\": \"sansheng-liubu-v1\",\n \"profiles_referenced\": [\n  \"architect-eunjung\",\n  \"cto-zhiyan\",\n  \"devops-boran\",\n  \"fullstack-sunyeon\",\n  \"qa-hyomin\",\n  \"security-juri\"\n ],\n \"problems\": [],\n \"verdict\": \"PASS\"\n}\n"
+    },
+    "quarterly-arch": {
+     "status": "approval_request",
+     "file": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/approval-quarterly-arch-20261203.json"
+    },
+    "route-adjust": {
+     "status": "approval_request",
+     "file": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/approval-route-adjust-20261203.json"
+    },
+    "cron-install": {
+     "status": "approval_request",
+     "file": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/approval-cron-install-20261203.json"
+    }
+   }
+  },
+  {
+   "ts": "2026-12-03T04:56:12.765214+00:00",
+   "results": {
+    "daily-reflect": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "check",
+      "TASK-002"
+     ],
+     "out": "{\n  \"task_id\": \"TASK-002\",\n  \"status\": \"PASS\",\n  \"missing\": [],\n  \"warnings\": []\n}\n"
+    },
+    "weekly-consolidate": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "run"
+     ],
+     "out": "gent-Memory/hermes-evolution/knowledge/experiences/experience-library.json\",\n  \"/root/.hermes/Hermes-Agent-Memory/hermes-evolution/knowledge/evidence-index.json\",\n  \"/root/.hermes/Hermes-Agent-Memory/hermes-evolution/knowledge/projects/projects.json\"\n ],\n \"evidence_missing\": [],\n \"status\": \"PASS\"\n}\n"
+    },
+    "monthly-assess": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [],
+     "out": " 3,\n      \"config\": true,\n      \"scoring_basis\": [\n        \"workspaces.md 存在=True\"\n      ]\n    },\n    \"current_maturity\": 2,\n    \"target_maturity\": 2,\n    \"gap\": 0,\n    \"gap_type\": \"ok\"\n  }\n}\n\n[saved] /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/assessment/capability-assessment.json\n"
+    },
+    "skill-eval": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "check",
+      "netopt-canary"
+     ],
+     "out": "{\n  \"skill\": \"netopt-canary\",\n  \"stage\": \"approved\",\n  \"quality_gates\": {\n    \"elements_ok\": true,\n    \"missing\": [],\n    \"test_dir\": true\n  }\n}\n"
+    },
+    "model-eval": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "run"
+     ],
+     "out": "{\"machine_verdicts\": 20, \"failclosed_records\": 11, \"valid_rate\": 0.65, \"fully_consistent_runs\": 1, \"verdict_flips_between_runs\": 9}\nreport -> /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/model-eval.json\n"
+    },
+    "tech-debt": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "audit"
+     ],
+     "out": "{\"D1_dead_code\": 15, \"D2_dup_blocks\": 0, \"D3_unused_import\": 0, \"D4_debug_residue\": 54, \"D5_hardcoded_paths\": 3}\ntotal=72 -> /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/governance/tech-debt.json\n"
+    },
+    "security-check": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [],
+     "out": "{\"pass\": true, \"total_hits\": 0, \"files_scanned\": 22, \"hits\": {\"auto_prod_config\": 0, \"auto_approve\": 0, \"delete_audit\": 0}}\nreport: /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/evaluator/e7-static-guard-scan.json\n"
+    },
+    "council-check": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [
+      "check"
+     ],
+     "out": "{\n \"checked_at\": \"2026-12-03T12:56:12.526342\",\n \"charter\": \"sansheng-liubu-v1\",\n \"profiles_referenced\": [\n  \"architect-eunjung\",\n  \"cto-zhiyan\",\n  \"devops-boran\",\n  \"fullstack-sunyeon\",\n  \"qa-hyomin\",\n  \"security-juri\"\n ],\n \"problems\": [],\n \"verdict\": \"PASS\"\n}\n"
+    },
+    "report-gate-selftest": {
+     "status": "ok",
+     "rc": 0,
+     "args_used": [],
+     "out": "{\n \"selftest\": \"report_gate\",\n \"negative_reject\": true,\n \"positive_release\": true,\n \"verdict\": \"PASS\"\n}\n"
+    },
+    "quarterly-arch": {
+     "status": "approval_request",
+     "file": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/approval-quarterly-arch-20261203.json"
+    },
+    "route-adjust": {
+     "status": "approval_request",
+     "file": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/approval-route-adjust-20261203.json"
+    },
+    "cron-install": {
+     "status": "approval_request",
+     "file": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/approval-cron-install-20261203.json"
+    }
+   }
   }
  ]
 }

@@ -43,6 +43,8 @@ TASKS = {
                         "args": [], "risk": "low"},
     "council-check":   {"desc": "三省六部制度健康检查(profile/矩阵/路由)", "script": os.path.join(os.path.dirname(BASE), "governance", "sansheng-liubu", "council.py"),
                         "args": ["check"], "risk": "low"},
+    "report-gate-selftest": {"desc": "结果汇报门自检(负向测试必须REJECT, 正向必须RELEASE)", "script": os.path.join(os.path.dirname(BASE), "governance", "sansheng-liubu", "report_gate_selftest.py"),
+                        "args": [], "risk": "low"},
     "quarterly-arch":  {"desc": "每季度架构评估",        "script": None, "args": [], "risk": "approval",
                         "note": "生成成熟度重评+架构调整提案, 需人工审批后执行(§17)"},
     "route-adjust":    {"desc": "进化路线调整",          "script": os.path.join(BASE, "planning", "evolve_plan.py"),

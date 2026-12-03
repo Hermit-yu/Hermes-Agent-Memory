@@ -1,5 +1,5 @@
 {
- "audited_at": "2026-12-03T04:48:40.232691+00:00",
+ "audited_at": "2026-12-03T04:56:12.405904+00:00",
  "files_scanned": 11,
  "debts": {
   "D1_dead_code": {
@@ -74,19 +74,19 @@
     {
      "file": "scheduler/ops_schedule.py",
      "func": "list_sched",
-     "line": 80,
+     "line": 82,
      "note": "无外部引用(可能为模块工具函数, 需人工确认)"
     },
     {
      "file": "scheduler/ops_schedule.py",
      "func": "_resolve_args",
-     "line": 86,
+     "line": 88,
      "note": "无外部引用(可能为模块工具函数, 需人工确认)"
     },
     {
      "file": "scheduler/ops_schedule.py",
      "func": "run_all",
-     "line": 105,
+     "line": 107,
      "note": "无外部引用(可能为模块工具函数, 需人工确认)"
     },
     {
@@ -271,31 +271,31 @@
     },
     {
      "file": "scheduler/ops_schedule.py",
-     "line": 71,
+     "line": 73,
      "snippet": "print(f\"PAUSED: {name} (写回 {os.path.basename(STATE)}, 调度器跳过该项)\")",
      "kind": "print-debug"
     },
     {
      "file": "scheduler/ops_schedule.py",
-     "line": 78,
+     "line": 80,
      "snippet": "print(f\"RESUMED: {name}\")",
      "kind": "print-debug"
     },
     {
      "file": "scheduler/ops_schedule.py",
-     "line": 82,
+     "line": 84,
      "snippet": "print(json.dumps({\"tasks\": {k: {\"desc\": v[\"desc\"], \"risk\": v[\"risk\"], \"paused\": ",
      "kind": "print-debug"
     },
     {
      "file": "scheduler/ops_schedule.py",
-     "line": 145,
+     "line": 147,
      "snippet": "print(json.dumps({\"run_at\": st[\"history\"][-1][\"ts\"], \"results\": results,",
      "kind": "print-debug"
     },
     {
      "file": "scheduler/ops_schedule.py",
-     "line": 161,
+     "line": 163,
      "snippet": "print(__doc__); sys.exit(1)",
      "kind": "print-debug"
     },

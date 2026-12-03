@@ -1,5 +1,5 @@
 {
- "evaluated_at": "2026-12-03T04:48:40.146110+00:00",
+ "evaluated_at": "2026-12-03T04:56:12.313450+00:00",
  "judge_model": "sensenova-6.8-flash-lite (via judge.py itemize 3-sample majority)",
  "verdict_files_scanned": 31,
  "machine_verdicts": 20,

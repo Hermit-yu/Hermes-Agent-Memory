@@ -1,0 +1,60 @@
+{
+  "title": "三省六部制度融合进七层自学习引擎 — 最终结果汇报",
+  "phase": "最终",
+  "landed": true,
+  "claims": [
+    {
+      "claim": "charter.json 落盘且结构完整(三省3/六部6/特职2/七层矩阵7层/风险级L0-L4)",
+      "evidence": [
+        {"type": "file_exists", "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/charter.json"},
+        {"type": "content_has", "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/charter.json", "must_contain": "layer_matrix"},
+        {"type": "content_has", "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/charter.json", "must_contain": "risk_levels"}
+      ]
+    },
+    {
+      "claim": "council.py check 实跑 PASS: 6个profile全部真实存在, 矩阵0悬空 (fail-closed机制抓出过L6悬空并修复)",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/council.py check", "expect_rc": 0},
+        {"type": "json_assert", "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/decisions/last-check.json", "assert": ".verdict=='PASS'"}
+      ]
+    },
+    {
+      "claim": "route 决策单生成: 高风险任务(凭据)路由到安全官+L4+中枢院审批链",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/council.py route '轮换 LLM 密钥更新 allowlist' | grep -q '\"risk_level\": \"L4\"'", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "P7 调度器已接入 council-check 任务, 全链路 overall=PASS, 8项ok+3张审批单",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/ops_schedule.py run | grep -q '\"overall\": \"PASS\"'", "expect_rc": 0},
+        {"type": "content_has", "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/evolution/scheduler/ops_schedule.py", "must_contain": "council-check"}
+      ]
+    },
+    {
+      "claim": "agent_roles.py 原悬空引用(governance/三省六部)已修正指向真实 charter/council",
+      "evidence": [
+        {"type": "content_has", "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/agents/orchestrator/agent_roles.py", "must_contain": "sansheng-liubu"},
+        {"type": "cmd_rc", "cmd": "! grep -q 'governance/三省六部' /root/.hermes/Hermes-Agent-Memory/hermes-evolution/agents/orchestrator/agent_roles.py", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "P1 SPEC §3 已补 Live 引擎段落, 文档与代码对齐",
+      "evidence": [
+        {"type": "content_has", "path": "/root/.hermes/Hermes-Agent-Memory/hermes-evolution/architecture/PHASE1-ARCHITECTURE-SPEC.md", "must_contain": "Live 引擎"}
+      ]
+    },
+    {
+      "claim": "总对账 final_recon 15/15(含新增'三省六部制度'项) 实跑通过",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "python3 /root/.hermes/Hermes-Agent-Memory/hermes-evolution/governance/final_recon.py | tail -1 | grep -q '15/15'", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "git 已入库并推送: fa4ba1f 在 Hermit-yu/Hermes-Agent-Memory main 分支",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "cd /root/Hermes-Agent-Memory && git log --oneline -1 | grep -q fa4ba1f", "expect_rc": 0}
+      ]
+    }
+  ]
+}
