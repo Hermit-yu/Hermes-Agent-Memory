@@ -3,7 +3,7 @@
 > Long-term identity, memory, governance, project source, and recovery archive for Ziyan/Hermes.
 > 智妍/Hermes 的长期人格、记忆、治理、项目源文件和恢复归档仓库。
 
-日常先看：[`REPOSITORY-INDEX.md`](REPOSITORY-INDEX.md)（双语仓库导航）。
+日常先看：[`REPOSITORY-INDEX.md`](REPOSITORY-INDEX.md)（简版导航）· [`REPOSITORY-MAP.md`](REPOSITORY-MAP.md)（**全量地图 + 搬家/换机手册 + 一致性纪律**，检索与迁移都看它）。
 
 ## Authority / 权威来源
 
