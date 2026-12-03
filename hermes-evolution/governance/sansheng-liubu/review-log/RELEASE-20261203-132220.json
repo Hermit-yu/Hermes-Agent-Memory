@@ -1,0 +1,156 @@
+{
+ "report": "report-fullsync.json",
+ "title": "全量对齐: 仓库与活侧(/root/.hermes)高度一致 — 最终结果汇报",
+ "phase": "最终",
+ "reviewed_at": "2026-12-03T05:22:20.681303+00:00",
+ "layers": {
+  "L1_刑部_证据": {
+   "pass": true,
+   "details": [
+    {
+     "claim_idx": 0,
+     "claim": "活侧→仓库同步完成, 双向diff无实质分叉(活侧独有0/内容不同0)",
+     "evidence": [
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "test \"$(diff -rq /root/.hermes/Hermes-Agent-Memory /root/Hermes-Agent-Memory --exclude=.git --exclude=kpanel-source --exclude=argon-theme-source --exclude=review-log --exclude=report-fullsync.json 2>/dev/null | grep -vE '^Only in /root/Hermes-Agent-Memory:' | grep -cE '^Only in /root/.hermes|^Files')\" = 0",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: test \"$(diff -rq /root/.hermes/Hermes-Agent-Memory /root/Hermes-Agent-Memory --e... rc=0 (期望0)"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 1,
+     "claim": "嵌套仓kpanel/argon挡出git, re-clone坐标登记",
+     "evidence": [
+      {
+       "ev": {
+        "type": "content_has",
+        "path": "/root/Hermes-Agent-Memory/.gitignore",
+        "must_contain": "/Workspace/kpanel-source/"
+       },
+       "ok": true,
+       "detail": "content_has '/Workspace/kpanel-source/' in .gitignore -> True"
+      },
+      {
+       "ev": {
+        "type": "content_has",
+        "path": "/root/Hermes-Agent-Memory/Workspace/MANIFEST.md",
+        "must_contain": "kejilion/KPanel"
+       },
+       "ok": true,
+       "detail": "content_has 'kejilion/KPanel' in MANIFEST.md -> True"
+      },
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "git -C /root/Hermes-Agent-Memory check-ignore -q Workspace/kpanel-source/README.md",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: git -C /root/Hermes-Agent-Memory check-ignore -q Workspace/kpanel-source/README.... rc=0 (期望0)"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 2,
+     "claim": "运行时镜像补齐(USER.md/config.yaml对齐活侧)",
+     "evidence": [
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "diff -q /root/.hermes/memories/USER.md /root/Hermes-Agent-Memory/hermes-vps/memory/USER.md",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: diff -q /root/.hermes/memories/USER.md /root/Hermes-Agent-Memory/hermes-vps/memo... rc=0 (期望0)"
+      },
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "diff -q /root/.hermes/config.yaml /root/Hermes-Agent-Memory/hermes-vps/runtime/config.yaml",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: diff -q /root/.hermes/config.yaml /root/Hermes-Agent-Memory/hermes-vps/runtime/c... rc=0 (期望0)"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 3,
+     "claim": "全量对齐commit f8ab3c8已推main(本地+远程均可验证)",
+     "evidence": [
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "git -C /root/Hermes-Agent-Memory log -1 --oneline origin/main | grep -q f8ab3c8",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: git -C /root/Hermes-Agent-Memory log -1 --oneline origin/main | grep -q f8ab3c8... rc=0 (期望0)"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 4,
+     "claim": "凭据卫生: 全部36个.env为软链(120000), 活侧无明文key进git",
+     "evidence": [
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "test \"$(git -C /root/Hermes-Agent-Memory ls-files -s | awk '$1==\"120000\" && $0 ~ /\\.env/ {c++} END{print c+0}')\" = 36",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: test \"$(git -C /root/Hermes-Agent-Memory ls-files -s | awk '$1==\"120000\" && $0 ~... rc=0 (期望0)"
+      }
+     ],
+     "all_ok": true
+    },
+    {
+     "claim_idx": 5,
+     "claim": "本地工作树无残留未提交, 一致性总纲已入持久记忆",
+     "evidence": [
+      {
+       "ev": {
+        "type": "cmd_rc",
+        "cmd": "test -z \"$(git -C /root/Hermes-Agent-Memory status --short)\"",
+        "expect_rc": 0
+       },
+       "ok": true,
+       "detail": "cmd_rc: test -z \"$(git -C /root/Hermes-Agent-Memory status --short)\"... rc=0 (期望0)"
+      },
+      {
+       "ev": {
+        "type": "content_has",
+        "path": "/root/.hermes/memories/USER.md",
+        "must_contain": "记忆仓库一致性总纲"
+       },
+       "ok": true,
+       "detail": "content_has '记忆仓库一致性总纲' in USER.md -> True"
+      }
+     ],
+     "all_ok": true
+    }
+   ]
+  },
+  "L2_枢密院_一致性": {
+   "orphan_claims": [],
+   "failed_claims": [],
+   "pass": true
+  },
+  "L3_中枢院_终审": {
+   "landed": true,
+   "pass": true
+  }
+ },
+ "verdict": "RELEASE",
+ "note": "REJECT=禁止按此内容对外汇报; 修复证据后重审 (fail-closed, 不降级放行)"
+}
