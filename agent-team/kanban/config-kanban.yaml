@@ -1,0 +1,61 @@
+# Kanban 推荐配置片段（限流优先 · 单主默认 · 大型并行受控）
+#
+# 落点：~/.hermes/config.yaml 的 kanban: 段。
+# 应用方式见 ../docs/应用步骤.md（先备份、逐项 A/B、当场 canary 验证、留回滚）。
+#
+# 官方键名依据：hermes-docs-user-guide → features → kanban 的
+# "Concurrency, scheduling, and child promotion config" 表。
+# 并发上限每个 dispatcher tick 重读，改即生效，无需重启网关。
+
+kanban:
+  # ── 并发闸门（限流第一道闸）────────────────────────────
+  # 全局同时在跑卡数。本机 1 核 + 免费档限流，设小值，宁可排队不可挂。
+  # 官方默认按内存推导(MemTotal/512MiB, clamp 2-8)，我们显式压到 2。
+  max_in_progress: 2
+
+  # 单成员并发上限：某成员被限流时限制它、放行其他成员继续流转。
+  # 官方: "Useful when one agent is slow or rate-limited but others should keep flowing."
+  max_in_progress_per_profile: 1
+
+  # 每次 tick 最多 spawn 数。0 = 暂停派发（限流风暴时可临时置 0 急停）。
+  # 注：max_spawn 也随 tick 重读，置 0 的暂停能穿过 config 保存过程。
+  max_spawn: 1
+
+  # ── 调度节奏 ────────────────────────────────────────
+  # dispatch 间隔。默认 60s。拉长 = 降低瞬时请求密度，对免费档友好。
+  dispatch_interval_seconds: 90
+
+  # ── 失败与熔断（防抖 + 防撞墙）──────────────────────
+  # 同一任务连续 spawn 失败 N 次后自动 blocked（官方默认 2，我们保持）。
+  # 这是 config 层唯一的失败上限键；另有一个 per-task 的 max_retries 属性可
+  # 覆盖本值（非 config 键，建卡时指定）。官方: effective limit 解析顺序 =
+  # task max_retries → dispatcher/config failure_limit → 内建默认。
+  failure_limit: 2
+
+  # ── 子任务自动提升 ──────────────────────────────────
+  # 我们要求扇出前智妍已拍定共享决策、QA 复核依赖，故关闭自动提升，
+  # 子卡停在 todo 等人工(智妍)确认后再 promote，避免半成品并行。
+  auto_promote_children: false
+
+  # ── 复核与编排 ──────────────────────────────────────
+  # 复核派发开（qa-hyomin 走 kanban_request_review/changes 流程）。
+  # ⚠️ review_dispatch 不在官方 kanban config 键表里（本机 config 现有此值，
+  #    可能为历史/插件键）。应用时先 `hermes kanban diagnostics` 核对该键是否被识别，
+  #    未识别则删掉本行，不影响 core 并发闸门。
+  review_dispatch: true
+  # 编排者 profile：默认单主 = 主会话(智妍)。并行时智妍以 cto-zhiyan 身份看板编排。
+  orchestrator_profile: default
+
+  # ── 看板默认工作目录（按需改）────────────────────────
+  # default_workdir: ~/work/active-project
+
+  # ── 迭代预算告警（长任务 checkpoint）────────────────
+  # agent 段（非 kanban 段）可设 agent.budget_warning_ratio，默认 ~0.9。
+  # 长线任务建议设 0.8 提前预警，给 worker 留 persist + 收尾余量。
+
+# ── worker 迭代预算（放在 agent 段或 profile 覆盖）────────
+# agent:
+#   budget_warning_ratio: 0.8
+#
+# 长线/慢 worker 卡（本地 LLM、限流环境）建议逐卡或逐 profile 收紧并发，
+# 而不是全局压死 —— 官方设计意图即 "限制慢的那个、放行快的"。

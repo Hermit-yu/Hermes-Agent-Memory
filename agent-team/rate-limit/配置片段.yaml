@@ -1,0 +1,62 @@
+# 限流应对 · 推荐配置片段
+#
+# 落点：~/.hermes/config.yaml（先备份，逐项 A/B，当场验证，留回滚）。
+# 官方键名依据：hermes-docs-user-guide → features → fallback-providers /
+# provider-routing。带 #约定 标记的为我们自定 SOP，非官方内建。
+#
+# ⚠️ 密钥纪律：api_key 一律用 ${ENV_VAR} 引用，明文绝不进本文件、不进 git（D3 护栏）。
+
+# ── 主模型（当前为 sensenova，免费额度有限）────────────────
+model:
+  default: sensenova-6.8-flash
+  provider: custom
+  base_url: https://token.sensenova.cn/v1
+  api_key: ${HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY}
+  # 约定：单请求超时。免费/慢通道放宽到 120s，避免长回答被切。
+  # (官方 request_timeout_seconds；未设则默认 30s，流式按每次 read 计)
+  request_timeout_seconds: 120
+
+# ── 多级 fallback 链（额度墙/429 的主保险）──────────────────
+# 顺序即优先级：主线额度墙 → 切下一档。官方 fallback_providers(复数,列表)按序尝试。
+# 已知主线 billing exhausted → 自动落 openrouter/free（本机实测已验证此链生效）。
+fallback_providers:
+  - provider: openrouter
+    model: openrouter/free
+    base_url: https://openrouter.ai/api/v1
+    api_mode: chat_completions
+  # 约定：可选第三档（本地/备用），按需启用。本地零 API 成本、零限流，但算力受限：
+  # - provider: custom
+  #   model: my-local-model
+  #   base_url: http://localhost:8000/v1
+  #   key_env: MY_LOCAL_KEY
+
+# ── 退避与切换窗口（限流核心旋钮）────────────────────────
+fallback:
+  # 0(默认)=总切。设 120：主通道声明的 reset 窗口 < 120s 时【不切】，
+  # 由内建指数退避(60s→4h)就地等窗口 —— 减少无谓切换打碎 prompt cache。
+  # 官方原文："A rate-limited primary whose declared reset is sooner than this
+  # many seconds is not swapped for a fallback; the retry backoff waits out the window."
+  min_switch_reset_seconds: 120
+
+# ── 并发闸门（与 kanban/config-kanban.yaml 一致，这里单列提醒）────
+# 并发上限随 dispatcher tick 重读，改即生效，无需重启网关。
+kanban:
+  max_in_progress: 2            # 全局在跑上限（排队）
+  max_in_progress_per_profile: 1 # 单成员上限（被限流的成员受限，其他照常）
+  max_spawn: 1                  # 每 tick 最多 spawn；0=急停
+  dispatch_interval_seconds: 90 # 调度周期，拉长=降瞬时密度
+  failure_limit: 2              # 连续 spawn 失败→blocked，防抖（config 层唯一失败上限键）
+  # 注：per-task 的 max_retries 是任务属性(建卡时指定)，非 config 键，可覆盖 failure_limit。
+  auto_promote_children: false  # 子卡人工确认再 promote（控额度）
+  review_dispatch: true
+  orchestrator_profile: default
+
+# ── cron 长线驱动 ─────────────────────────────────────
+cron:
+  catch_up_missed: true   # 已开启：错过点补跑（长线任务跨天续跑依赖它）
+
+# 约定（自定 SOP，非配置项，落地在流程文档里）：
+# · 降级阶梯 D0-D4 见 限流应对方案.md §八；D2+ 时 max_spawn=0 急停派发。
+# · 优先级 P0-P3 见 §六；额度紧张只派 P0/P1，P3 用 kanban_schedule park 到窗口。
+# · 每日起手通道健康探针见 §十一；扇出并行前必过预检清单。
+# · 长线任务 cron 巡检 job 用 `hermes cron create` 建，见 docs/应用步骤.md。
