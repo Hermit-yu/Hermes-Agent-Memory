@@ -2,7 +2,7 @@
 
 > 内容目录。每个 wiki 页按类型列出，附一句话摘要。
 > 任何查询先读这里定位相关页。
-> 最后更新：2026-12-10 | 总页数：5
+> 最后更新：2026-12-10 | 总页数：13（含 Hermes 官方文档采集 8 个索引页）
 
 ## Entities
 
@@ -18,3 +18,14 @@
 ## Comparisons
 
 ## Queries
+
+## Hermes 官方文档采集（2026-12-10）
+
+- [[hermes-docs-overview]] — **总入口**：254 篇原始文档，raw/docs/ 全文+sha256 溯源
+- [[hermes-docs-getting-started]] — 入门（8篇）：安装/Quickstart/更新/Nix/平台支持
+- [[hermes-docs-user-guide]] — 用户指南（126篇）：CLI/配置/记忆/技能/消息网关/安全/25+消息平台
+- [[hermes-docs-developer-guide]] — 开发者指南（65篇）：架构/Agent Loop/网关内部/插件开发
+- [[hermes-docs-guides]] — 实战教程（35篇）：自动化/语音/MCP/本地LLM/各Provider配置
+- [[hermes-docs-reference]] — 参考手册（14篇）：CLI命令/环境变量/工具集/模型目录/FAQ
+- [[hermes-docs-integrations]] — 集成（5篇）：Provider/Portal/Buzz/NeMo Relay
+- [[hermes-docs-user-stories]] — 用户故事（1篇）
