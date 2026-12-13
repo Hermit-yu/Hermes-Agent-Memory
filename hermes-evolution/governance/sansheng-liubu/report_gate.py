@@ -20,6 +20,10 @@
      输出 verdict=RELEASE(可汇报) / REJECT(禁止汇报), 逐条证据实跑结果
   3. 最终汇报后归档: python3 report_gate.py archive report.json
 
+留痕策略(哥哥 2026-12-13 立规): review-log 草稿默认删除, 只有特别要求时才
+存入知识库。默认 review 结束即删本地 json; 需要留存时设 REPORT_GATE_KEEP=1,
+或先 cp 到知识库目录再跑。
+
 evidence 类型:
   file_exists: {"type","path"}
   content_has: {"type","path","must_contain":str}
@@ -119,9 +123,16 @@ def review(report_path):
     }
     os.makedirs(ARCHIVE, exist_ok=True)
     tag = f"{verdict}-{datetime.now().strftime('%Y%m%d-%H%M%S')}.json"
-    json.dump(out, open(os.path.join(ARCHIVE, tag), "w", encoding="utf-8"),
+    path = os.path.join(ARCHIVE, tag)
+    json.dump(out, open(path, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(json.dumps(out, ensure_ascii=False, indent=1))
+    # 默认不留草稿(2026-12-13 哥哥立规)；REPORT_GATE_KEEP=1 才保留
+    if os.environ.get("REPORT_GATE_KEEP") != "1":
+        try:
+            os.remove(path)
+        except OSError:
+            pass
     return 0 if verdict == "RELEASE" else 2
 
 if __name__ == "__main__":
