@@ -1,9 +1,9 @@
 ---
 title: Hermes Docs — User Guide
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-13
 type: summary
-tags: [hermes, docs, reference]
+tags: [hermes, docs]
 sources: [raw/docs/]
 confidence: high
 ---
@@ -158,3 +158,9 @@ confidence: high
 ## Skills 集成（1）
 
 - **[Google Workspace — Gmail, Calendar, Drive, Sheets & Docs](https://hermesagent.com/docs/user-guide/skills/google-workspace)** — Send email, manage calendar events, search Drive, read/write Sheets, and access Docs — all through OAuth2-authenticated Google APIs
+
+## 相关
+
+- [[hermes-docs-getting-started]] — 同级分区索引
+- [[hermes-docs-guides]] — 同级分区索引
+- [[hermes-runtime]] — 本机 Hermes 运行时实测架构

@@ -1,9 +1,9 @@
 ---
 title: Hermes Docs — Developer Guide
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-13
 type: summary
-tags: [hermes, docs, reference]
+tags: [hermes, docs]
 sources: [raw/docs/]
 confidence: high
 ---
@@ -82,3 +82,9 @@ confidence: high
 - **[Build a Hermes Plugin](https://hermesagent.com/docs/developer-guide/plugins/index)** — This guide walks through building a complete Hermes plugin from scratch. By the end you'll have a working plugin with multiple tools, lifecycle hooks, shipped data files, and a bundled skill — everyth
 - **[Public plugin API](https://hermesagent.com/docs/developer-guide/plugins/public-api)** — The Hermes modules and names a plugin may import; hermes plugins validate warns on any other Hermes import
 - **[Submitting to the Plugin Catalog](https://hermesagent.com/docs/developer-guide/plugins/catalog-submission)** — The full admission guidelines for the Hermes plugin catalog: what to check before you submit, the rules every entry follows, and what reviewers look at
+
+## 相关
+
+- [[hermes-docs-reference]] — 同级分区索引
+- [[hermes-docs-guides]] — 同级分区索引
+- [[hermes-runtime]] — 本机 Hermes 运行时实测架构

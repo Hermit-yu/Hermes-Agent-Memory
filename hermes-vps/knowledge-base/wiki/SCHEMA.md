@@ -48,7 +48,7 @@ sha256: <body 哈希>
 
 ## Tag Taxonomy（新增标签先在此登记）
 - **self**: identity, relationship, boundary, persona
-- **hermes-runtime**: gateway, toolset, model, memory-provider, context, sandbox, profile
+- **hermes-runtime**: gateway, toolset, model, memory-provider, context, sandbox, profile, docs
 - **governance**: governance, sansheng-liubu, report-gate, dual-review, ledger, approval
 - **ops**: service, port, domain, deploy, cert, network, systemd, docker, postgres
 - **projects**: guanfu, hermes, horizon, knowledge-base

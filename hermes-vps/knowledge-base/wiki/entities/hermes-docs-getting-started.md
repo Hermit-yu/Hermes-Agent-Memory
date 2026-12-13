@@ -1,9 +1,9 @@
 ---
 title: Hermes Docs — Getting Started
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-13
 type: summary
-tags: [hermes, docs, reference]
+tags: [hermes, docs]
 sources: [raw/docs/]
 confidence: high
 ---
@@ -22,3 +22,9 @@ confidence: high
 - **[Official Domains & Phishing Safety](https://hermesagent.com/docs/getting-started/official-domains)** — How to verify you are using genuine Hermes Agent resources, and how to spot impersonation scams.
 - **[Platform Support](https://hermesagent.com/docs/getting-started/platform-support)** — Which operating systems, distribution methods, and features Hermes Agent supports.
 - **[Updating & Uninstalling](https://hermesagent.com/docs/getting-started/updating)** — How to update Hermes Agent to the latest version or uninstall it
+
+## 相关
+
+- [[hermes-docs-user-guide]] — 同级分区索引
+- [[hermes-docs-reference]] — 同级分区索引
+- [[hermes-runtime]] — 本机 Hermes 运行时实测架构

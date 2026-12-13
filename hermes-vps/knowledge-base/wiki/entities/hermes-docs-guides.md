@@ -1,9 +1,9 @@
 ---
 title: Hermes Docs — Guides
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-13
 type: summary
-tags: [hermes, docs, reference]
+tags: [hermes, docs]
 sources: [raw/docs/]
 confidence: high
 ---
@@ -49,3 +49,9 @@ confidence: high
 - **[Using Hermes as a Python Library](https://hermesagent.com/docs/guides/python-library)** — Embed AIAgent in your own Python scripts, web apps, or automation pipelines — no CLI required
 - **[Working with Skills](https://hermesagent.com/docs/guides/work-with-skills)** — Find, install, use, and create skills — on-demand knowledge that teaches Hermes new workflows
 - **[xAI Grok OAuth (SuperGrok / X Premium+)](https://hermesagent.com/docs/guides/xai-grok-oauth)** — Sign in with your SuperGrok or X Premium+ subscription to use Grok models in Hermes Agent — no API key required
+
+## 相关
+
+- [[hermes-docs-developer-guide]] — 同级分区索引
+- [[hermes-docs-user-guide]] — 同级分区索引
+- [[hermes-runtime]] — 本机 Hermes 运行时实测架构

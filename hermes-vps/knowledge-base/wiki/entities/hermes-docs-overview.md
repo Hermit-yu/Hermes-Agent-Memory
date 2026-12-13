@@ -1,9 +1,9 @@
 ---
 title: Hermes Agent 官方文档全量采集
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-13
 type: summary
-tags: [hermes, docs, reference]
+tags: [hermes, docs]
 sources: [raw/docs/]
 confidence: high
 ---
@@ -23,3 +23,8 @@ confidence: high
 - [[hermes-docs-developer-guide]] — **Developer Guide**（65 篇）
 - [[hermes-docs-reference]] — **Reference**（14 篇）
 - [[hermes-docs-user-stories]] — 用户故事（1 篇）
+
+## 相关
+
+- [[hermes-runtime]] — 本机运行时实测架构（网关/工具集/模型/记忆）
+- [[agent-memory-architecture]] — 记忆层选型对照

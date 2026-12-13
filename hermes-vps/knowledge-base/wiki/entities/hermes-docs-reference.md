@@ -1,9 +1,9 @@
 ---
 title: Hermes Docs — Reference
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-13
 type: summary
-tags: [hermes, docs, reference]
+tags: [hermes, docs]
 sources: [raw/docs/]
 confidence: high
 ---
@@ -28,3 +28,9 @@ confidence: high
 - **[Package Management](https://hermesagent.com/docs/reference/package-management)** — PM tool pins, Python environments, optional dependencies, and installation ownership
 - **[Slash Commands Reference](https://hermesagent.com/docs/reference/slash-commands)** — Complete reference for interactive CLI and messaging slash commands
 - **[Toolsets Reference](https://hermesagent.com/docs/reference/toolsets-reference)** — Reference for Hermes core, composite, platform, and dynamic toolsets
+
+## 相关
+
+- [[hermes-docs-developer-guide]] — 同级分区索引
+- [[hermes-docs-getting-started]] — 同级分区索引
+- [[hermes-runtime]] — 本机 Hermes 运行时实测架构
