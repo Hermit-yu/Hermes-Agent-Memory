@@ -51,3 +51,5 @@ coding-team/tests/
 # 嵌套 git 仓 (git 无法镜像嵌套 .git; MANIFEST 纪律: 登记 re-clone 坐标, 内容见 Workspace/MANIFEST.md)
 /Workspace/kpanel-source/
 /Workspace/argon-theme-source/
+# 治理审核草稿：默认不入库(2026-12-13 规则)，需要留存时另行指定知识库
+hermes-evolution/governance/sansheng-liubu/review-log/*.json
