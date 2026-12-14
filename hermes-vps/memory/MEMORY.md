@@ -44,7 +44,7 @@ Horizon新闻雷达(/opt/horizon, 2026-11-05): docker compose一次性流水线(
 §
 智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shouzhangben）：账本 /root/.hermes/mistake-ledger/LEDGER.md + tally.py（唯一事实源重算累计列）。失误 -5、做对 +2、基准 100，同族复犯额外 -5。内置周期自审循环：每周六 09:00 cron job b6d74b841745 自动做 tally 对账+失误模式分析+skill 健康精简+趋势提建议，审计结果回写账本。双模型复核（skill=dual-model-review, judge.py）：主模型执行、sensenova 裁判复核，成品交付前必跑。
 §
-简报/报告类交付偏好（2026-11-05）：成品文件（.md 等）以附件直接发上来；成品里的出处/参考链接一律写 Markdown 超链接 [标题](url)，禁止纯文本 URL（哥哥 2026-11-05 纠正）。
+简报/报告类交付偏好（2026-11-05）：成品文件（.md 等）以附件直接发上来；出处/参考链接写 Markdown 超链接 [标题](url)，禁纯文本 URL。治理审核草稿(report_gate 的 review-log)默认删除不入库，除非哥哥特别要求存知识库（2026-12-13立，已改 report_gate.py：默认跑完即删，REPORT_GATE_KEEP=1 才留；.gitignore 已屏蔽该目录）。
 §
 Skill 调用流程（哥哥 2026-11-06 立，覆盖 10-28 旧规则）：每次执行任务开工前先 skills_list 全量扫描已有 skill 目录，再按当前任务属性自行启用相关的所有 skill（宁多勿少，不靠用户触发关键词才用）——skill 是我的工具库，自行匹配使用帮哥哥完成需求。
 §
