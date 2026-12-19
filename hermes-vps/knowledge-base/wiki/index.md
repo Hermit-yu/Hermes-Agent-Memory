@@ -2,7 +2,7 @@
 
 > 内容目录。每个 wiki 页按类型列出，附一句话摘要。
 > 任何查询先读这里定位相关页。
-> 最后更新：2026-12-13 | 总页数：13（含 Hermes 官方文档采集 8 个索引页）
+> 最后更新：2026-12-15 | 总页数：16 | Total pages: 16（含 Hermes 官方文档采集 8 个索引页）
 
 ## Entities
 
@@ -13,9 +13,13 @@
 ## Concepts
 
 - [[agent-memory-architecture]] — agent 长期记忆方法论：Mem0/Zep/Letta/GraphRAG 对照与本库选型
+- [[dual-model-review]] — 双模型复核：judge.py 逐条 itemize + 3 次采样投票，fail-closed
+- [[report-gate-deep-dive]] — 汇报门 report_gate：刑部证据实跑→枢密院一致性→中枢院终审 + landed 门槛
 - [[zhiyan-identity]] — 智妍的身份、关系约定与行为边界
 
 ## Comparisons
+
+- [[memory-architecture-comparison]] — Mem0 / Zep / Letta / GraphRAG 逐项对照，含 arXiv:2502.11371 原表回查
 
 ## Queries
 

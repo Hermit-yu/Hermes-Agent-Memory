@@ -1,11 +1,12 @@
 ---
 title: Agent 长期记忆架构
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-15
 type: concept
 tags: [memory-architecture, rag, graphrag, temporal, comparison]
 sources: [raw/articles/agent-memory-architecture-2026.md]
 confidence: high
+verified: 2026-12-15
 ---
 
 # Agent 长期记忆架构
@@ -32,7 +33,9 @@ confidence: high
 
 ## GraphRAG 的误区（重要）
 
-系统性评测（Han 等，Llama3.1-70B）发现：图谱在**多跳/关系/跨文档汇总**明显赢（部分基准 +27 分），但**直接事实检索反而常输给普通 RAG**（NQ F1：RAG 68.18 > GraphRAG 65.44）。^[raw/articles/agent-memory-architecture-2026.md]
+系统性评测（Han 等，Llama3.1-70B，[arXiv:2502.11371](https://arxiv.org/abs/2502.11371)）发现：图谱在**多跳/关系/跨文档汇总**明显赢（MultiHop-RAG 71.17 vs 65.77），但**直接事实检索反而常输给普通 RAG**（NQ F1：RAG 68.18 > Local GraphRAG 65.44）。两者合喂最高（NQ 69.75 / MultiHop 77.62）。^[raw/articles/agent-memory-architecture-2026.md]
+
+> 注意 raw 原文把"部分基准 +27 分"当结论——回查原表后，那是对 MultiHop 特定子集（Temporal 类 49.06 vs 25.73）的说法，不是整体 +27；数字逐项见 [[memory-architecture-comparison]]。
 
 → 实践结论：**别二选一，按查询类型做路由**。"build a router, not a religion"。
 
@@ -44,7 +47,7 @@ confidence: high
 
 ## 对本库的启示
 
-本 wiki 走的是 **Letta/MemFS 思路**（git 跟踪 Markdown，agent 自管）——与智妍的 Hermes 运行时天然契合。同时借鉴 **Zep 的时序思想**：事实页带 verified 时间，过期即降级（见 [[hermes-runtime]] 里主模型曾记错的教训）。相关：[[zhiyan-identity]]。
+本 wiki 走的是 **Letta/MemFS 思路**（git 跟踪 Markdown，agent 自管）——与智妍的 Hermes 运行时天然契合。同时借鉴 **Zep 的时序思想**：事实页带 verified 时间，过期即降级（见 [[hermes-runtime]] 里主模型曾记错的教训）。相关：[[zhiyan-identity]]；逐项数字与 arXiv 回查在 [[memory-architecture-comparison]]。
 
 ## 开放问题
 - 嵌入通道用哪家（sensenova/agnes 是否支持 embedding 端点，待实测）

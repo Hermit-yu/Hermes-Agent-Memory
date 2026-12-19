@@ -21,6 +21,7 @@
 - 每个动作必须追加到 `log.md`
 - **溯源标记**：综合 3+ 来源的页，对关键论断段尾加 `^[raw/articles/source-file.md]`
 - **事实优先**：本库的 ops/hermes-runtime 条目一律以「实测输出」为准，禁止凭印象写；不实测就在 frontmatter 标 `confidence: low`
+- **index 头必须同时写英文 `Total pages: N`**：lint 脚本只认这个字面量，只写「总页数：N」会让页数校验静默跳过
 
 ## Frontmatter
 ```yaml

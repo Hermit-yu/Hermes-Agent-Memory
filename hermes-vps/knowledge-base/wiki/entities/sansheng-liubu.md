@@ -1,12 +1,12 @@
 ---
 title: 三省六部治理体系
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-15
 type: entity
 tags: [governance, sansheng-liubu, report-gate, dual-review, ledger, approval]
 sources: [实测: /root/.hermes/hooks-gates/sansheng_gate.py, skill personal/ziyan-governance, /root/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/]
 confidence: high
-verified: 2026-12-10
+verified: 2026-12-15
 ---
 
 # 三省六部治理体系
@@ -42,10 +42,10 @@ verified: 2026-12-10
 1. **刑部**：证据实跑（每条结论挂可机械验证的证据：文件存在/退出码/JSON 断言）
 2. **枢密院**：一致性核对
 3. **中枢院**：终审
-任一层不过一律拒绝汇报。引擎实装：`hermes-evolution/governance/sansheng-liubu/report_gate.py`。
+任一层不过一律拒绝汇报。引擎实装：`hermes-evolution/governance/sansheng-liubu/report_gate.py`。机制细节（四种证据类型、`landed` 门槛、留痕策略）见 [[report-gate-deep-dive]]。
 
 ## 双模型复核 + 手账本
-- **dual-review/judge.py**：主模型执行、裁判模型复核，成品交付前必跑，verdict-*.json 留痕（数十份）
+- **dual-review/judge.py**：主模型执行、裁判模型复核，成品交付前必跑，`verdict-<ts>.json` 留痕（实测 46 份）。实装是逐条 itemize + 3 次采样多数投票、任一 FAIL 即 FAIL、解析不了判 null（fail-closed），详见 [[dual-model-review]]
 - **智妍手账本**（skill `zhiyan-shouzhangben`）：`/root/.hermes/mistake-ledger/LEDGER.md` + tally.py。失误 -5 / 做对 +2 / 基准 100，同族复犯额外 -5。每周六 09:00 cron 自审 + 周一独立复核 cron（b6d74b841745）
 
 ## 路由引擎

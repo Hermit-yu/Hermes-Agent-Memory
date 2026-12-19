@@ -61,3 +61,68 @@
 - 无新页 → index.md 未变；事实页 verified 沿用 2026-12-13（今晨刚复核）
 - lint 实跑复核：`LINT OK: 13 pages, no issues`
 - 改动文件：仅 log.md
+
+## [2026-12-14] ingest | 定时扫描（无新增）
+- 扫描 wiki/raw/ 今日(2026-12-14)新增/修改素材：**0 个**；整个 /data/Hermes-Agent-KnowledgeBase 今日改动文件 0 个；raw 仍 255 篇，最新落盘仍为 12-11 07:19
+- 无新页 → index.md 未变；事实页 verified 沿用 2026-12-13
+- lint 实跑复核：`LINT OK: 13 pages, no issues`
+- 改动文件：仅 log.md
+
+## [2026-12-15] lint+update | 无新 raw；修 12-14 遗留 2 页错误（勘误 + 补链）
+- 扫描 wiki/raw/ 今日(2026-12-15)新增/修改素材：**0 个**；整个 /data/Hermes-Agent-KnowledgeBase 今日 00:00 后改动文件 0 个；raw 仍 255 篇，最新落盘 12-11 07:19
+- 但 12-14 09:32 落的两页从未入 index、从无日志记录，且**内容有实质错误**，今日一并修掉：
+  - **concepts/dual-model-review.md**：删「四种模式 full/evidence/consistency/redteam」（judge.py 无模式参数，argv 只有需求清单+证据路径）；改回实装=逐条 itemize + 每条 3 次采样多数投票 + 任一 FAIL 即 FAIL + 解析不了判 null；产物名 verdict-*.json → `verdict-<ts>.json`；补实测（裁判 sensenova-6.8-flash-lite、46 份 verdict、限流/无正文降级纪律）
+  - **comparisons/memory-architecture-comparison.md**：删不存在的引用 **arXiv:2612.01781**（实为 [2502.11371](https://arxiv.org/abs/2502.11371)，v4 2026-11-07/KDD '26）；修正 Letta token 方向（1.2–2.5K 是三家最贵，不是"最省"）；补 HotpotQA/MultiHop-RAG/Integration 原始数字；坏链 [[agent-runtime]] → [[hermes-runtime]]；token/延迟数据补标"厂商自测"
+  - 数字回查依据：arXiv HTML v3 原表 Table 8/12/15/20/33（NQ 68.18 vs 65.44、HotpotQA 63.88 vs 64.60/64.93、MultiHop 65.77 vs 71.17、Integration 69.75/66.50/77.62、token-matched RAG 71.01）
+- **新建 concepts/report-gate-deep-dive.md**：汇报门三层（刑部证据实跑→枢密院一致性→中枢院终审 + landed）、四种 evidence 类型、RELEASE/REJECT fail-closed、review-log 默认即删留痕策略；消化掉 [[report-gate]] 坏链
+- **补链与刷日期**：entities/sansheng-liubu.md（updated/verified→2026-12-15，汇报门与双模型复核两段补细节+链去新页）；concepts/agent-memory-architecture.md（verified 2026-12-15，GraphRAG 段补 arXiv 链接+原表数字，澄清 raw 里"+27 分"只对 MultiHop Temporal 子集成立，链去对比页）
+- **index.md**：补 [[dual-model-review]] [[report-gate-deep-dive]] [[memory-architecture-comparison]] 三条（原 13 页实为 16 页，12-14 起页数就错了）；头行加英文 `Total pages: 16`
+- **SCHEMA.md**：登记 index 头必须写英文 `Total pages: N`（lint 只认该字面量，只写中文会让页数校验静默跳过）
+- 结果：`LINT OK: 16 pages, no issues`（修前 6 issue：2 坏链 + 2 孤页 + 2 未入 index）
+- 改动文件：index.md, log.md, SCHEMA.md, concepts/dual-model-review.md, concepts/report-gate-deep-dive.md（新）, concepts/agent-memory-architecture.md, comparisons/memory-architecture-comparison.md, entities/sansheng-liubu.md
+- 备份：/root/.hermes/cache/scratch/wiki-bak-1215/
+
+## [2026-12-15] lint | 双模型复核 + 收口（PASS ACC=1.0）
+- 本批改动交付前跑 `dual-review/judge.py`（需求清单 7 条 + 逐条证据），共 3 轮：
+  - 第 1 轮 verdict-20261215-070706：FAIL ACC=0.14（证据包过长被截断，裁判只看得到每文件前几百字）
+  - 第 2 轮 verdict-20261215-071104：FAIL ACC=0.57（证据补齐后仍剩 3 条：勘误段里的旧错误被当成正文错误；出链统计行被截断）
+  - 第 3 轮 verdict-20261215-071755：**PASS ACC=1.0，7/7**
+- 按第 2 轮 FAIL 做的额外修正：dual-model-review 段标题去掉"不是四种模式"字样（勘误段保留）；verdict 份数 46→49（三轮复核各新增一份）
+- 教训：给 judge 的证据要**按需求逐条切成小文件**，单文件别超 ~1KB；长文本会被 summary 截到 600 字，结论会看错
+- 改动文件：concepts/dual-model-review.md, log.md
+
+## [2026-12-16] ingest | 定时扫描（无新增）
+- 扫描 wiki/raw/ 今日(2026-12-16)新增/修改素材：**0 个**；整个 /data/Hermes-Agent-KnowledgeBase 今日 00:00 后改动文件 0 个；12-15 08:00 之后至今全库无改动
+- raw 仍 255 篇（docs 254 + agent-memory 文章 1），最新落盘仍为 12-11 07:19，无待处理素材
+- 无新页 → index.md 未变；事实页 verified 沿用 2026-12-15（昨晨刚复核）
+- lint 实跑复核：`LINT OK: 16 pages, no issues`
+- 改动文件：仅 log.md
+
+## [2026-12-17] ingest | 定时扫描（无新增）
+- 扫描 wiki/raw/ 今日(2026-12-17)新增/修改素材：**0 个**；整个 /data/Hermes-Agent-KnowledgeBase 自 12-16 07:01 之后无改动
+- raw 仍 255 篇（docs 254 + agent-memory 文章 1），最新落盘仍为 12-11 07:19，无待处理素材
+- 无新页 → index.md 未变；事实页 verified 沿用 2026-12-15
+- lint 实跑复核：`LINT OK: 16 pages, no issues`
+- 改动文件：仅 log.md
+
+## [2026-12-18] ingest | 定时扫描（无新增）
+- 扫描 wiki/raw/ 今日(2026-12-18)新增/修改素材：**0 个**；整个 /data/Hermes-Agent-KnowledgeBase 今日 00:00 后改动文件 0 个（最近一次改动仍是 12-17 07:01 的 log.md）
+- raw 仍 255 篇（docs 254 + agent-memory 文章 1），最新落盘仍为 12-11 07:19，无待处理素材
+- 无新页 → index.md 未变；事实页 verified 沿用 2026-12-15
+- lint 实跑复核：`LINT OK: 16 pages, no issues`
+- 改动文件：仅 log.md
+
+## [2026-12-19] ingest | 定时扫描（无新增）
+- 扫描 wiki/raw/ 今日(2026-12-19)新增/修改素材：**0 个**；整个 /data/Hermes-Agent-KnowledgeBase 自 12-18 07:00 之后除 log.md 自身外无改动
+- raw 仍 255 篇（docs 254 + articles 1），最新落盘仍为 12-11 07:19，无待处理素材
+- 无新页 → index.md 未变；事实页 verified 沿用 2026-12-15
+- lint 实跑复核：`LINT OK: 16 pages, no issues`
+- 改动文件：仅 log.md
+
+## [2026-12-20] archive | 30 天陈旧素材归档扫描（0 个候选）
+- 判龄口径：`find raw -type f -mtime +30`（mtime，2026-12-20 02:01 CST 执行），与 raw frontmatter `ingested` 交叉核对一致（255 篇全为 `ingested: 2026-12-10`）
+- 结果：**0 个文件满 30 天**。raw 共 255 篇（docs 254 + articles 1），mtime 分布只有两档：12-10（agent-memory 文章）与 12-11 07:19（docs 整批），最新 9 天、最老 10 天，均未到阈值
+- 因此未做任何 `mv`，`_archive/` 仍为空；也没有需要上报的"未被页面覆盖"素材（本轮无候选）
+- 最早会到期：articles/agent-memory-architecture-2026.md 于 2027-01-09、docs/* 于 2027-01-10 前后进入 30 天窗口，届时再按"先 grep 覆盖、后 mv"的顺序处理
+- lint 实跑复核：`LINT OK: 16 pages, no issues`
+- 改动文件：仅 log.md
