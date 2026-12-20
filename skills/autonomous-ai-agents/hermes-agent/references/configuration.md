@@ -8,10 +8,17 @@ Full reference: https://hermes-agent.nousresearch.com/docs/user-guide/configurat
 | Section | Key options |
 |---------|-------------|
 | `model` | `default`, `provider`, `base_url`, `api_key`, `context_length`, `aliases` |
-| `agent` | `max_turns` (90), `tool_use_enforcement`, `service_tier`, `verify_on_stop` |
+| `agent` | `max_turns` (90) — max agent step count before stop; set via `hermes config set agent.max_turns N` (never `max_steps`); verify with `hermes config get agent.max_turns` | `tool_use_enforcement`, `service_tier`, `verify_on_stop` |
 | `terminal` | `backend` (local/docker/ssh/modal/daytona/singularity), `cwd`, `timeout` (180) |
 | `compression` | `enabled`, `threshold` (0.50), `target_ratio` (0.20) |
-| `display` | `skin`, `interface` (cli/tui), `language`, `show_reasoning`, `show_cost`, `pet` |
+| `display` | `skin`, `interface` (cli/tui), `language`, `show_reasoning`, `show_cost`, `pet`, `tool_progress`, `platforms.<p>.*` |
+
+### Display / tool progress (what the user sees of tool & skill calls)
+
+- `display.tool_progress`: `off` | `new` | `all` | `verbose` | `log`(gateway-only) — controls per-call activity rows (CLI, gateway, TUI/desktop tool feed). **Telegram's built-in default is `off`** (mobile tuning), so a user chatting via Telegram sees no tool/skill calls unless you set `display.tool_progress` globally or per-platform `display.platforms.telegram.tool_progress`.
+- Companions: `interim_assistant_messages` (mid-turn assistant narration kept/sent), `long_running_notifications` ("⏳ Working — N min" heartbeat), `busy_ack_detail` (iteration/tool detail in busy acks).
+- Set via `hermes config set display.<key> <val>` (never hand-edit yaml). `config set` may warn "not a recognized config key" on some display keys — it still saves; verify with `hermes config get display`.
+- Display-layer changes take effect on the **next session** (prompt-cache rule) — never mid-conversation.
 | `approvals` | `mode` (smart/manual/off), `timeout`, `cron_mode` |
 | `stt` | `enabled`, `provider` (local/groq/openai/mistral/elevenlabs/deepinfra) |
 | `tts` | `provider` (edge/elevenlabs/openai/minimax/mistral/neutts/gemini/piper/kittentts/deepinfra/xai) |

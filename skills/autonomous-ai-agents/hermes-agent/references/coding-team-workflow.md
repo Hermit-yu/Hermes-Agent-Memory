@@ -1,0 +1,110 @@
+# Coding Agent Team — Multi-Profile Build
+
+How to stand up a named, role-specialized coding team of Hermes profiles that
+work a shared Kanban board, following the official multi-profile + Kanban + Git
+Worktrees architecture. The two pitfalls at the end cost a real worker crash.
+
+## Procedure
+
+1. **Create the shared workspace** before any profile: `mkdir -p
+   "<team_root>"/{docs,src,tests,ops,security,reports,decisions,archive}` and
+   write a `README.md` that fixes the directory contract (what lands where) and
+   the handoff pipeline. Every role's SOUL.md points into this same tree.
+
+2. **Create one profile per role** (one is the CTO/orchestrator, the rest are
+   workers):
+   ```
+   hermes profile create <role-id>       # e.g. architect-eunjung, qa-hyomin
+   ```
+   Use a role+name id (not a bare name) so board routing and logs read clearly.
+
+3. **Write each profile's `SOUL.md`** — who the role is, what it owns, what it
+   must never do, and where it writes its deliverables. The CTO/orchestrator
+   profile plans and dispatches and does **not** implement; worker profiles
+   implement and must produce a concrete file artifact.
+
+4. **Give the dispatcher a routing description** for each profile:
+   `hermes profile describe <role-id> --text "<one line: what tasks route here>"`
+   The dispatcher matches tasks to profiles from this description, so make it
+   concrete ("routes: architecture/design/tasks needing ...").
+
+5. **Sync API keys into every worker profile** — see Pitfall 1. This is the step
+   people forget and it is the difference between a working team and a board of
+   crashed cards.
+
+6. **Verify end to end with one throwaway card** before trusting the team:
+   create a small task, assign it to a worker profile, `hermes kanban tail` and
+   watch it spawn → complete, then confirm the promised file actually exists on
+   disk. A `gave_up(reason=crashed)` here means the worker's env is incomplete —
+   fix Pitfall 1, then re-run with a fresh card (a crashed card does not revive).
+
+## Pitfalls
+
+- **A freshly created profile does NOT inherit the parent's secrets.** Workers
+  spawned without their own key crash (`gave_up(reason=crashed)`) — the card
+  looks dispatched but the process died on its first model call. After
+  `profile create`, copy each key the worker needs (provider + any custom
+  provider vars) from the parent `~/.hermes/.env` into the profile's `.env`,
+  editing in Python line-by-line and never echoing the values.
+
+- **Never `write_file` over an existing profile `SOUL.md`.** `profile create`
+  lays down a default template, so the tool refuses a blind overwrite. Write
+  role definitions by rewriting the full content in one pass (a small Python
+  script over all profiles is cleaner than six manual edits).
+
+- **When the profiles already exist and their SOUL.md carries working role text
+  (tool contracts, deliverable paths, metadata keys), append instead of
+  rewriting.** Add one `## 团队治理与运行纪律` section per file with the governance
+  mapping, trigger rules and hard invariants; keep the original body byte-for-byte.
+  Verify by asserting the original prefix length is unchanged and the new heading
+  is present. A rewrite discards conventions the workers are already obeying,
+  and a re-run of the same script must be idempotent (skip files that already
+  carry the heading).
+
+- **Keep routing logic in the profile `description`, constraints in `SOUL.md`.**
+  The description is what the dispatcher reads to pick a worker; SOUL.md is what
+  the worker reads to behave. Mixing them (or leaving the description empty)
+  sends tasks to the wrong role or leaves the dispatcher unable to route.
+
+- **The CTO/orchestrator profile is a decision-maker, not an implementer.** Put
+  the "plan and dispatch, don't code" rule in its SOUL.md up front, or it will
+  quietly start doing worker work and starve the board.
+
+## Default single-main; fan out only for large work
+
+Daily work runs on the main agent alone; the board is for work that genuinely
+needs parallel roles. Put this in the orchestrator's SOUL.md, or it fans out
+trivia and burns quota.
+
+Fan out only when ANY holds: crosses ≥2 execution domains; ≥3 independently
+deliverable subtasks; spans days/sessions; needs the full quality gate
+(QA + security + deploy); the user explicitly asked for parallel work.
+
+Hard gates before creating cards — all four must pass: shared decisions
+(naming / schema / interface / file format) fixed once and written into every
+card body, because workers cannot see sibling cards; each card has a testable
+acceptance criterion; the assignee profile actually exists (a missing profile
+is a silent dispatcher failure); rate-limit headroom allows the parallelism
+(see `references/rate-limit-and-degradation.md`).
+
+## Applying the change safely
+
+Back up first: copy `config.yaml` plus each profile's `SOUL.md` and
+`profile.yaml` into `/root/backups/<change>-<TS>/` and write that path into a
+`<change>-LATEST.txt` — a later session needs the anchor path, not a timestamp
+it has to reconstruct. Kanban concurrency caps are re-read every dispatcher
+tick, so apply them and canary with `hermes kanban list` / `hermes kanban
+diagnostics` rather than restarting the gateway (a restart kills every
+in-flight worker). After each write, read back (`yaml.safe_load` + print the
+changed keys) and assert the keys you promised not to touch are unchanged —
+e.g. main model `default` / `provider` / `base_url` and an `api_key` still of
+the form `${ENV_VAR}`.
+
+## Check config key names against the official table first
+
+`kanban.failure_limit` is the only config-level failure cap; `max_retries` is a
+**per-task attribute** set at card creation, not a config key, and
+`kanban.review_dispatch` is not in the official kanban config table. Grep
+`/docs/llms-full.txt` (or the local wiki copy) for the key before writing it
+into a recommended config: an unknown key is silently ignored, so the change
+looks applied and does nothing.

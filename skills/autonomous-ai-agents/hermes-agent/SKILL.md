@@ -97,9 +97,11 @@ Profiles use `~/.hermes/profiles/<name>/` with the same layout. When a profile i
 | AGENTS.md / .hermes.md / CLAUDE.md project rules | `references/project-context-files.md` |
 | Secret redaction, PII, approval modes, "reset permissions" | `references/security-privacy.md` |
 | Delegation, cron, curator, kanban | `references/background-systems.md` |
+| Building or extending a named multi-profile team on a Kanban board; default-single-main vs fan-out rules | `references/coding-team-workflow.md` |
 | MCP servers (add, catalog, `hermes mcp`) | `references/native-mcp.md` |
 | Webhook routes and event-driven runs | `references/webhooks.md` |
 | A custom theme/skin ("synthwave theme", "change the gold ●") | `references/themes.md` + `templates/skin.yaml` |
+| Long-running tasks stalling on 429 / quota walls; keeping a multi-session plan alive | `references/rate-limit-and-degradation.md` |
 | A desktop app UI element (pane, widget, ⌘K command, page) | `references/desktop-plugins.md` + `templates/plugin.js` |
 | A live TUI panel or modal widget (ticker, clock, dashboard) | `references/tui-widgets.md` + `templates/clock.mjs` |
 | Pet mascots — install, select, scale, diagnose | `references/petdex.md` |
@@ -113,6 +115,7 @@ Profiles use `~/.hermes/profiles/<name>/` with the same layout. When a profile i
 | Memory import from external repo (Markdown + skills) | `references/memory-import.md` |
 || 3-layer memory build (Layer 1 Atlas / Layer 2 Honcho / Layer 3 ready) | `references/memory-layer-build.md` |
 | Secure API key / MCP endpoint verification | `references/secure-api-key-and-mcp-check.md` |
+| Updating Hermes itself to a new version (assessment, backup, verify, rollback) | `references/self-upgrade-safety.md` |
 
 The reference list above is not the feature list — it is the set of topics that
 need more than their docs page. For everything else Hermes ships, fetch
@@ -229,4 +232,4 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 
 - **Edit `.env` secrets in Python, never sed/awk; byte-compare after any rewrite.** Secrets containing special chars (quotes, backslashes) silently corrupt sed patterns and truncate the line; only a line-by-line Python read/rewrite preserves the value. After any rewrite, confirm each secret's sha256 against the source file — length-only cross-check misses a mangled value that looks intact.
 - **Profile-safe paths** — `get_hermes_home()` in code, `$HERMES_HOME` when resolving paths in a session.
-- **Never hand-edit `config.yaml` for the user** — use `hermes config set KEY VAL`; a stray indent can corrupt the file and break the live gateway.
+- **Never hand-edit `config.yaml` for the user** — use `hermes config set KEY VAL`; a stray indent can corrupt the file and break the live gateway. Parameter names live in `references/configuration.md` (e.g. `agent.max_turns` = max agent steps; not `max_steps`); verify with `hermes config get` after setting.
