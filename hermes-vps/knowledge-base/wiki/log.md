@@ -119,6 +119,13 @@
 - lint 实跑复核：`LINT OK: 16 pages, no issues`
 - 改动文件：仅 log.md
 
+## [2026-12-20] ingest | 定时扫描（无新增）
+- 扫描 wiki/raw/ 今日(2026-12-20)新增/修改素材：**0 个**；整个 /data/Hermes-Agent-KnowledgeBase 今日 00:00 后改动文件仅 log.md（02:02 归档扫描写日志）
+- raw 仍 255 篇（docs 254 + articles 1），最新落盘仍为 12-11 07:19，无待处理素材
+- 无新页 → index.md 未变；事实页 verified 沿用 2026-12-15
+- lint 实跑复核：`LINT OK: 16 pages, no issues`
+- 改动文件：仅 log.md
+
 ## [2026-12-20] archive | 30 天陈旧素材归档扫描（0 个候选）
 - 判龄口径：`find raw -type f -mtime +30`（mtime，2026-12-20 02:01 CST 执行），与 raw frontmatter `ingested` 交叉核对一致（255 篇全为 `ingested: 2026-12-10`）
 - 结果：**0 个文件满 30 天**。raw 共 255 篇（docs 254 + articles 1），mtime 分布只有两档：12-10（agent-memory 文章）与 12-11 07:19（docs 整批），最新 9 天、最老 10 天，均未到阈值

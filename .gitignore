@@ -53,3 +53,6 @@ coding-team/tests/
 /Workspace/argon-theme-source/
 # 治理审核草稿：默认不入库(2026-12-13 规则)，需要留存时另行指定知识库
 hermes-evolution/governance/sansheng-liubu/review-log/*.json
+# Python 缓存
+__pycache__/
+*.pyc
