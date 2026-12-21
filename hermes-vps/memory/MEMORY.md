@@ -10,8 +10,6 @@ Tavily backend integration: key file /etc/tavily/api_key (verified 59B, written 
 §
 139.28.232.33 的 hysteria2 走 UDP 57689(QUIC); ufw 已放行 57689/udp。教训: ufw 改防火墙规则后必须当场 canary 验证(本次两次翻车: 139 误全拒/167 的 enable 被管道吞掉未生效), 未验证=未生效。watcher 端口事件需同时扫 TCP+UDP(ss -tlnp 与 -ulnp)。
 §
-云瞳终局载体上线(2026-10-13): FastAPI=/root/yuntong/api(systemd yuntong-api, venv基于系统py3.12, pip --target装入), Next.js=/root/yuntong/web(standalone, systemd yuntong-web), 均绑宿主docker网关172.20.0.1(非公网), ufw规则 'from 172.20.0.0/16 to any 8891,3000'; nginx conf指向172.20.0.1; PHP面板(172.18.0.3:8890, yuntong-php服务)保留做回滚兜底, 配置备份/home/web/conf.d/yuntong.taoque.top.conf.php-backup-20261012; node真实路径/root/.hermes/tools/node-26.7.0-linux-x64/bin/node。
-§
 云瞳平台 2026-10-23 本机遗留物整体拆除完毕，且用户要求不留任何后路：数据兜底 /root/backups/yuntong-final-20261023/(全库dump+crontab备份) 与治理 skill personal/yuntong-product-governance 均已按用户指令删除。本机现无任何 yuntong 实物(systemd/nginx/conf/证书/mysql库/cron/SSH密钥/凭据/日志/备份/skill 全清)，全机 find 扫描为空。systemd yuntong-api/web 早已不在本机；139 载体也已死(inactive、/opt/yuntong 不存在)。SSHD 加固 conf 改名 99-hardening.conf 保留(全局安全项，与云瞳无关)。DNS yuntong.taoque.top 仍指向 38.14.254.100，如需彻底下线另改 DNS。共享服务 nginx/php/mysql/redis/vaultwarden/subconv 完好，www/sub/subs/komari/pass 五域名站点正常。
 §
 方法论/流程/架构类准则默认蒸馏成跨项目底层 skill（现 = software-development/engineering-framework，KPanel 思想级蒸馏，AGPL 不抄码/字段名/JSON shape/文档措辞）；项目专属不变量才下沉项目内（云瞳=/root/yuntong/YUNTONG_RULES.md）。新方法论照此两层分，别锁进单项目 skill。
@@ -36,7 +34,7 @@ Skill 表述精简审计（2026-10-28，用 writing-for-agents 的杠杆）：93
 §
 sn-* SenseNova技能库: 37个skill装/root/.hermes/skills/sn-*(源github.com/OpenSenseNova/SenseNova-Skills, 2026-10-28); 共享env在sn-env/.env软链各目录, SN_API_KEY/SN_BASE_URL/SN_IMAGE_GEN_*指向apihub.agnes-ai.com/v1(key复用HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY); pip依赖全装(httpx/pypdf/pptx/yfinance/mootdx/arxiv/librosa/faster-whisper, 唯deepxiv-sdk未装成功); 限制: sn-search-image需Serper未配, 图像能力看agnes端点; 长线任务(调研→报告→PPT→视频)优先sn-流水线。
 §
-模型调用规则(2026-10-31,哥哥立): 主模型固定 agnes-3.0-flash 不变; SenseNova API key 在 hermes 密钥文件的 SENSENOVA_API_KEY 变量, aliases(sensenova/sensenova-flash/sensenova-img, base_url token.sensenova.cn/v1) 已写入 config.yaml。任务中可无需确认直接调 sensenova 聊天接口(sensenova-6.8-flash-lite, 已验证可用), 出图接口(sensenova-u1.5-lite)用时先小测, 用完回到主线 agnes, 不改 model.default。
+Hermes 主模型=sensenova-6.9-flash(custom provider, base_url token.sensenova.cn/v1, key=${HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY}), 2026-12-20 升级 v0.21.5→v1.0.8(commit 37ed0a6) 后设定。updates.check 必须保持 false：开启时每次 CLI 调用都后台 git fetch，42k 提交仓库会拖垮整机 IO/CPU(hermes --help 120s 超时/kanban list 10-21s/docker ps 超时)。pre_update_backup=quick，频道 stable。SenseNova key 在 hermes 密钥 SENSENOVA_API_KEY；aliases(sensenova/-flash/-img) 在 config.yaml。可无需确认直接调 sensenova 接口，出图先小测。每周一11:00 cron 1722e4088637 只跑 update --check 不自动升级。
 §
 网络优化项目交付标准（2026-11-01）：Network-VNO-AI v2.0 阶段 2 完成交付时，用户强制要求所有功能必须实际运行验证（菜单、CLI、JSON 有效、无机器文、备份/回滚、执行报告）并记录真实结果，不接受骨架/桩冒充交付。新增三项核心要求：实际收益优先（已合理输出 Level 0）；不强制 BBRv3（先检测能力）；性能闭环（基准→诊断→应用→重测→评价）为核心竞争力。测速真实记录（0 Mbps 实际执行，不虚构），记入 recommendations.json 基准参考。文件命名固定 /opt/Network-VNO-AI/（不混淆记忆与代码仓库）。
 §
@@ -63,3 +61,5 @@ sysctl 单文件惯例(2026-11-10,哥哥立): 每台机器只留一份 /etc/sysc
 hermes.taoque.top 控制台(2026-11-11): hermes-dashboard.service(systemd enabled) 绑 172.18.0.1:9119, nginx容器反代(WS支持), basic_auth 用户名hermes/密码在/root/key/hermes-dashboard-20261110.txt(0600); dashboard.public_url=https://hermes.taoque.top(Host白名单, 漏配400 Invalid Host header); 证书 docker certbot 管(hermes.taoque.top-0001, 2027-02-08, -0001后缀因预建占位目录); 同期修复 komari/pass/www 单证书缺中间CA暗亏(切fullchain+改acme.sh钩子同步fullchain)。
 §
 【已下线 2026-11-24】橘猫面板整体拆除(用户明确指令:程序/服务/nginx反代/GitHub仓库/本地备份全删,仅留记忆存项目经验)。此条为项目经验留存:曾做KPanel的AGPL独立重构。架构=单根Go module(orangecat)+宿主root agent(Unix socket结构化命令白名单dispatcher)+非特权web panel(经socket与agent通信)+单文件前端。改名经验:module panellite→orangecat/二进制paneld→ocat-panel/systemd+用户+路径+env(ORANGECAT_)+/etc全套重命名,nginx子路径反代靠BASE_PATH运行时自动推导使前端零改动。乱码修复经验:①ANSI/OSC转义序列被当文字→换xterm.js真模拟器(vendor本地离线);②中文跨SSE帧被切U+FFFD→跨帧流式TextDecoder({stream:true});③输入吞CJK→xterm onData接管(含IME)。概览自动轮询三重门控:仅页可见+标签前台+防并发叠加。踩坑:PTY有全局16会话上限,测试脚本残留孤儿会话会顶满致409。原生产https://hermes.taoque.top/orangecat/已下线(GitHub仓库已删、备份已删)。§
+§
+视频下载(哥哥2026-12-21立): 一律下到 /data/Video/（独立数据盘，46G空闲），已写入 /root/.config/yt-dlp/config 的 -o 默认模板，无需每次指定。yt-dlp=/usr/local/bin/yt-dlp(2026.12.12 独立二进制)；YouTube 提取必须装 deno(已在 /usr/local/bin/deno 2.9.9)，否则报 bot 验证；config 内置 player_client 多client轮换+重试。注意 /root/.hermes/tools/node-26.7.0 被 sub-store 服务硬编码引用，不可删。
