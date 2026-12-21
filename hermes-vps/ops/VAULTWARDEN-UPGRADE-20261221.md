@@ -83,6 +83,8 @@ docker run -d --name vaultwarden --network web_default --restart always \
 
 备份：`/root/backups/vaultwarden-20261221-110352/`（`data/` + `rollback-image.txt` + `container-config.json`）
 
+> **2026-12-21 更新**：服务验证正常后，用户已自行手动备份，按指令删除服务器端备份。版本回滚仍可行——旧镜像 `sha256:4fe17f41…` 保留在本机 Docker 中；数据回退需用用户本地备份。
+
 ## 注意事项
 
 1. **`ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY` 默认值改为 `true`**（对齐 Bitwarden）。当前无组织（orgs=0），不受影响；将来建组织且启用重置密码策略时行为会不同，需要时显式设 `false`。
