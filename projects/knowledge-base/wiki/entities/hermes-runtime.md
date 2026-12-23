@@ -1,7 +1,7 @@
 ---
 title: Hermes-Agent 运行时架构
 created: 2026-12-10
-updated: 2026-12-21
+updated: 2026-12-22
 type: entity
 tags: [gateway, toolset, model, memory-provider, sandbox, profile]
 sources: [实测: config.yaml / state/gateway.lifecycle.json / ps aux / ss -tlnp / docker ps]
@@ -47,3 +47,9 @@ Hermes-Agent 是智妍的智能体运行时，安装在 `/root/.hermes/hermes-ag
 | 治理钩子 | `/root/.hermes/hooks-gates/sansheng_gate.py` |
 | 技能 | `/root/.hermes/skills/` |
 | 治理引擎 | `/root/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/` |
+## 记忆 provider 现状（2026-12-22 实测）
+
+- 当前：`memory.provider = default`（核心内置，文件式 `MEMORY.md` / `USER.md`）
+- 曾用 honcho（2026-10-08 – 2026-12-22），因 3.4% 同步率 + 提炼 580 次全失败停用，决策记录见 [[2026-12-22-honcho-not-working]]
+- **核心 provider 合法值**：`""` / `default` / `builtin` / `built-in` / `none`。`local` **不在**列表内——写了会被当外部插件名去 `plugins/memory/` 找，找不到即解析失败
+- 历史检索能力：`state.db` 38,185 条消息 + FTS5，通过 `session_search` 使用，不依赖任何外部 provider

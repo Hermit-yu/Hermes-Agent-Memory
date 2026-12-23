@@ -168,3 +168,14 @@
 - 新建 queries/2026-12-22-guanfu-runid-silent-empty.md：首个真实案例。观复判断线报「队列空」实际有 33 条 pending 候选，根因是 `|| RUN_ID=""` 把 timeout/查询失败静默吞成空值 → 误判为内容枯竭。修复：timeout 60→180 + 错误单独上报。修复后实跑验证 15 次判断正常、库存 990→991
 - index.md：Queries 分区填入首条 + Total pages 19→20
 - 改动文件：SCHEMA.md, index.md, log.md, queries/_TEMPLATE.md, queries/2026-12-22-guanfu-runid-silent-empty.md
+
+## [2026-12-22] update | honcho 停用 + 唯一价值内容提取
+- 触发：哥哥问「honcho 到底有没有实际发挥作用」，要求先挖价值再停用、最后拆除
+- 核查结论（实测）：同步率 3.4%（1297/38185 条消息）、deriver 提炼 580 次全部 zero observations、成功 0 次、API 近 500 行日志只有 192 次 GET /health 零业务调用
+- 根因链：2026-11-06 embedding endpoint 坏掉 → 临时用 mock_provider 顶替 → mock 不实现 json_schema → deriver 每次被拒 → 3 周空转
+- 价值提取：12 个 documents 中仅 1 份有独特价值（`Overall System Understanding (GuanFu Site)`，2026-12-03 接管侦察）→ 其中「三道硬门」（来源门/引文门/长度门）+ editorial 流水线结构已并入 entities/guanfu.md，并按当前事实校正两处过期信息（/opt→/data、目标 200→1000）
+- 其余 11 份 documents：3 份规则复述（USER.md 已有）、8 份 11-06 运维过程记录，无长期价值；1297 条 messages 全为 state.db 子集
+- 新增 queries/2026-12-22-honcho-not-working.md：完整决策记录 + 通用教训「部署了不等于跑通了，要看同步覆盖率/提炼成功率/实际调用次数」
+- 停用动作：docker stop 5 个容器（Exited）；memory.provider honcho → default（注意：核心 provider 合法值是 ""/default/builtin/built-in/none，`local` 非法）
+- 效果：内存 used 3.4Gi → 3.0Gi（available 4.4Gi → 4.8Gi）
+- 改动文件：index.md, log.md, entities/guanfu.md, queries/2026-12-22-honcho-not-working.md
