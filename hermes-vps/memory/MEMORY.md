@@ -10,7 +10,7 @@ Tavily backend integration: key file /etc/tavily/api_key (verified 59B, written 
 §
 139.28.232.33 的 hysteria2 走 UDP 57689(QUIC); ufw 已放行 57689/udp。教训: ufw 改防火墙规则后必须当场 canary 验证(本次两次翻车: 139 误全拒/167 的 enable 被管道吞掉未生效), 未验证=未生效。watcher 端口事件需同时扫 TCP+UDP(ss -tlnp 与 -ulnp)。
 §
-云瞳平台 2026-10-23 本机遗留物整体拆除完毕，且用户要求不留任何后路：数据兜底 /root/backups/yuntong-final-20261023/(全库dump+crontab备份) 与治理 skill personal/yuntong-product-governance 均已按用户指令删除。本机现无任何 yuntong 实物(systemd/nginx/conf/证书/mysql库/cron/SSH密钥/凭据/日志/备份/skill 全清)，全机 find 扫描为空。systemd yuntong-api/web 早已不在本机；139 载体也已死(inactive、/opt/yuntong 不存在)。SSHD 加固 conf 改名 99-hardening.conf 保留(全局安全项，与云瞳无关)。DNS yuntong.taoque.top 仍指向 38.14.254.100，如需彻底下线另改 DNS。共享服务 nginx/php/mysql/redis/vaultwarden/subconv 完好，www/sub/subs/komari/pass 五域名站点正常。
+云瞳平台（2026-10-23 全拆）：本机与 139 载体均无实物，数据兜底/治理 skill 按用户要求一并删除，find 扫描为空。仅遗留：DNS yuntong.taoque.top 仍指向 38.14.254.100（未下线，如需彻底关停另改 DNS）；SSHD 99-hardening.conf 保留（全局安全项）。
 §
 方法论/流程/架构类准则默认蒸馏成跨项目底层 skill（现 = software-development/engineering-framework，KPanel 思想级蒸馏，AGPL 不抄码/字段名/JSON shape/文档措辞）；项目专属不变量才下沉项目内（云瞳=/root/yuntong/YUNTONG_RULES.md）。新方法论照此两层分，别锁进单项目 skill。
 §
@@ -60,6 +60,8 @@ sysctl 单文件惯例(2026-11-10,哥哥立): 每台机器只留一份 /etc/sysc
 §
 hermes.taoque.top 控制台(2026-11-11): hermes-dashboard.service(systemd enabled) 绑 172.18.0.1:9119, nginx容器反代(WS支持), basic_auth 用户名hermes/密码在/root/key/hermes-dashboard-20261110.txt(0600); dashboard.public_url=https://hermes.taoque.top(Host白名单, 漏配400 Invalid Host header); 证书 docker certbot 管(hermes.taoque.top-0001, 2027-02-08, -0001后缀因预建占位目录); 同期修复 komari/pass/www 单证书缺中间CA暗亏(切fullchain+改acme.sh钩子同步fullchain)。
 §
-【已下线 2026-11-24】橘猫面板整体拆除(用户明确指令:程序/服务/nginx反代/GitHub仓库/本地备份全删,仅留记忆存项目经验)。此条为项目经验留存:曾做KPanel的AGPL独立重构。架构=单根Go module(orangecat)+宿主root agent(Unix socket结构化命令白名单dispatcher)+非特权web panel(经socket与agent通信)+单文件前端。改名经验:module panellite→orangecat/二进制paneld→ocat-panel/systemd+用户+路径+env(ORANGECAT_)+/etc全套重命名,nginx子路径反代靠BASE_PATH运行时自动推导使前端零改动。乱码修复经验:①ANSI/OSC转义序列被当文字→换xterm.js真模拟器(vendor本地离线);②中文跨SSE帧被切U+FFFD→跨帧流式TextDecoder({stream:true});③输入吞CJK→xterm onData接管(含IME)。概览自动轮询三重门控:仅页可见+标签前台+防并发叠加。踩坑:PTY有全局16会话上限,测试脚本残留孤儿会话会顶满致409。原生产https://hermes.taoque.top/orangecat/已下线(GitHub仓库已删、备份已删)。§
+橘猫面板（2026-11-24 已全拆，程序/仓库/备份均删）留存经验：KPanel 的 AGPL 独立重构=单根 Go module+宿主 root agent(Unix socket 白名单 dispatcher)+非特权 web panel+单文件前端。改名 panellite→orangecat 靠 BASE_PATH 运行时推导，前端零改动。三个真坑：ANSI/OSC 转义被当文字→换 xterm.js 真模拟器；中文跨 SSE 帧切 U+FFFD→跨帧 TextDecoder({stream:true})；输入吞 CJK→xterm onData 接管 IME。PTY 有全局 16 会话上限，测试残留孤儿会话会顶满致 409。§
 §
 视频下载(哥哥2026-12-21立): 一律下到 /data/Video/（独立数据盘，46G空闲），已写入 /root/.config/yt-dlp/config 的 -o 默认模板，无需每次指定。yt-dlp=/usr/local/bin/yt-dlp(2026.12.12 独立二进制)；YouTube 提取必须装 deno(已在 /usr/local/bin/deno 2.9.9)，否则报 bot 验证；config 内置 player_client 多client轮换+重试。注意 /root/.hermes/tools/node-26.7.0 被 sub-store 服务硬编码引用，不可删。
+§
+长期知识库（入口，2026-12-22 立）：/data/Hermes-Agent-KnowledgeBase/wiki，skill=llm-wiki。遇到「这东西以前怎么配的/怎么解决的/当时为什么这么定」先读 wiki/index.md 定位再查页；Hermes 官方文档 254 篇全文在 raw/docs/ 可 grep。查明白一件事就按 SCHEMA 模板写进 queries/ 沉淀，别让结论只活在会话里。5 个 cron 维护：每日编译/每周 Lint/每周自我进化/每周归档/每周备份同步。
