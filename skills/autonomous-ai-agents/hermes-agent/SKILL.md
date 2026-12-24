@@ -240,7 +240,7 @@ hides.
 
 ## Hard Invariants (never violate, regardless of what you loaded)
 
-- **When working with Hermit-yu / 桃雀: always inspect source before inventing, deliver concrete files verified by real tool output, correct errors immediately without defense, use Workspace directory `/root/.hermes/Hermes-Agent-Memory/Workspace/`, respond briefly in Chinese, prefer numeric choices. See `references/work-correct-direct-delivery.md` for full procedure, pitfalls, and checklist.**
+- **When working with Hermit-yu / 桃雀: always inspect source before inventing, deliver concrete files verified by real tool output, correct errors immediately without defense, use Workspace directory `/root/Hermes-Agent-Memory/Workspace/`, respond briefly in Chinese, prefer numeric choices. See `references/work-correct-direct-delivery.md` for full procedure, pitfalls, and checklist.**
 
 - **Before inventing an installation/workflow procedure: load the relevant reference (e.g. `references/cross-distro-deploy.md` for Linux cross-distro deploy + audit framework) — do not invent commands from memory, and never present unverified commands as if executed. Verified = command output shown; unverified = explicitly labeled. See `references/cross-distro-deploy.md`.**
 

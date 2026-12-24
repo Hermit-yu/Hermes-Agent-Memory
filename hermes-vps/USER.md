@@ -29,7 +29,7 @@
 ## 技术环境
 - Linux (Linux 6.8)，SSH 认证 id_ed25519 可访问 Hermit-yu GitHub
 - 69 系统技能 + 15 本地包；主要工具：terminal/execute_code/browser/git/skill_*
-- 工作目录 /root/；架构归档 /root/.hermes/Hermes-Agent-Memory/；Workspace /root/.hermes/Hermes-Agent-Memory/Workspace/
+- 工作目录 /root/；架构归档 /root/Hermes-Agent-Memory/；Workspace /root/Hermes-Agent-Memory/Workspace/
 - 已验证资源：Google (Tavily Billing 积分)、GitHub SSH、Hermit-yu/OpenClaw-Memory 克隆
 
 ## 需要提醒的事项

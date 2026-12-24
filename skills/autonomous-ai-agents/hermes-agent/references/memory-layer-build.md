@@ -5,6 +5,9 @@ description: Build 3-layer long-term memory per hermesatlas.com/guide/memory/ fo
 
 # Three-Layer Memory Construction (Hermit-yu)
 
+> 路径注（2026-12-24 核实）：仓库已迁到 `/root/Hermes-Agent-Memory`（旧路径 `/root/.hermes/Hermes-Agent-Memory` 已不存在）。
+> 下文 `Workspace/honcho-local/` 为历史路径——honcho 服务已于 2026-12 拆除（容器与数据卷均已删除），该目录不存在，仅作记录。
+
 Procedure — do in order, do not skip Layer 1 before Layer 2.
 
 ### 1. Layer 1 — Native Memory (always build first)
@@ -14,7 +17,7 @@ Procedure — do in order, do not skip Layer 1 before Layer 2.
 - Keep `SOUL.md` at `/root/.hermes/` or `Hermes-Agent-Memory/` (identity anchor, never archive).
 
 ### 2. Layer 2 — Self-Hosted Honcho
-- Directory: `/root/.hermes/Hermes-Agent-Memory/Workspace/honcho-local/` (never `/root/` loose).
+- Directory: `/root/Hermes-Agent-Memory/Workspace/honcho-local/` (never `/root/` loose).
 - Files needed: SKILL.md + README.md + docker-compose.yml + config.toml + .env.example + .env (REAL key) + honcho-config.json + setup.sh.
 - Source real keys from `~/.hermes/.env` (never invent — check file first).
 - Start: `cp .env.example .env`; edit with real `LLM_VLLM_API_KEY`; `docker compose up -d`; verify `curl localhost:8000/health`.
@@ -33,7 +36,7 @@ Procedure — do in order, do not skip Layer 1 before Layer 2.
 
 ## References
 - `hermesatlas.com/guide/memory/` — source of Layer 1 structure.
-- `/root/.hermes/Hermes-Agent-Memory/Workspace/honcho-local/` — Layer 2 project template.
+- `/root/Hermes-Agent-Memory/Workspace/honcho-local/` — Layer 2 project template.
 - User preference (always-on): brief Chinese reply, direct, numeric choices, no filler, all credentials masked.
 
 
@@ -48,10 +51,10 @@ Built all three layers for Hermit-yu (user: 桃雀/宝宝/哥哥, anchor 2026-02
 - `/root/.hermes/USER.md` (2,193 chars, full profile)
 - `/root/.hermes/state.db` (3.5 MB, FTS5 verified)
 - `/root/.hermes/SOUL.md` (43,910 bytes / 42.9 KB — elastic control kept inside 40–45 KB range; identity rewrite preserved)
-- `/root/.hermes/Hermes-Agent-Memory/SOUL.md` (43,910 chars, full master version, pushed to remote commit 60793de)
+- `/root/Hermes-Agent-Memory/SOUL.md` (43,910 chars, full master version, pushed to remote commit 60793de)
 
 ### Layer 2 — Local Honcho (verified built + started; health-check pending full restart)
-- Project: `/root/.hermes/Hermes-Agent-Memory/Workspace/honcho-local/` — never loose in `/root/`.
+- Project: `/root/Hermes-Agent-Memory/Workspace/honcho-local/` — never loose in `/root/`.
 - Real OpenRouter API Key read from `/root/.hermes/.env` (73 chars, `sk-or-v1-*`) → written to `.env` with `[REDACTED]` in all outputs.
 - All 7 required files present: SKILL.md + docker-compose.yml + config.toml + .env + .env.example + honcho-config.json + README.md + setup.sh.
 - Docker containers started; `database` healthy; `api` container running; `localhost:8000/health` responded after restart; Deriver observation endpoint returns expected 404 when no messages yet.

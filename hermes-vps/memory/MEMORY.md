@@ -6,7 +6,7 @@ User 'Hermit yu' (Telegram). Direct/brief style; full authorization granted for 
 §
 Tavily backend integration: key file /etc/tavily/api_key (verified 59B, written 2026-10-07); check script /root/scripts/check_tavily_credits.sh; cron Sat 09:00; repo commit 60793de pushed to Hermes-Agent-Memory; 69 skills registered + 15 local sync.
 §
-实际操作工作区固定：/root/.hermes/Hermes-Agent-Memory/Workspace/（架构文件在父目录，操作/主题开发在 Workspace）；用户要求先完整阅读参考源码（如 solstice23/argon-theme 克隆至 Workspace/argon-theme-source/）再动手修改，反对直接在 /root 写新文件；当前项目名：墨白 (Ink-White / Mo-Bai)。
+实际操作工作区固定：/root/Hermes-Agent-Memory/Workspace/（架构文件在父目录，操作/主题开发在 Workspace）；用户要求先完整阅读参考源码（如 solstice23/argon-theme 克隆至 Workspace/argon-theme-source/）再动手修改，反对直接在 /root 写新文件；当前项目名：墨白 (Ink-White / Mo-Bai)。
 §
 139.28.232.33 的 hysteria2 走 UDP 57689(QUIC); ufw 已放行 57689/udp。教训: ufw 改防火墙规则后必须当场 canary 验证(本次两次翻车: 139 误全拒/167 的 enable 被管道吞掉未生效), 未验证=未生效。watcher 端口事件需同时扫 TCP+UDP(ss -tlnp 与 -ulnp)。
 §

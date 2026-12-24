@@ -134,7 +134,7 @@ verify 证的是仓侧自洽，restore 侧每一步都要有对应动作；缺�
 
 ## 全量一致性（哥哥总纲：仓库内容始终 = 家里活侧）
 
-哥哥一句话：`/root/Hermes-Agent-Memory`（git）必须始终与活侧（`/root/.hermes/Hermes-Agent-Memory`、`memories/`、`skills/`、`SOUL`）高度一致。上面 `hermes-vps/` 只是灾难恢复子集；全量对齐是独立一类活，步骤固定：
+哥哥一句话：`/root/Hermes-Agent-Memory`（git）必须始终与活侧（`/root/Hermes-Agent-Memory`、`memories/`、`skills/`、`SOUL`）高度一致。上面 `hermes-vps/` 只是灾难恢复子集；全量对齐是独立一类活，步骤固定：
 
 1. **盘点分叉**：`diff -rq <活侧> <仓库> --exclude=.git --exclude=<嵌套仓...>`。三分类：仅活侧有（须同步进仓库）、仅仓库有（定性：权威件/镜像件=预期存在，不算分叉）、内容不同（须单向 活侧→仓库 补）。活侧是仓库子集时，"仅活侧有"应为 0。
 2. **嵌套 git 仓挡出（关键）**：活侧里含 `.git` 的目录（如 `Workspace/kpanel-source`、`argon-theme-source`）是独立仓，git 无法把它们的 `.git` 提交进外层仓——会变 gitlink 指向本地 commit，换机 restore 即断。处理：`.gitignore` 锚定路径排除（`/Workspace/kpanel-source/` 前导斜杠）+ 在 `Workspace/MANIFEST.md` 登记 re-clone 坐标（remote url + branch + head short sha，`git -C <dir> remote get-url origin` 取），内容照 MANIFEST 纪律"不入 git、登记精确版本即对称"。`git check-ignore -v <仓内路径>` 验证排除生效。

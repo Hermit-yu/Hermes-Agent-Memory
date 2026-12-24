@@ -13,9 +13,9 @@
 - 记忆写入：写用户偏好/纠错/环境常量/身份锚点；不写临时状态/一次性查询
 
 ## 关键环境（常用路径）
-- 工作区：/root/；架构归档：/root/.hermes/Hermes-Agent-Memory/
+- 工作区：/root/；架构归档：/root/Hermes-Agent-Memory/
 - 记忆仓库：https://github.com/Hermit-yu/OpenClaw-Memory（已克隆 /tmp/openclaw_test）
-- SOUL.md 主版本：/root/.hermes/Hermes-Agent-Memory/SOUL.md（智妍完整人格）
+- SOUL.md 主版本：/root/Hermes-Agent-Memory/SOUL.md（智妍完整人格）
 - 关键文件：GOVERNANCE-SOURCE.md / REBUILD-VERIFICATION.md / AI-2025-2026-Report.md
 - 技能系统：/root/.hermes/skills/（34 类可用）；本地同步 15 包
 - 已放弃：墨白主题 / Tavily 核验框架 / Windows V2rayN DNS 调整已应用

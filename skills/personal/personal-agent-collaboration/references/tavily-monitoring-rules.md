@@ -13,7 +13,7 @@ references_for: personal-agent-collaboration
 - 脱敏：真实 Key 只写在 `.env`，脚本只读取不输出完整值。
 
 ## 脚本位置
-`/root/.hermes/Hermes-Agent-Memory/Workspace/honcho-local/scripts/check_tavily_credits.sh`
+`/root/Hermes-Agent-Memory/Workspace/honcho-local/scripts/check_tavily_credits.sh`
 - 读取 `/root/.hermes/.env` 中 `TAVILY_API_KEY`
 - 执行 `curl` 状态检查（返回状态码，非完整响应）
 - 日志写入 `/workspace/reports/tavily_cron.log`

@@ -41,6 +41,6 @@ Before inventing any Linux cross-distro install procedure, or before reviewing c
 
 ## User preferences embedded (from this session)
 - Response: brief, direct, Chinese; numeric choices where appropriate.
-- Workspace: `/root/.hermes/Hermes-Agent-Memory/Workspace/` for operations.
+- Workspace: `/root/Hermes-Agent-Memory/Workspace/` for operations.
 - Style: concrete file + command + result; no filler; correct errors immediately without defense.
 - Audit results bind to exact SHA (e.g. `89c648b`); unverified items labeled explicitly.
