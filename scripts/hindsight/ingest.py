@@ -16,7 +16,7 @@
 
 三个历史坑（都踩过，别再犯）：
   1. 单条 >250 字 → 400 `inference request is invalid`  → 入库前按句号拆成 ≤250 字的块
-  2. sensenova RPM 配额耗尽 → 429                        → 429 长退避 60s 再试，别只退 5s
+  2. sensenova RPM 配额耗尽 → 429                        → 429 退避 25s 再试，别只退 5s
   3. 外层切片 + 内层降级会丢条目；失败条目被静默跳过       → 指针 while 循环 + 失败落 pending.jsonl
 """
 import argparse
@@ -167,13 +167,13 @@ def main():
         return 0
 
     def retain_one(it):
-        """单条带退避重试：429 → 60s（RPM 配额），其他 → 5s；3 次失败返回 False。"""
+        """单条带退避重试：429 → 25s（RPM 配额，哥哥令 2026-12-25 从 60s 降），其他 → 5s；3 次失败返回 False。"""
         for attempt in (1, 2, 3):
             try:
                 retain([it])
                 return True
             except Exception as e:
-                wait = 60 if is_429(e) else 5
+                wait = 25 if is_429(e) else 5
                 if attempt < 3:
                     print(f"  {it['ref']} {type(e).__name__}，{wait}s 后重试 {attempt+1}/3", flush=True)
                     time.sleep(wait)
