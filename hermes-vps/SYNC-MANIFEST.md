@@ -35,6 +35,7 @@
 
 ```bash
 bash scripts/hermes-memory-sync.sh --check     # 应输出「无变化」
+python3 scripts/sync-verify.py                 # 应输出「全一致 ✅」（exit 0）
 python3 scripts/agent-text-lint/lint.py        # 应 0 FAIL
 git status -sb                                 # 应 main...origin/main（无领先/落后）
 ```

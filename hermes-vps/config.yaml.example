@@ -87,9 +87,9 @@ compression:
   protect_first_n: 3
   idle_compact_after_seconds: 0
   hygiene_max_turn_hold_seconds: 10
-  proactive_prune_tokens: ${REDACTED}
+  proactive_prune_tokens: 0
   proactive_prune_min_result_chars: 8000
-  proactive_prune_min_reclaim_tokens: ${REDACTED}
+  proactive_prune_min_reclaim_tokens: 4096
 prompt_caching:
   cache_ttl: 5m
 memory:
