@@ -17,7 +17,7 @@ python3 scripts/recovery-check.py      # 逐项实测：密钥包能否解开 / 
 密码：`/root/.hermes/vault-passwords/vault-current.txt` —— **这是唯一一份，必须离线另存**（纸质/密码管理器），本机报废时它跟着没。
 
 **已知短板（2026-12-25 实测）**
-1. 会话历史快照 `services/state-snapshot/state-20261024.db.gz` 已 62 天（87MB 压缩，未随同步更新）→ 换机后对话历史回退到 10-24，人格与记忆不受影响。
+1. 会话历史快照由 `scripts/state-snapshot.sh` 维护（VACUUM INTO + gzip，约 77MB，只留最新一份）；`hermes-memory-sync.sh` 检测超过 30 天自动刷新。2026-12-25 已刷新到 40,497 messages / 171 sessions。
 2. 月度全量备份（11G）与本机在同一块盘 `/data`，整机报废时不可用；唯一离机冗余是 GitHub 上的仓库本体（含加密密钥包）。
 3. **仓库是 PUBLIC**：人格、记忆、审计报告公开可读；密钥包虽加密，仍建议改私有。
 

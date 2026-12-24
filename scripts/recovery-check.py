@@ -117,10 +117,20 @@ add("PASS" if not bad else "FAIL", "工作件",
     "记忆/人格/技能/cron/账本/AGENTS 齐全" if not bad else f"缺：{', '.join(bad)}")
 
 # 6. 新鲜度
-snap = newest(f"{REPO}/services/state-snapshot/state-*.db.gz")
+snap = newest(f"{REPO}/services/state-snapshot/state-*.enc")
 if snap:
     d = age_days(snap)
-    add("PASS" if d <= 30 else "WARN", "会话历史", f"{os.path.basename(snap)}，{d:.0f} 天前" + ("（超过 30 天，历史会回退）" if d > 30 else ""))
+    ok_dec = False
+    if os.path.exists(PASS_FILE):
+        r = run(["bash", "-c",
+                 f'openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:{PASS_FILE} '
+                 f'-in {snap} | gunzip | head -c 100 >/dev/null'])
+        ok_dec = r.returncode == 0
+    level = "PASS" if (d <= 30 and ok_dec) else ("WARN" if ok_dec else "FAIL")
+    detail = f"{os.path.basename(snap)}，{d:.0f} 天前，" + ("可解密" if ok_dec else "解不开（密码不匹配）")
+    if d > 30:
+        detail += "（超过 30 天，历史会回退）"
+    add(level, "会话历史", detail)
 else:
     add("WARN", "会话历史", "无 state 快照（新机从空历史开始，人格与记忆不受影响）")
 

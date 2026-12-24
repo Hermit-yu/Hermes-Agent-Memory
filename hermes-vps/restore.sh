@@ -97,13 +97,16 @@ fi
 
 step "4) Hermes 本体运行态复原 (state.db + sessions, 对话连续性)"
 mkdir -p "$TGT/.hermes"
-gunzip -c "$REPO/services/state-snapshot/state-20261024.db.gz" > "$TGT/.hermes/state.db"
-# 空框架库一并灌回 (shared-state/kanban 当前 0 行, 但保持可写结构一致)
-gunzip -c "$REPO/services/state-snapshot/shared-state-20261024.db.gz" > "$TGT/.hermes/shared-state.db" 2>/dev/null || true
-gunzip -c "$REPO/services/state-snapshot/kanban-20261024.db.gz" > "$TGT/.hermes/kanban.db" 2>/dev/null || true
+# 2026-12-25：快照已加密（仓库 PUBLIC，聊天记录不能裸奔），用密钥包同一密码解开
+SNAP=$(ls -1t "$REPO"/services/state-snapshot/state-*.enc 2>/dev/null | head -1)
+[ -n "$SNAP" ] || { echo "找不到 state 快照"; exit 1; }
+DEC="openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass pass:$PASS"
+$DEC -in "$SNAP" | gunzip > "$TGT/.hermes/state.db"
+$DEC -in "$(ls -1t "$REPO"/services/state-snapshot/shared-state-*.enc 2>/dev/null | head -1)" | gunzip > "$TGT/.hermes/shared-state.db" 2>/dev/null || true
+$DEC -in "$(ls -1t "$REPO"/services/state-snapshot/kanban-*.enc 2>/dev/null | head -1)" | gunzip > "$TGT/.hermes/kanban.db" 2>/dev/null || true
 echo "  state.db 灌回: $(python3 -c "import sqlite3;c=sqlite3.connect('$TGT/.hermes/state.db');print(c.execute('select count(*) from messages').fetchone()[0],'messages /',c.execute('select count(*) from sessions').fetchone()[0],'sessions')" 2>/dev/null || echo '  [warn] sqlite 校验跳过(无 python3)')"
 # tar 内含 sessions/ 前缀, 故落到 $TGT/.hermes (解出即为 .hermes/sessions/)
-tar -xzf "$REPO/services/state-snapshot/sessions-20261024.tar.gz" -C "$TGT/.hermes"
+$DEC -in "$(ls -1t "$REPO"/services/state-snapshot/sessions-*.enc 2>/dev/null | head -1)" | tar -xzf - -C "$TGT/.hermes"
 echo "  sessions/ 还原: $(ls "$TGT/.hermes/sessions" | wc -l) 项"
 # 设备标识 (保持 install_id 一致, 遥测/设备指纹不漂移)
 [ -f "$TGT/.hermes/install_id" ] || echo "2312366e707848a4b702de9a2a7fc4e8" > "$TGT/.hermes/install_id"

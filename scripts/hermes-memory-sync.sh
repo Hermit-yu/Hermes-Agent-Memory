@@ -119,6 +119,20 @@ if [ -f "$LIVE/config.yaml" ]; then
   fi
 fi
 
+# ---- 9.5 会话历史快照（超过 30 天自动刷新，VACUUM+gzip，只留最新一份）----
+SNAPF=$(ls -1t "$REPO"/services/state-snapshot/state-*.db.gz 2>/dev/null | head -1)
+if [ -z "$SNAPF" ] || [ $(( ( $(date +%s) - $(stat -c %Y "$SNAPF") ) / 86400 )) -ge 30 ]; then
+  if [ "$MODE" = apply ]; then
+    bash "$REPO/scripts/state-snapshot.sh" 2>&1 | tail -3 | sed 's/^/  /' | tee -a "$LOG"
+    CHANGES="$CHANGES
+  会话快照: 已刷新"
+  else
+    log "CHECK 会话快照超 30 天，apply 时会刷新"
+  fi
+else
+  log "OK   会话快照 $(( ( $(date +%s) - $(stat -c %Y "$SNAPF") ) / 86400 )) 天内"
+fi
+
 if [ "$MODE" = check ]; then
   printf '%b\n' "${CHANGES:-  无变化}"
   log "CHECK_DONE 预演结束（未写文件）"
