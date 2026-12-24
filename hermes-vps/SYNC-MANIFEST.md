@@ -17,6 +17,7 @@
 | 治理钩子 | `hooks-gates/` | `hermes-vps/hooks-gates/` | sansheng_gate.py（pre_tool_call 闸门） |
 | 双模型裁判 | `dual-review/` | `hermes-vps/dual-review/` | 代码 + verdict；排除 `evidence-*/`、`__pycache__`、日志 |
 | 配置 | `config.yaml` | `hermes-vps/config.yaml.example` | **脱敏**：密钥值 → `${REDACTED}` |
+| 会话快照 | `state.db` + `sessions/` | `services/state-snapshot/*.enc` | 超 30 天自动刷新；VACUUM+gzip+**AES**（仓库 PUBLIC，聊天记录不能裸奔），只留最新 |
 
 ## 2. 绝不镜像（运行时状态 / 二进制 / 凭据）
 

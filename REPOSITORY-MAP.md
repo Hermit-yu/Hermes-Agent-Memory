@@ -17,9 +17,9 @@
 | 3 | `hermes-vps/SOUL.core.md` | 运行时核心人格（每轮加载的短版） |
 | 4 | `hermes-vps/memory/` | 灾备记忆镜像（MEMORY.md / USER.md 的仓库副本） |
 | 5 | `projects/` | 各项目事实源 |
-| 6 | 顶层 `SOUL.md`/`MEMORY.md`/`USER.md` | **历史兼容入口**（旧流程引用，非权威；权威在 `hermes-vps/`） |
+| 6 | 顶层 `SOUL.md`/`MEMORY.md`/`USER.md` | `SOUL.md` = 活侧镜像；`MEMORY.md`/`USER.md` = **弃用存根**（只指向 `hermes-vps/memory/`，2026-12-24 起） |
 
-**铁律**：自动同步脚本按 `hermes-vps/SYNC-MANIFEST.md` 镜像九类内容（memory / SOUL / skills / scripts / cron / mistake-ledger / hooks-gates / dual-review / config 脱敏示例），**绝不覆盖** `SOUL.master.md`，**绝不镜像** `state.db*`、`auth.json`、`.env`、`gateway*` 等运行时状态与凭据。
+**铁律**：自动同步脚本按 `hermes-vps/SYNC-MANIFEST.md` 镜像十类内容（memory / SOUL / skills / scripts / cron / mistake-ledger / hooks-gates / dual-review / config 脱敏示例 / 加密会话快照），**绝不覆盖** `SOUL.master.md`，**绝不镜像** `state.db*`、`auth.json`、`.env`、`gateway*` 等运行时状态与凭据。
 
 ---
 
@@ -32,8 +32,9 @@
 | `governance/` | 治理规则：SOURCE-OF-TRUTH、RISK-AND-DATA-CLASSIFICATION、dual-brain 双脑协议 | 🔴 |
 | `hermes-vps/` | **Hermes 灾备与恢复核心**：SOUL 母本+核心、memory 镜像、restore.sh、symmetry/verify.py、密钥 vault | 🟢🔴 |
 | `hermes-evolution/` | **自学习引擎 HEF**（Phase0-7 + 三省六部 + 汇报门） | 🔵 |
-| `skills/` | 可复用 Skill 包（~51MB，1676 文件）；含 sn-* 的 .env 软链 | 🔵 |
-| `services/` | 本地服务可恢复镜像：honcho / vault（加密密钥包）/ state-snapshot / it-tools | 🟢 |
+| `skills/` | 可复用 Skill 包（93MB / 2914 文件，2026-12-25 实测）；含 sn-* 的 .env 软链 | 🔵 |
+| `scripts/` | 同步与护栏工具：`hermes-memory-sync.sh`(十类镜像/--check)、`sync-verify.py`(双边比对)、`state-snapshot.sh`(加密快照)、`vault-build.sh`/`recovery-check.py`(密钥包/就绪自检)、`agent-text-lint/`(7 项检查)、`ufw-canary.sh`、`service-delivery-check.sh` | 🔵 |
+| `services/` | 可恢复镜像：`vault/`（加密密钥包）、`state-snapshot/`（加密会话快照）；honcho 已下线，仅留档案 | 🟢 |
 | `ops/` | 运维手册与配置快照：RECOVERY-RUNBOOK、nginx/systemd/ufw/certbot/crontab、dns-notes | 🟢 |
 | `memory-echoDB/` | 记忆数据库（文件型真相源 long-term/daily/schema + 可再生 indexes） | 🔵 |
 | `memory/` | 日志与迁移记录 | 🟡 |
@@ -45,7 +46,7 @@
 | `Workspace/` | **操作工作区**（~183MB，含 2 个嵌套仓，见 §5） | 🟢 |
 | `reports/` | 当前独立报告 | 🔵 |
 | `智妍的自我提升计划/` | HEF 计划任务书（大纲+实施建议+总体要求） | 🔵 |
-| 顶层 `SOUL.md` `MEMORY.md` `USER.md` `SOUL.core.md` `SOUL.master.md` | 兼容入口 + 母本镜像（权威在 hermes-vps） | ⚪ |
+| 顶层 `SOUL.md` `SOUL.master.md` `MEMORY.md` `USER.md` | `SOUL.md`/母本为镜像；`MEMORY.md`/`USER.md` 为弃用存根；`SOUL.core.md` 已归档到 `archive/soul-history/` | ⚪ |
 | `README.md` `REPOSITORY-INDEX.md` `REPOSITORY-MAP.md` | 自述/导航/地图 | — |
 | `.gitignore` | 挡出清单（见 §6） | 🛡 |
 

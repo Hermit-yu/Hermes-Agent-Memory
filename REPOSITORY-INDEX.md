@@ -47,6 +47,6 @@ Hermes-Agent-Memory/
 
 ## Important compatibility files / 重要兼容文件
 
-- Root `SOUL.md`, `MEMORY.md`, and `USER.md` remain as compatibility entry points / 根目录人格、记忆和用户文件继续作为兼容入口。
+- Root `SOUL.md` mirrors the live persona; `MEMORY.md`/`USER.md` are deprecated stubs pointing at `hermes-vps/memory/` / 根目录 `SOUL.md` 为活侧镜像，`MEMORY.md`/`USER.md` 已降级为指向 `hermes-vps/memory/` 的存根。
 - Their authoritative Hermes counterparts are under `hermes-vps/` / 真正权威的 Hermes 对应文件位于 `hermes-vps/`。
 - `deliveries/` remains in place for old delivery workflows / `deliveries/` 暂保留以兼容历史交付流程。

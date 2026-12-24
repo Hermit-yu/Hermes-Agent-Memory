@@ -7,7 +7,7 @@ description: 把 VPS Hermes（智妍）的运行时记忆与核心人格同步�
 
 ## 用途
 
-备份落在 `Hermit-yu/Hermes-Agent-Memory` 仓库（**先 `gh repo view --json visibility` 查可见性**：它可能被设成 PUBLIC，人格/记忆/审计报告全网可读，加密包也暴露在公网；发现是 public 要先告知用户再决定是否改私有）。同步口径以仓库 `hermes-vps/SYNC-MANIFEST.md` 为准，九类单向镜像：
+备份落在 `Hermit-yu/Hermes-Agent-Memory` 仓库（**先 `gh repo view --json visibility` 查可见性**：它可能被设成 PUBLIC，人格/记忆/审计报告全网可读，加密包也暴露在公网；发现是 public 要先告知用户再决定是否改私有）。同步口径以仓库 `hermes-vps/SYNC-MANIFEST.md` 为准，十类单向镜像（含加密会话快照）：
 
 | 类别 | 活侧 | 仓库 |
 |---|---|---|
@@ -50,7 +50,7 @@ bash /root/.hermes/scripts/hermes-memory-sync.sh "可选自定义 commit 信息"
 - 无变更不产生空提交。
 - 不 force-push。
 - `pull --rebase` 冲突时自动 `--abort` 并交人工处理。
-- 自动脚本镜像九类（见上表），但**不修改** `SOUL.master.md`。
+- 自动脚本镜像十类（见上表），但**不修改** `SOUL.master.md`。
 - **脚本同步自身时必须临时文件 + `mv` 原子替换**：活侧脚本目录同步到仓库时，如果被复制的是**正在执行的那个脚本**，`cp -f` 直接覆写会让 bash 读到半截（bash 按需读文件，不是一次性加载），表现是脚本在某一节突然无声退出、exit code 仍为 0，日志停在中间一行。写成 `cp -f src dst.tmp.$$ && mv -f dst.tmp.$$ dst`。
 - 本同步属用户已授权的日常外部同步；若用户撤销，应停止定时任务。
 - **重建 crontab 用合并式，禁用整表替换**：`echo "new" | crontab -` 会把整张 crontab 替换成一行（曾把 acme.sh --cron 续证行清掉，证书会静默过期）。重建定时任务必须 `crontab -l 2>/dev/null | { 原有行; 新行; } | crontab -` 或 `crontab -l | grep -v 旧pattern; echo 新行 | crontab -`（先读后合并去重），写完 `crontab -l` 逐行核对 acme 等非同步条目还在。acme.sh 续证属"机器级"条目（漏了证书静默过期），任何重建 crontab 后都要当场核对。

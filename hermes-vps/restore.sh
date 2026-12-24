@@ -49,7 +49,7 @@ echo "  使用 $(basename "$VAULT")"
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
   -in "$VAULT" \
   -pass pass:"$PASS" | tar -xzf - -C "$STAGE"
-( cd "$STAGE" && sha256sum -c MANIFEST.sha256 ) && echo "  密钥包 14 项校验 OK"
+( cd "$STAGE" && sha256sum -c MANIFEST.sha256 ) && echo "  密钥包 $(wc -l < MANIFEST.sha256) 项校验 OK"
 # 回落到原路径
 mkdir -p "$TGT/.hermes" "$TGT/.ssh" /home/web/certs/accounts /opt/sub-store/data /opt/nezha/agent
 install -m 600 "$STAGE/.hermes/env" "$TGT/.hermes/.env"

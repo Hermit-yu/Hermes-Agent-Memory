@@ -8,7 +8,7 @@
   快照/密钥    : honcho/web-mysql 是点时转储(pg_dump/dump), 只要求『仓库有转储+本地有源』
   密钥包       : 值不回显, 只要求 .enc 在仓库存在
 NOISE = 运行态/可重建, 从本地侧排除 (它们不该进仓, 也随环境变, 不影响可复原性)。"""
-import os, sys, hashlib, json, re
+import os, sys, glob, hashlib, json, re
 
 REPO = "/root/Hermes-Agent-Memory"
 L = "/root/.hermes"
@@ -50,7 +50,7 @@ ENTRIES = [
     ("state","/root/.hermes/state","hermes-vps/state","MIRROR",None),
     # 可再生派生缓存: 内容寻址(由 skills 派生), 新机可重建; 不进 git(历史版本内嵌过活 DB 口令)。
     ("curator","/root/.hermes/.curator_backups","hermes-vps/curator-backups","DERIVED",None),
-    ("backups","/root/.hermes/backups","hermes-vps/backups","MIRROR",None),
+    ("backups","/root/.hermes/backups","hermes-vps/backups","DERIVED",None),   # 轮转备份：只留最近，不逐字节
     ("runtime.cfg","/root/.hermes/config.yaml","hermes-vps/runtime/config.yaml","FILE",None),
     # workspace: 2026-12-24 审计 — 仓库已迁到 /root/Hermes-Agent-Memory（仓库根即 workspace 镜像本身），
     # 旧活侧路径 /root/.hermes/Hermes-Agent-Memory 已不存在；hermes-vps/workspace 为历史结构残留，保留不校验。
@@ -64,13 +64,13 @@ ENTRIES = [
     # 历史转储保留在 services/honcho/ 作档案，不再纳入对称校验。
     # ("honcho.db","/var/lib/docker/volumes/honcho-local_honcho_pgdata","services/honcho/snapshots/honcho-pg-20261023.dump","SNAPSHOT",None),
     # 密钥 — 加密包 (含 auth.json 凭据池, 共 14 项)
-    ("secrets","/root/.hermes/.env","services/vault/hermes-secrets-20261023.tar.gz.enc","ENCRYPTED",None),
-    # Hermes 本体运行态 — 点时转储 (对话连续性: 12k+ messages / 84 sessions; WAL 感知 .backup)
-    ("state.db","/root/.hermes/state.db","services/state-snapshot/state-20261024.db.gz","SNAPSHOT",None),
-    ("sessions","/root/.hermes/sessions","services/state-snapshot/sessions-20261024.tar.gz","SNAPSHOT",None),
+    ("secrets","/root/.hermes/.env","services/vault/hermes-secrets-*.tar.gz.enc","ENCRYPTED",None),
+    # Hermes 本体运行态 — 点时转储 (对话连续性: 40k+ messages / 171 sessions; VACUUM+gzip+AES)
+    ("state.db","/root/.hermes/state.db","services/state-snapshot/state-*.db.gz.enc","SNAPSHOT",None),
+    ("sessions","/root/.hermes/sessions","services/state-snapshot/sessions-*.tar.gz.enc","SNAPSHOT",None),
     # 顶层 Layer-1 记忆 (粘贴进提示词顶部, 与 memories/ 不同源, 两份都要)
-    ("mem.md","/root/.hermes/MEMORY.md","hermes-vps/MEMORY.md","FILE",None),
-    ("user.md","/root/.hermes/USER.md","hermes-vps/USER.md","FILE",None),
+    ("mem.md","/root/.hermes/MEMORY.md","hermes-vps/archive-legacy/layer1-20261225/MEMORY.md","FILE",None),
+    ("user.md","/root/.hermes/USER.md","hermes-vps/archive-legacy/layer1-20261225/USER.md","FILE",None),
     # CLI 历史 (持久小件, 仓内副本=提交点时转储; 校验=本地有+仓有即可, 非逐字节, 因活历史持续追加)
     ("history","/root/.hermes/.hermes_history","hermes-vps/.hermes_history","SNAPSHOT",None),
 ]
@@ -100,10 +100,15 @@ def check(e):
         row["match"]=row["sym_local_to_repo"] and row["sym_repo_to_local"]
         row["note"]="可重装: 仓库登记精确版本, 本地可重装 => 对称"
     elif mode=="SNAPSHOT":
+        # 支持 glob：仓库侧文件名带日期，取最新一份
+        if "*" in rp:
+            cands=sorted(glob.glob(rfull), key=os.path.getmtime, reverse=True)
+            rfull=cands[0] if cands else rfull
+            row["repo"]=os.path.relpath(rfull, REPO)
         row["sym_local_to_repo"]= os.path.exists(lp) and os.path.isfile(rfull)   # 本地有源 + 仓有转储
         row["sym_repo_to_local"]= os.path.isfile(rfull)
         row["match"]=row["sym_local_to_repo"] and row["sym_repo_to_local"]
-        row["note"]="点时转储(pg_dump/gzip), 非逐字节, 恢复时灌回即可"
+        row["note"]="点时转储(VACUUM+gzip+AES), 非逐字节, 恢复时解密灌回即可"
     elif mode=="DERIVED":
         # 可再生派生缓存: 本地有 => 对称(新机可重建); 仓库侧不要求(不进 git), 也不因仓有副本而报孤儿。
         row["sym_local_to_repo"]= os.path.exists(lp)
@@ -111,6 +116,10 @@ def check(e):
         row["match"]=row["sym_local_to_repo"]
         row["note"]="可再生派生缓存(不入 git): 由 skills 派生, 换机重建; 历史曾内嵌活凭据, 已从仓清除"
     elif mode=="ENCRYPTED":
+        if "*" in rp:                      # 密钥包文件名带日期，取最新
+            cands=sorted(glob.glob(rfull), key=os.path.getmtime, reverse=True)
+            rfull=cands[0] if cands else rfull
+            row["repo"]=os.path.relpath(rfull, REPO)
         row["sym_local_to_repo"]= os.path.exists(lp) and os.path.isfile(rfull)
         row["sym_repo_to_local"]= os.path.isfile(rfull)
         row["match"]=row["sym_local_to_repo"] and row["sym_repo_to_local"]

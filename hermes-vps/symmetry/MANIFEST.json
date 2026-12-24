@@ -6,12 +6,10 @@
     "mode": "MIRROR",
     "n_local_persist": 2,
     "n_repo": 2,
-    "sym_local_to_repo": false,
+    "sym_local_to_repo": true,
     "sym_repo_to_local": true,
-    "match": false,
-    "gaps_local_missing_in_repo": [
-      "MEMORY.md"
-    ],
+    "match": true,
+    "gaps_local_missing_in_repo": [],
     "gaps_orphan_in_repo": []
   },
   {
@@ -37,14 +35,12 @@
     "local": "/root/.hermes/skills",
     "repo": "skills",
     "mode": "MIRROR",
-    "n_local_persist": 2902,
-    "n_repo": 2902,
-    "sym_local_to_repo": false,
+    "n_local_persist": 2904,
+    "n_repo": 2904,
+    "sym_local_to_repo": true,
     "sym_repo_to_local": true,
-    "match": false,
-    "gaps_local_missing_in_repo": [
-      "hermes-memory-git-sync/SKILL.md"
-    ],
+    "match": true,
+    "gaps_local_missing_in_repo": [],
     "gaps_orphan_in_repo": []
   },
   {
@@ -113,24 +109,11 @@
     "id": "backups",
     "local": "/root/.hermes/backups",
     "repo": "hermes-vps/backups",
-    "mode": "MIRROR",
-    "n_local_persist": 13,
-    "n_repo": 13,
-    "sym_local_to_repo": false,
-    "sym_repo_to_local": false,
-    "match": false,
-    "gaps_local_missing_in_repo": [
-      "config/config.yaml.good.20261224-173143",
-      "config/config.yaml.good.20261224-173145",
-      "config/config.yaml.good.20261224-211915",
-      "config/config.yaml.good.20261224-211916"
-    ],
-    "gaps_orphan_in_repo": [
-      "config/config.yaml.good.20261224-002635",
-      "config/config.yaml.good.20261224-141034",
-      "config/config.yaml.good.20261224-141240",
-      "config/config.yaml.good.20261224-141256"
-    ]
+    "mode": "DERIVED",
+    "sym_local_to_repo": true,
+    "sym_repo_to_local": true,
+    "match": true,
+    "note": "可再生派生缓存(不入 git): 由 skills 派生, 换机重建; 历史曾内嵌活凭据, 已从仓清除"
   },
   {
     "id": "runtime.cfg",
@@ -164,7 +147,7 @@
   {
     "id": "secrets",
     "local": "/root/.hermes/.env",
-    "repo": "services/vault/hermes-secrets-20261023.tar.gz.enc",
+    "repo": "services/vault/hermes-secrets-20261225.tar.gz.enc",
     "mode": "ENCRYPTED",
     "sym_local_to_repo": true,
     "sym_repo_to_local": true,
@@ -174,40 +157,40 @@
   {
     "id": "state.db",
     "local": "/root/.hermes/state.db",
-    "repo": "services/state-snapshot/state-20261024.db.gz",
+    "repo": "services/state-snapshot/state-20261225.db.gz.enc",
     "mode": "SNAPSHOT",
-    "sym_local_to_repo": false,
-    "sym_repo_to_local": false,
-    "match": false,
-    "note": "点时转储(pg_dump/gzip), 非逐字节, 恢复时灌回即可"
+    "sym_local_to_repo": true,
+    "sym_repo_to_local": true,
+    "match": true,
+    "note": "点时转储(VACUUM+gzip+AES), 非逐字节, 恢复时解密灌回即可"
   },
   {
     "id": "sessions",
     "local": "/root/.hermes/sessions",
-    "repo": "services/state-snapshot/sessions-20261024.tar.gz",
+    "repo": "services/state-snapshot/sessions-20261225.tar.gz.enc",
     "mode": "SNAPSHOT",
-    "sym_local_to_repo": false,
-    "sym_repo_to_local": false,
-    "match": false,
-    "note": "点时转储(pg_dump/gzip), 非逐字节, 恢复时灌回即可"
+    "sym_local_to_repo": true,
+    "sym_repo_to_local": true,
+    "match": true,
+    "note": "点时转储(VACUUM+gzip+AES), 非逐字节, 恢复时解密灌回即可"
   },
   {
     "id": "mem.md",
     "local": "/root/.hermes/MEMORY.md",
-    "repo": "hermes-vps/MEMORY.md",
+    "repo": "hermes-vps/archive-legacy/layer1-20261225/MEMORY.md",
     "mode": "FILE",
-    "sym_local_to_repo": false,
+    "sym_local_to_repo": true,
     "sym_repo_to_local": true,
-    "match": false
+    "match": true
   },
   {
     "id": "user.md",
     "local": "/root/.hermes/USER.md",
-    "repo": "hermes-vps/USER.md",
+    "repo": "hermes-vps/archive-legacy/layer1-20261225/USER.md",
     "mode": "FILE",
-    "sym_local_to_repo": false,
+    "sym_local_to_repo": true,
     "sym_repo_to_local": true,
-    "match": false
+    "match": true
   },
   {
     "id": "history",
@@ -217,6 +200,6 @@
     "sym_local_to_repo": true,
     "sym_repo_to_local": true,
     "match": true,
-    "note": "点时转储(pg_dump/gzip), 非逐字节, 恢复时灌回即可"
+    "note": "点时转储(VACUUM+gzip+AES), 非逐字节, 恢复时解密灌回即可"
   }
 ]

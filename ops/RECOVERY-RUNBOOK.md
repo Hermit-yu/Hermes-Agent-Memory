@@ -45,7 +45,7 @@ python3 scripts/recovery-check.py      # 逐项实测：密钥包能否解开 / 
 | `hermes-vps/runtime/tools-manifest.txt` | 可重装工具/本体精确版本登记 | 照此重装 |
 | `hermes-vps/plugins/` | honcho 插件源码 | `/root/.hermes/plugins/` |
 | `hermes-vps/{cron,pending,state,backups}/` | 定时/暂存/心跳/备份 (12K 运行态) | `/root/.hermes/` 对应目录 |
-| `services/state-snapshot/state-*.db.gz` | **Hermes 本体对话连续性** (state.db 12k+ messages/84 sessions, WAL 感知 .backup+gzip) | `/root/.hermes/state.db` |
+| `services/state-snapshot/state-*.db.gz.enc` | **Hermes 本体对话连续性** (state.db 40,519 messages/171 sessions，VACUUM+gzip+AES，与密钥包同密码) | `/root/.hermes/state.db` |
 | `services/state-snapshot/sessions-*.tar.gz` | 会话转储 | `/root/.hermes/sessions/` |
 | `hermes-vps/.curator_backups/`（派生缓存） | **不入 git**（可再生）：skills 内容寻址缓存，历史版本曾内嵌共享 DB 活口令；换机只需 `mkdir -p /root/.hermes/.curator_backups/blobs` 占位，运行即自动重建 | restore.sh 已处理 |
 | `hermes-vps/workspace/` | Hermes-Agent-Memory (含治理/项目/记忆归档, 已排 venv+参考仓) | `/root/.hermes/Hermes-Agent-Memory/` |
