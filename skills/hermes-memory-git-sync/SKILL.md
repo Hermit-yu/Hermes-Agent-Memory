@@ -23,7 +23,18 @@ description: 把 VPS Hermes（智妍）的运行时记忆与核心人格同步�
 
 绝不镜像：`state.db*`、`sessions/`、`logs/`、`cache/`、`tools/`、`installs/`、`profiles/*/state.db`、`auth.json`、`.env`、`gateway*`、`kanban.db*`、`_archive/`、`state-snapshots/`（会话历史的**加密快照**是唯一例外，见「会话历史快照」节）。
 
-一致性用两条命令判定，别靠肉眼：`bash scripts/hermes-memory-sync.sh --check`（预演，应「无变化」）+ `python3 scripts/sync-verify.py`（按排除清单双向比对，exit 0 = 全一致）。
+一致性不靠肉眼，靠五路验收；少跑一路就可能把“仓库自洽”当成“能换机”：
+
+```bash
+cd /root/Hermes-Agent-Memory
+python3 scripts/sync-verify.py                 # 1 双边结构（exit 0 = 全一致）
+bash scripts/hermes-memory-sync.sh --check     # 2 内容新鲜度（应“无变化”）
+python3 hermes-vps/symmetry/verify.py          # 3 换机可复原性（全对称）
+python3 scripts/recovery-check.py              # 4 就绪度（exit 0 = 可以换机）
+python3 scripts/agent-text-lint/lint.py        # 5 文本卫生（0 FAIL）
+```
+
+被问“现在一致吗/能不能换机”时跑完五路再回答，并逐条报结果，不要只说“都好了”。
 
 ## 权威来源
 
@@ -207,6 +218,9 @@ verify 证的是仓侧自洽，restore 侧每一步都要有对应动作；缺�
 
 - **NOISE 白名单必须与 .gitignore 同步维护**：skills 的 `.hub/`（skill hub 缓存）、`.locks/`、`.bundled_manifest`、`.bundled_references.json`、`.curator_ledger.jsonl`、`.curator_state`、`.usage.json`，state 的 `.gateway_*`、`gateway.lifecycle.json`、`dashboard_clients.heartbeat`、`rich_sent_index.json` 都是运行态，MIRROR 条目必然永久 GAP。发现 GAP 先判定“该同步”还是“该进 NOISE”，别一律 rsync 进 git——会把可变状态和心跳写进仓库。
 - **失效条目要标注而不是删除**：服务下线（honcho 容器与卷已删）、路径迁移（`workspace` 的活侧旧路径 `/root/.hermes/Hermes-Agent-Memory` 已不存在，仓库已迁到 `/root/Hermes-Agent-Memory`）时，在 verify.py 里注释该条目 + 写明日期与原因，保留历史转储；直接删会让后人重复排查。
+- **日期化产物绝不写死文件名**：密钥包、state/sessions 快照都带日期后缀，verify.py、restore.sh、sync 脚本里硬编码某个具体日期 = 下次改名/加密化后常驻 GAP 或直接断链。一律写成 glob 取最新：`ls -1t <dir>/state-*.db.gz.enc 2>/dev/null | head -1`，verify 的 `SNAPSHOT`/`ENCRYPTED` 模式要显式支持 `*`（否则改成 glob 也白搭）。
+- **`set -e` + 空 glob 会无声中止脚本**：`X=$(ls -1t dir/pattern* 2>/dev/null | head -1)` 在无匹配时 `ls` 返回非 0，pipefail 传染到赋值，脚本就地退出、日志停在上一步、exit code 可能仍是 0——看起来像"同步跑完了"，其实后面全没执行。写法：赋值行加 `|| true`，并在脚本头部加 `trap 'rc=$?; log "ERROR 第 $LINENO 行失败 rc=$rc"; exit $rc' ERR`，让任何一步失败都留痕。
+- **布局变更要一次传播到全部下游，漏一个就留一条假警报**：仓库搬/归档/改名/加密化一个文件，会同时影响至少 6 处——`hermes-memory-sync.sh`（glob 与排除项）、`sync-verify.py`（比对清单）、`symmetry/verify.py`（ENTRIES）、`restore.sh`（拷贝/解密步）、`recovery-check.py`（路径存在性断言）、文档（`SYNC-MANIFEST`/`REPOSITORY-MAP`/`README` 里的数字与路径）。改完立刻按「五路验收」全跑一遍，**把 GAP 先当"校验器过期"怀疑，再当"内容漂移"处理**：布局刚变时 GAP 几乎都是校验器还在找旧路径。
 - **sn-*/.env 软链纪律**：活侧 36 个 `sn-*/.env` 应全部是指向 `sn-env/.env` 的绝对路径软链；发现某个变成实体（885B 含真 key）要恢复成软链，而不是只“挡出 git”——挡出后仓里那条 32B 软链文本会与活侧失配，R→L 报孤儿。
 
 ## 失败处理

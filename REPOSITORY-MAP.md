@@ -41,7 +41,7 @@
 | `echodb-fusion/` | EchoDB 融合区（upstream 只读快照 + ours 实现） | 🔵 |
 | `projects/` | 活跃项目源文件 | 🔵 |
 | `deliveries/` | 历史交付快照（兼容保留） | 🟡 |
-| `archive/` | 非活跃历史材料（含 638 文件完整盘点报告） | 🟡 |
+| `archive/` | 非活跃历史材料（含 2026-10-02 的 638 文件盘点报告） | 🟡 |
 | `automation/` `coding-team/` | 历史自动化 / 编程团队 | ⚪🟡 |
 | `Workspace/` | **操作工作区**（~183MB，含 2 个嵌套仓，见 §5） | 🟢 |
 | `reports/` | 当前独立报告 | 🔵 |
