@@ -148,6 +148,12 @@ verify 证的是仓侧自洽，restore 侧每一步都要有对应动作；缺�
    逐份 `diff` 活侧，全部同步后再 commit；本 skill 正文描述的是 `hermes-vps/` 那套，实际仓库布局变了要按枚举结果走，别信单一描述。
 7. **覆盖前先看差异规模，别盲覆盖**：`diff` 行数上百（例如仓库 `SOUL.md` 还停在几个月前的导入版、格式都不同）说明同步断链已久。先把旧版扫一遍，确认没有"只存在于仓库"的段落再覆盖；纯落后就直接覆盖（git 历史里留得住），混合内容要人工合并。差异大不等于仓库里有宝贝，但也可能是活侧从未收录的内容，不能省略这一步。
 
+## verify 噪声白名单与失效条目（实跑教训）
+
+- **NOISE 白名单必须与 .gitignore 同步维护**：skills 的 `.hub/`（skill hub 缓存）、`.locks/`、`.bundled_manifest`、`.bundled_references.json`、`.curator_ledger.jsonl`、`.curator_state`、`.usage.json`，state 的 `.gateway_*`、`gateway.lifecycle.json`、`dashboard_clients.heartbeat`、`rich_sent_index.json` 都是运行态，MIRROR 条目必然永久 GAP。发现 GAP 先判定“该同步”还是“该进 NOISE”，别一律 rsync 进 git——会把可变状态和心跳写进仓库。
+- **失效条目要标注而不是删除**：服务下线（honcho 容器与卷已删）、路径迁移（`workspace` 的活侧旧路径 `/root/.hermes/Hermes-Agent-Memory` 已不存在，仓库已迁到 `/root/Hermes-Agent-Memory`）时，在 verify.py 里注释该条目 + 写明日期与原因，保留历史转储；直接删会让后人重复排查。
+- **sn-*/.env 软链纪律**：活侧 36 个 `sn-*/.env` 应全部是指向 `sn-env/.env` 的绝对路径软链；发现某个变成实体（885B 含真 key）要恢复成软链，而不是只“挡出 git”——挡出后仓里那条 32B 软链文本会与活侧失配，R→L 报孤儿。
+
 ## 失败处理
 
 - exit 2：D3 命中，清除敏感内容后再运行。
