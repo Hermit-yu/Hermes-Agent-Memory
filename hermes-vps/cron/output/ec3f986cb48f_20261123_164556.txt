@@ -1,0 +1,161 @@
+Cronjob Response: AI科技圈热点全景周报
+(job_id: ec3f986cb48f)
+-------------
+
+临时日志在 /tmp 下非关键，无需强删。报告完成。
+
+《AI科技圈热点全景周报》 2026-11-23
+
+## 一、本周概览
+
+本周共采集 **91 条**新闻，精选 **55 条**，其中 **9 分以上高分 7 条**。本周主线清晰：**数学界爆出黎曼猜想的双重大新闻、OpenAI 大幅降价发新模型、美联储就加息与 AI 债务风险反复表态**，英伟达动荡持续改写 AI 投资版图。
+
+## 二、本周热度 TOP5
+
+**1. 黎曼猜想同一天爆出两份证明**（[Masullo 广义黎曼猜想](https://simonwillison.net/2026/Nov/20/ravi-vakil/) / [Alpöge 用 Claude 辅助](https://simonwillison.net/2026/Nov/20/levent-alpoge/)）
+斯坦福博士生 Alessandro Masullo 拿出 940 页纯人类独立完成的广义黎曼猜想草稿；同天数学家 Levent Alpöge 宣称借助 Claude AI 找到黎曼猜想证明（约 1740 万行 Lean 脚本）。一份人脑、一份 AI 合作，把"AI 能否推进人类数学前沿"摆上台面。社区正用 Lean 形式化验证 Masullo 手稿，已标注数百条待核对条目，但谁也不敢下结论——一个逻辑洞就可能让整份证明作废。
+
+**2. OpenAI 发布 GPT-6.2 Astra 与 Sol，价格大幅下调**（[来源](https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/)）
+GPT-6.2 Astra 定价每百万 token 输入 8 美元、输出 40 美元，成本降约 20%，缓存价从 1 美元降到 0.4 美元；日常款 Sol 维持 2/10 美元。对跑长链路 agent 的开发者是实打实降本。但社区反馈两极：Astra 部分基准跑不过 Claude Fable 5.2，还有开发者抱怨它中途问"内部实现细节"式怪问题卡进度。
+
+**3. 美联储释放明确鹰派信号，同时警告 AI 债务风险**（[纪要](https://www.cnbc.com/2026/11/18/fed-minutes-october-2026.html) / [Waller 提议半点加息](https://www.cnbc.com/2026/11/18/federal-reserve-governor-christopher-waller.html)）
+10 月纪要 10 比 2 维持利率在 3.75%–4.00%，但加息共识已定，理事 Waller 甚至呼吁"惊吓式"50 基点加息。纪要专门点名 AI 相关债务和复杂融资结构可能放大损失、威胁金融稳定——首次把 AI 融资风险当系统性问题谈。
+
+**4. vLLM 连发两篇推理优化**（[MonoKernels](https://vllm.ai/blog/2026-11-18-flydsl-monokernels) / [KV 缓存换 NVMe](https://vllm.ai/blog/2026-11-23-skip-the-dram-tier)）
+FlyDSL MonoKernels 把多个解码阶段融合成一次持久内核启动，AMD Instinct GPU 上并发 1 时每输出 token 耗时压缩 2.31 倍。另一篇用 1.8TB NVMe 池顶替 DRAM 层，吞吐与 DRAM 持平（差 1% 内）、成本低一个量级，特定负载下 4.6TB NVMe 池跑出 93% 缓存命中率、5 倍以上吞吐。
+
+**5. 英伟达动荡重塑 AI 交易格局**（[行业重估](https://www.cnbc.com/2026/11/14/nvidia-ai-trade-data-centers-congress.html)）
+黄仁勋辞任后 Colette Kress 接任，股价一度跌至 162.85 美元创 2012 年来最长连跌，AMD 同期涨约 13%。分析师预计民主党主导国会可能拖慢 10%–20% 数据中心项目，Neocloud ETF 仍跌 39%。
+
+## 三、分板块深度解读
+
+### AI / 大模型
+
+**黎曼猜想"人机对决"与 Lean 验证**（[Masullo](https://simonwillison.net/2026/Nov/20/ravi-vakil/) / [Lean 进度图](https://claude.ai/artifact/CtQyX8qfYAF822bgHJHHE3)）
+形式化验证社区把 Masullo 的 940 页手稿搬进 Lean，公开数百条待核对条目并邀请 AI agent 参与。发起人强调条目既可能是笔误也可能是核心漏洞，不能因数量下结论。黎曼猜想一旦被严格证明将决定素数分布关键界，是公钥密码安全模型的基础假设。两位数学家一靠人脑一靠 AI，恰成"AI 是否超越人类数学家"的鲜活对照。
+
+**OpenAI GPT-6.2：降价主旋律，但沟通方式被吐槽**（[来源](https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/)）
+缓存命中价降六成对长会话是实打实降本。但 pre-release 用户 Theo Browne 反馈 Astra 拉进大量子代理后问一些对任务毫无帮助的内部实现细节问题（如"子代理该用什么文件名"），卡了他两小时。模型管理子代理能力强，但沟通分寸感有问题。
+
+**Gemini 4 三线并立，xhigh 档上线**（[llm-gemini 0.38](https://simonwillison.net/2026/Nov/18/llm-gemini/) / [xhigh 修复](https://simonwillison.net/2026/Nov/20/llm-gemini/)）
+Google 在 Carbon 和 Hydrogen 间塞进 Neon，给 Hydrogen、Neon 加 xhigh 推理档。Neon 现为全系最贵，直到 12 月 1 日 Carbon 促销价到期。xhigh 代价巨大：同样任务 Hydrogen 在 high 档 5311 token 花 3.99 美分，xhigh 档烧 31477 token 花 23.61 美分，但质量能追平更贵的 Neon——值不值看任务。
+
+**OpenAI 罕见公开困惑度曲线**（[解读](https://seangoedecke.com/notes-on-openais-perplexity-reveal/)）
+Sean Goedecke 逐层拆解指出困惑度只对预训练有效，对占算力大头的 RL 阶段几乎不提供信息。反直觉发现：真正共享基座的只有 o1 和 o3，而 4.1 和 o3 共享基座却性能差距巨大，差距来自 RL 对思维链和讨好倾向的改善。曲线还显示 GPT-4.5 后有平台期、GPT-5.2 起预训练损失加速，反驳了"放弃预训练"的说法。
+
+**Prime Radiant 外部沙箱**（[来源](https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/)）
+三个开源实现：v86 在 WebAssembly 里跑 Alpine 的 Node.js 版、Apple Containers 的 Python 版、微软 Quicksand 的 Python 版。把 agent 留在沙箱外，只通过 localhost API 让隔离代码执行，配 HTTP 白名单代理管控出网和凭据。比 Firecracker 微 VM 更轻，专防提示注入和 agent 失误损坏宿主。
+
+**ChatPRD 砍掉免费试用**（[Token 欺诈](https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/)）
+有团伙利用免费试用和促销码薅 token 转卖，还拿去做商业项目（甚至建 Roblox 和 Fortnite 地图）。运营者 Claire Vo 被迫彻底取消免费试用。AI 产品只要免费额度可套利，就必然被灰产盯上。
+
+**Inkling 2 Mini 环形模型首日被 vLLM 接住**（[Day-0 支持](https://vllm.ai/blog/2026-11-20-inkling2-mini)）
+Thinking Machines 的环形架构让中间 12 层共享权重下每 token 重复执行多次。vLLM 把环形核心当独立注意力层处理，靠现有缓存逻辑消化 48 个 KV/卷积缓存，融合每 token 48 次消息读取。可调 pass 数：3 个减到 1 个把单 batch 解码从 3.85ms 压到 1.51ms——快慢由用户权衡。
+
+### 芯片硬件
+
+**摩尔线程庐山 GPU 被曝 64GB 显存**（[来源](https://www.tomshardware.com/pc-components/gpus/moore-threads-next-lushan-gaming-gpu-could-pack-a-record-64gb-of-vram-doubles-the-rtx-5090s-32gb-lofty-claims-of-15x-gaming-and-50x-ray-tracing-over-mtt-s80)）
+产品经理称 64GB 显存（RTX 5090 的两倍），性能为 MTT S80 的 15 倍（游戏）/50 倍（光追）。仍属未官方确认说法，CEO 正式亮相定在 12 月 29–30 日 MDC 2026。即便属实也需独立跑分验证。
+
+**Phison 太空 SSD**（[来源](https://videocardz.com/newz/phison-announces-488tb-of-ssd-storage-for-space-data-centers-pricing-expected-to-be-astronomical)）
+Pascari Space 系列分飞控关键/主存储/轨道数据中心三种形态，单颗最大 128TB，pSLC 拉高写入寿命 60 倍。Lonestar 的 StarVault-001 轨道数据中心搭载 488TB，2027 年初发射后可用约 370TB，近地轨道约 24% 容量损耗需按可用数规划。
+
+**华为登顶国内手机市场**（[来源](https://weibo.com/1642634100/RsyNmsLgF)）
+前三季度国内销量同比降 9.2%，华为以 20.25% 份额夺第一（+3.92 个百分点），苹果 17.44% 第二，仅这两家正增长、合计近 37.7%。OPPO、vivo、小米、荣耀全线下滑，中小品牌从 6.14% 萎缩到 4.30%——市场收缩但份额向头部集中，腰部厂商压力最大。
+
+**iPhone Duo 上市满月降价**（[来源](https://m.sohu.com/a/1105117523_223764)）
+256GB 版拼多多补贴到 14499 元，比官方起售价低 1000 元。此前因屏幕折痕和相机质量引发供应商争议和苹果问卷，这次降价更多是商业行为。
+
+**GL.iNet 云服务被攻破**（[安全公告](https://www.gl-inet.com/en-us/blogs/blog/glinet-security-notice-2026-11-20)）
+GL.iNet 11 月 20 日公告云服务可能被入侵，此前已有确认事件：黑客利用 GoodCloud 远程管理漏洞在路由器/KVM 植入后门。建议立刻关闭云远程访问、核实固件，能刷 OpenWrt 的优先刷（KVM 无 OpenWrt，只能等厂商补丁）。"云连接消费级硬件"风险模式被反复提起。
+
+### GitHub 热门开源项目 / 开源工具
+
+**Datasette Lite 重写**（[来源](https://simonwillison.net/2026/Nov/17/datasette-lite/)）
+用 Pyodide 加 service worker 让完整服务端 Datasette 在浏览器跑，与真服务端几乎无法区分。2022 年老版用 innerHTML 注入 web worker 输出的笨办法，导致 JS 依赖功能跑不起来；新版绕开此坑，还能从 PyPI/GitHub 加载任意版本、选 100 多种 SQLite、按 URL 装插件。可生成 URL 分享可复现 demo。
+
+**Muru：Rust 加速 Python ASGI/WSGI**（[来源](https://simonwillison.net/2026/Nov/21/muru/)）
+Graham Dumpleton 推出 AI 辅助编写的 Rust 服务，优化 ASGI/WSGI Python 应用运行，值得关注的 Python 后端新基建选项。
+
+**nospeaker：MacBook 触控板当扬声器**（[来源](https://m.mydrivers.com/newsview/1167826.html)）
+Cody Collier 把 Force Touch 震动马达以 4 kHz 驱动，用 macOS 语音合成把文本转成 100 Hz–4 kHz 振动声。绕开公开触觉 API、调用私有 MultitouchSupport 框架，故仅支持 M5 Max MacBook Pro。只能合成语音，是硬件黑客趣味项目。
+
+**worker755：扮演 LLM 的子代理**（[GitHub](https://github.com/gulivan/worker755)）
+开源小游戏：LLM 当管理者下达任务，你在终端执行，体验被 AI 支配的反馈循环。玩家觉得好笑又"恐怖"，有人比作巴特勒圣战。把 agentic 工作流游戏化的教学工具，不产生新技术标准。
+
+**curl 维护者用数据说话**（[来源](https://simonwillison.net/2026/Nov/18/daniel-stenberg/)）
+AI agent 把 18.5 万行 C 转成 34 万行 Rust 期间，原项目同期合入 300 多个 commit（含 200 多个 bugfix 和若干漏洞修复），生成的 Rust 里一个都没有，之后一个月又追加 200 多个 bugfix。AI 移植代码跟不上上游维护节奏，做语言迁移的团队必须把"同步维护"算进账。
+
+**Pi 加入 NTP Pool 教程**（[来源](https://www.jeffgeerling.com/blog/2026/i-joined-the-ntp-pool/)）
+指南特意避免让 Pi 当 Stratum 1。评论区点破：树莓派网卡和晶振对授时先天不足，想准得上 FPGA 方案或带 PCIe PTM 的 x86。老用户吐槽 NTP Pool 可靠性太差，宁可转投大公司时间源。
+
+**Select Styling Specimens**（[来源](https://simonwillison.net/2026/Nov/22/select-styling/)）
+用 Claude Fable 5.2 生成的参考页，演示如何用 `appearance: none` 加内联 SVG 箭头把原生 select 框在 Chrome/Safari/Firefox 统一渲染。前端调样式可截图对比。
+
+**datasette-arrows 0.1a0**（[来源](https://simonwillison.net/2026/Nov/18/datasette-arrows/)）
+利用 Datasette 1.0a43 新增 hook，让 Datasette 按 Apache Arrow 格式流式导出数据。
+
+### 开发者生态与工程实践
+
+**PostgreSQL 19 发布：WAIT FOR LSN**（[来源](https://simonwillison.net/2026/Nov/19/postgresql-19/)）
+延期与应对 AI 报告漏洞激增有关。新特性 `WAIT FOR LSN` 让备库会话等到 WAL 重放到指定 LSN 再跑查询，实现读写分离里的"读己之写"一致性。此前 MediaWiki 靠 MySQL 的 `WAIT_FOR_EXECUTED_GTID_SET()` 手搓，PG 用户终于有原生方案。
+
+**Windows Server 2028 默认砍掉 32 位支持**（[来源](https://www.windowslatest.com/2026/11/23/32-bit-apps-days-are-numbered-as-microsoft-strips-support-bit-by-bit-starting-with-windows-server-2028-but-windows-11-is-safe-for-now/)）
+默认排除 WoW64 子系统缩小攻击面，跑 32 位老程序得手动装回。Windows 11 暂不受影响。跑老 32 位组件的企业需提前规划。
+
+**Google 造"镜像维度"模拟互联网**（[来源](https://www.landian.news/archives/128701.html)）
+Mirror Dimension 仿真互联网环境，用于测试 Chrome AI 代理的浏览任务和提示注入漏洞。受控环境喂攻击样本比真实网络安全，说明浏览器厂商认真对待"AI 帮你上网"的新攻击面。
+
+**好的编程不在于聪明，在于不犯蠢**（[Avoiding Blunders](https://seangoedecke.com/to-code-well-avoid-blunders/)）
+大型代码库赢在避免系统性失误：不引入不一致、不加不必要需求。不一致破坏信任逼人天天找惊喜；不必要需求与未来功能纠缠出指数级复杂度。现在 AI 编码 agent 在维持一致性上不输人类，但在避免多余需求上明显更差——这条必须由人守住。
+
+**输出缓存是伪优化**（[为什么输出缓存没用](https://seangoedecke.com/why-output-caching-doesnt-work/)）
+作者实测：输出 token 约 50% 是内部推理、44% 是工具调用，可见文本仅约 6%。用阿姆达尔定律算，省掉可见部分三分之二也只省约 4% 总输出。省 token 正路是用更聪明模型减少那 94% 不可见 token——解释了为何更贵的旗舰模型总成本反而可能更低。
+
+**不确定时别愣着，去"扑腾"**（[Flailing](https://seangoedecke.com/when-in-doubt-flail-about/)）
+主动多路试探、对反馈高度敏感、果断丢弃没起色的方案。产品上广测功能找"有黏性"的；工程上对复杂系统做宽泛试探改动；组织上主动揽活建信任。前提是反馈敏感度要高，否则真成乱来。AI agent 适合生成多方案快速评估。
+
+**NVIDIA Dynamo 给 RL 松绑**（[来源](https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/)）
+把生成和权重管理解耦，KV 感知路由避免重复提示计算，ModelExpress 用 NIXL 从集群对端传增量权重。引用案例：CoreWeave 权重更新加速 15 倍、H Company 训练步时缩短 20%。
+
+### 融资与公司动态 / AI 相关财经政策
+
+**美联储加息共识已定，AI 融资被点名**（[纪要](https://www.cnbc.com/2026/11/18/fed-minutes-october-2026.html) / [Waller](https://www.cnbc.com/2026/11/18/federal-reserve-governor-christopher-waller.html) / [Warsh](https://www.cnbc.com/2026/11/16/fed-ai-task-force-kevin-warsh.html) / [官员言论](https://www.cnbc.com/2026/11/20/warsh-fed-forward-guidance-rate-hikes.html)）
+10 比 2 维持利率但加息共识已定，Waller 呼吁 50 基点"惊吓式"加息。Warsh 强调 AI 重大影响并给三种情景（生产率提升、岗位流失、或估值下滑引发衰退）。他希望官员少说话结果官员说更多，市场对政策路径猜测被放大。AI 板块最直接信号：纪要提示 AI 债务结构可能放大损失，市场为"AI 回报不及预期叠加高杠杆"定价。
+
+**英伟达管理层地震叠加国会变局**（[行业重估](https://www.cnbc.com/2026/11/14/nvidia-ai-trade-data-centers-congress.html) / [Lutnick 关联](https://www.cnbc.com/2026/11/13/howard-lutnick-nvidia-jensen-huang-china-cantor-fitzgerald.html)）
+商务部长 Lutnick 因儿子任职的 Cantor Fitzgerald 持有英伟达股票、与芯片走私到中国的指控有牵连被质询。分析师预估民主党国会拖慢 10%–20% 数据中心项目。股价 162.85 美元创 2012 年来最长连跌，AMD 同期涨 13%。
+
+**Anthropic IPO 保密操作让投行吃不消**（[Reuters](https://www.reuters.com/world/like-spacex-anthropic-ran-an-unusual-ipo-process-chafing-some-bankers-2026-11-22/)）
+核心团队限 4 名资深银行家，部分高管签竞业协议（禁止六个月内服务 OpenAI、Cursor、DeepSeek、Hugging Face），用水印系统追踪文档访问。上市前夜凌晨 2 点发修正版招股书，只给几小时签字，有银行家拒签。结合多芯片训练路线，Anthropic 把保密和芯片多元战略绑一起。
+
+**Ant Group 领投人形机器人**（[Bloomberg](https://www.bloomberg.com/news/articles/2026-11-22/ant-group-bets-on-simplexity-to-thrive-in-china-s-humanoid-race)）
+领投 Simplexity 1 亿美元 pre-A，投后估值 16 亿美元（较 3 月 10 亿美元跳升）。创始团队来自理想汽车，累计融资 20 亿美元。中国人形机器人出货占全球约 97%，这笔钱要用来和宇树、优必选抢份额。
+
+**APEC 深圳三边峰会**（[观察要点](https://www.cnbc.com/2026/11/18/apec-trump-xi-putin-shenzhen.html) / [会后](https://www.cnbc.com/2026/11/20/apec-summit-trump-xi-china-trade-taiwan.html) / [元首会晤](https://www.cnbc.com/2026/11/19/trump-xi-putin-china-apec-.html) / [中国外交](https://www.cnbc.com/2026/11/21/china-xi-trump-putin-global-diplomacy-shenzhen.html)）
+特朗普、习近平、普京首次三边峰会，会前特朗普与普京谈约 40 分钟。中国宣布为 APEC 提供 2000 万美元。但关税削减、稀土出口 1 月截止期后是否延续、台湾、芯片管制全没解决，依赖中美供应链的企业政策不确定性高悬。
+
+**美股"聪明钱"在卖**（[来源](https://www.cnbc.com/2026/11/20/equity-issuance-bull-market-problem.html)）
+美国企业扭转长期净回购为净发行股票，AI 相关公司靠增发圈数百亿美元。供应压力成牛市结构性挑战。预测市场对 2026 标普乐观度降温，标普进入回调区间。
+
+**中国 10 月经济数据不及预期**（[来源](https://www.cnbc.com/2026/11/16/china-retail-sales-october-industrial-output-investment.html)）
+工业、零售、固投全低于预期，前十月累计投资同比缩 8.1%，零售仅增 0.4%。投资崩塌被形容为疫情以来最严重，同期贸易顺差却创纪录破 1 万亿美元——内需弱外需强的剪刀差拉大。
+
+**亚洲监管紧急稳盘**（[来源](https://news.bjd.com.cn/2026/11/22/12039852.shtml)）
+纳斯达克单周跌 5.28%、费城半导体跌近 11% 后，中国、韩国、台湾收紧市场控制（提高卖空保证金、放宽回购限制）防恐慌外溢。
+
+**伯克希尔 Q3**（[来源](https://www.cnbc.com/2026/11/16/berkshire-hathaway-raised-its-stake-in-delta-air-in-the-third-quarter.html)）
+Greg Abel 主导下增持达美 12%（约 713 万股、53.7 亿美元），趁油价上涨航空股回调抄底；卖出逾 16 亿美元美银。达美 Q4 涨 3.8% 跑赢标普跌 3.1%。
+
+**JPMorgan 软件故障**（[来源](https://www.cnbc.com/2026/11/16/jpmorgan-chase-technical-issue.html)）
+本地硬件软件 bug 导致消费银行交易和 Zelle 转账延迟，客户资金仍可访问、无网络攻击迹象。依赖 Zelle 做小额即时转账的个人和企业受影响最大。
+
+## 四、趋势观察
+
+本周最值得记住的是**数学与 AI 的正面交锋**：同天两份黎曼猜想证明，一份纯人脑、一份 AI 辅助，社区用 Lean 形式化验证做裁判。无论结果如何，"AI 能否推进人类最前沿数学"已被摆上桌并被严格工具客观检验——比任何营销口径都更有说服力。**大模型进入降价与性能双轨竞争**：OpenAI 砍价、Google 堆推理档位、vLLM 用内核融合和 NVMe 缓存把推理成本打到新低，跑 agent 的单位成本肉眼可见下降。**AI 经济风险被宏观政策盯上**：美联储正式纪要点名 AI 债务结构，叠加黄仁勋辞职后的英伟达动荡和中国市场萎缩，AI 叙事的"钱景"正被重定价。**安全与合规成 AI 落地硬约束**：GL.iNet 云服务被攻破、ChatPRD 免费试用被薅、Google 为 Chrome AI 代理造仿真互联网测漏洞——AI 带来的新攻击面正倒逼厂商收紧边界。下周值得盯：12 月 1 日 Gemini Carbon 促销价到期、12 月美联储议息、英伟达数据中心项目推迟实锤、黎曼猜想两份证明在 Lean 里的验证进展。
+
+---
+
+本周采集 91 条 / 入选 55 条
+
+To stop or manage this job, send me a new message (e.g. "stop reminder AI科技圈热点全景周报").

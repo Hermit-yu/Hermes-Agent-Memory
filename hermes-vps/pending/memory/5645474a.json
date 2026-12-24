@@ -1,0 +1,31 @@
+{
+  "id": "5645474a",
+  "subsystem": "memory",
+  "action": "batch",
+  "summary": "background review consolidation (batch on memory): - replace entry matching 'hermes.taoque.top 控制台(2026-11-11): hermes-dashboard.service(systemd enabled) 绑 172.18.0.1:9119, nginx容器反代(WS支持), basic_auth",
+  "origin": "background_review",
+  "created_at": 1794570921.2741005,
+  "payload": {
+    "action": "batch",
+    "target": "memory",
+    "operations": [
+      {
+        "action": "replace",
+        "content": "hermes.taoque.top控制台: hermes-dashboard.service绑172.18.0.1:9119+nginx反代; 密码在/root/key/hermes-dashboard-20261110.txt; 必配dashboard.public_url否则400; 证书docker certbot(hermes-0001,2027-02-08); 已修komari/pass/www单证书缺中间CA(切fullchain+acme.sh钩子)。遗留: basic_auth多存一行明文密码待删。",
+        "old_text": "hermes.taoque.top 控制台(2026-11-11): hermes-dashboard.service(systemd enabled) 绑 172.18.0.1:9119, nginx容器反代(WS支持), basic_auth 用户名hermes/密码在/root/key/hermes-dashboard-20261110.txt(0600); dashboard.public_url=https://hermes.taoque.top(Host白名单, 漏配400 Invalid Host header); 证书 docker certbot 管(hermes.taoque.top-0001, 2027-02-08, -0001后缀因预建占位目录); 同期修复 komari/pass/www 单证书缺中间CA暗亏(切fullchain+改acme.sh钩子同步fullchain)。",
+        "target": "memory",
+        "matched_entry": "hermes.taoque.top 控制台(2026-11-11): hermes-dashboard.service(systemd enabled) 绑 172.18.0.1:9119, nginx容器反代(WS支持), basic_auth 用户名hermes/密码在/root/key/hermes-dashboard-20261110.txt(0600); dashboard.public_url=https://hermes.taoque.top(Host白名单, 漏配400 Invalid Host header); 证书 docker certbot 管(hermes.taoque.top-0001, 2027-02-08, -0001后缀因预建占位目录); 同期修复 komari/pass/www 单证书缺中间CA暗亏(切fullchain+改acme.sh钩子同步fullchain)。"
+      },
+      {
+        "action": "add",
+        "content": "Hermes gateway=user systemd(hermes-gateway.service); 从gateway内部发重启会被拦截, 须独立shell跑 hermes gateway restart。Webhook真开关=platforms.webhook.enabled(已关false+重启释放8644)。",
+        "target": "memory"
+      },
+      {
+        "action": "add",
+        "content": "默认Agent名字=智妍(哥哥定, SOUL.md固化); 角色=多智能体LEADER(orchestrator_enabled=true, kanban.orchestrator_profile=default, max_spawn_depth=1), 对子代理结果负责。",
+        "target": "user"
+      }
+    ]
+  }
+}

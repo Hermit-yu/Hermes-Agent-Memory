@@ -1,14 +1,79 @@
 {
-  "honcho": {
+  "google": {
     "catalog": {
-      "name": "honcho",
-      "pin": "e2d2aba182862deeb846e5cd4a30a41bce0ed82a",
-      "repo": "https://github.com/plastic-labs/honcho",
-      "sha": "e2d2aba182862deeb846e5cd4a30a41bce0ed82a",
+      "name": "google",
+      "pin": "035163ebd1e1163f5ae3bb9a4510781372ace7ca",
+      "repo": "https://github.com/NousResearch/hermes-official-plugins",
+      "sha": "035163ebd1e1163f5ae3bb9a4510781372ace7ca",
+      "tier": "official"
+    },
+    "pinned": true,
+    "revision": "035163ebd1e1163f5ae3bb9a4510781372ace7ca",
+    "source": "https://github.com/NousResearch/hermes-official-plugins#google"
+  },
+  "hermes-mobile-app-connector": {
+    "catalog": {
+      "name": "hermes-mobile-app-connector",
+      "pin": "104633dfa7e0f3a8e9fe20462ddc7dd3f16c0060",
+      "repo": "https://github.com/NousResearch/hermes-official-plugins",
+      "sha": "104633dfa7e0f3a8e9fe20462ddc7dd3f16c0060",
+      "tier": "official"
+    },
+    "pinned": true,
+    "revision": "104633dfa7e0f3a8e9fe20462ddc7dd3f16c0060",
+    "source": "https://github.com/NousResearch/hermes-official-plugins#hermes-mobile-app-connector"
+  },
+  "hindsight": {
+    "catalog": {
+      "name": "hindsight",
+      "pin": "0aca9f80ec87237756c445ac27bf9e5affdc67fe",
+      "repo": "https://github.com/vectorize-io/hindsight",
+      "sha": "0aca9f80ec87237756c445ac27bf9e5affdc67fe",
       "tier": "community"
     },
     "pinned": true,
-    "revision": "e2d2aba182862deeb846e5cd4a30a41bce0ed82a",
+    "revision": "0aca9f80ec87237756c445ac27bf9e5affdc67fe",
+    "source": "https://github.com/vectorize-io/hindsight#hindsight-integrations/hermes"
+  },
+  "honcho": {
+    "catalog": {
+      "name": "honcho",
+      "pin": "cf6dc97c1a5863996815b2d78e6bc0138e6f2d55",
+      "repo": "https://github.com/plastic-labs/honcho",
+      "sha": "cf6dc97c1a5863996815b2d78e6bc0138e6f2d55",
+      "tier": "community"
+    },
+    "pinned": true,
+    "revision": "cf6dc97c1a5863996815b2d78e6bc0138e6f2d55",
     "source": "https://github.com/plastic-labs/honcho#hermes-plugin-honcho"
+  },
+  "qqbot": {
+    "catalog": {
+      "name": "qqbot",
+      "pin": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
+      "repo": "https://github.com/NousResearch/hermes-official-plugins",
+      "sha": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
+      "tier": "official"
+    },
+    "pinned": true,
+    "revision": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
+    "source": "https://github.com/NousResearch/hermes-official-plugins#qqbot"
+  },
+  "superpowers": {
+    "pinned": false,
+    "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "source": "https://github.com/obra/superpowers.git"
+  },
+  "weixin": {
+    "catalog": {
+      "name": "weixin",
+      "pin": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
+      "repo": "https://github.com/NousResearch/hermes-official-plugins",
+      "sha": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
+      "tier": "official"
+    },
+    "pinned": true,
+    "revision": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
+    "source": "https://github.com/NousResearch/hermes-official-plugins#weixin"
   }
 }

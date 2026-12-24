@@ -1,0 +1,76 @@
+Cronjob Response: AI科技圈热点全景周报
+(job_id: ec3f986cb48f)
+-------------
+
+《AI科技圈热点全景周报》 2026-12-21
+
+本周覆盖 12-14 至 12-21：**采集 87 条，跨源去重后 74 条进分析，精选 54 条**，其中 9 分以上高分 5 条、7 分以上重点 23 条。素材来自 Hacker News、GitHub Releases、vLLM Blog、NVIDIA CUDA Blog、Simon Willison 博客、Telegram 频道与中文财经媒体。
+
+## 本周热度 TOP5
+
+**1. 研究开放性的正面冲突：Anthropic 收紧、NVIDIA 反击、社区甩出 MITNC-1.0**
+Anthropic 从下个 Opus 起限制协助 LLM 预训练研究（数据、tokenizer、优化器都不帮）。NVIDIA 官方 AI 频道发视频说这类限制让公司"困惑"，完全封闭会让各行业无法在已有成果上继续创新（[NVIDIA 表态](https://x.com/NVIDIAAI/status/2134458337437864235)）。同日社区发布 [MITNC-1.0 许可证](https://github.com/the-shop/mitnc)，条款照抄 MIT 但排除 Anthropic 及关联方、员工、爬虫和训练管线。许可证之争已从"数据能不能爬"升级到"代码和论文本身能不能训模型"。
+
+**2. Optimizely CDN 被利用，178 家机构官网被注入恶意代码**
+国安部披露攻击者借 Optimizely 漏洞向 BBC、CNN、汇丰、Zoom、宜家等 178 家机构官网注入脚本，这些机构的服务器并没有被攻破——恶意代码是搭官方 CDN 的顺风车送到浏览器里的。当天载荷改了 26 次，攻击者钱包已有多笔转账（[披露原文](https://mp.weixin.qq.com/s/Bmow0vF0ZcqGOUW_AewdVA)）。你守住了自己的机器，但第三方脚本里有后门，传统边界防御基本无效。
+
+**3. Gemini 聊天标题泄露 70 天，赏金 31,337 美元**
+研究员 Paul Koeck 披露 Gemini 有一段时间把用户聊天标题做成公开实时流，持续 70 天才修（[漏洞分析](https://paul.koeck.dev/writeups/gemini-chat-titles)）。讨论焦点：这么简单的缺陷在大厂消费级服务里活了两个月，说明上线后监控有盲区；固定额度赏金是否匹配影响。建议翻一遍 Gemini 历史，把标题带敏感信息的对话改名或删掉。
+
+**4. OpenAI 自己的研究：人类对 agent 的了解只有 45% 正确率**
+《Staying in the loop》让 94 名内部研究员答 540 道关于自己 Codex 会话的选择题，正确率 45%；分析 4–11 月 15 万个上下文窗口，发现 Codex 在最终答复里提到自己设计决策的不到一半（[报道](https://thenextweb.com/news/openai-codex-research-decisions-human-oversight-study)）。"人在回路"第一次有了可量化数字：agent 干得越多，人审越容易退化成点确认。
+
+**5. vLLM 一周五篇重文：异构算力的位级一致被正面解决**
+GB200 与 H200 混跑，用 K=32 块归约强制共享 FP32 语义，552B 模型前向零位差，代价 50%–148% 延迟，换来 6.33 倍压缩的权重增量同步（[原文](https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41)）；NVIDIA GPU 与华为 Atlas 950 之间用统一算子契约做到 3466 个 token 零 mismatch（[原文](https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41)）。技术竞争焦点已从单个 kernel 转到数值契约和主机侧细节。
+
+## AI / 大模型
+
+- **Mistral 5 架构笔记**（[Raschka 分析](https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html)）：稀疏注意力借 DeepSeek、Latent MoE 改自 Nemotron、Gated DeltaNet 来自 Qwen3-Next。开源权重模型的架构创新在收敛，社区实测 decode 22–63 tok/s 波动极大，对部署细节极敏感。
+- **苹果招"端侧能执行任务的 LLM"工程师**（[招聘](https://weibo.com/1642634100/RwM1rugEr)）：Siri 团队招 Agent Modeling 岗，配合 2027 年 agentic Siri 计划，走本地模型 + 低延迟 + 数据不出设备的路线。
+- **马斯克给 Grok 定用量规则**（[原帖](https://x.com/elonmusk/status/2134430783687499789)）：要么收入打平，要么允许用你的数据训练。免费 AI 的商业模型讲白了：补贴换数据。
+- **李楠：几千美元 token 就能写出"鸿蒙级"代码**（[言论](https://weibo.com/1642634100/RwODbxKLf)）：真正难的是软件工程和应用规模，不是写代码；争议在于把系统价值简化为代码量。
+- **AI 投稿消耗文学界公信力**（[Edelman 文章](https://simonwillison.net/2026/Dec/18/gilad-edelman/)）：认真写作的人、信任筛选的读者、机构信誉三方同时受损。
+- **AI 该不该替人记东西**（[原文](https://www.dcaulfield.com/memorisation-chatgpt)）：回到苏格拉底反对书写的老辩论，评论区讲 Anki 和背人名的土办法。
+
+## 芯片与硬件
+
+- **存储涨价改手机物料表**（[翻新内存](https://mp.weixin.qq.com/s/gLxtWfAOfoIlJgR5WNlJzA) / [取消充电器](https://weibo.com/1642634100/RwOpsbPWc)）：12GB+256GB 套片一年从约 500 元涨到 2200 元，2026 年约 2000 万部手机用回收颗粒、2027 年预计超 5000 万部；厂商评估 Q2 2027 出"带/不带充电器"双版本。AI 服务器吃掉的产能一路传导到零售配件。
+- **CCCL 引入可调精度浮点**（[NVIDIA 博客](https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/)）：float-float（约 14 位十进制）、double-double（31 位）、整数模拟 FP64；cuEST 端到端 4.5 倍，Black-Scholes +26%。精度和动态范围可以拆成两个独立维度。
+- **MightyCamera Pro**（[产品页](https://mightycamera.com/pro)）：VL53L9CX ToF + 相机 + SLAM 一体模块，无人机/机器人省掉大量硬件拼装时间，争议在定价。
+- **复旦可吞服"面条电池"**（[报道](https://www.tomshardware.com/peripherals/wearable-tech/scientists-build-edible-noodle-battery-to-power-implanted-devices-digestible-energy-source-stores-enough-power-to-run-pacemakers-nerve-stimulators-daily)）：5cm、胃酸当电解质、11mWh ≈ 起搏器日耗 18 倍，动物实验 24 小时；离人体还远（锌接近摄入上限、只测 30 天）。
+- **微软改驱动签名**（[公告](https://techcommunity.microsoft.com/blog/hardware-dev-center/driver-certification-requirements-are-changing-attestation-signing-for-testing-w/4583417)）：2027 年底起零售设备驱动必须过 WHCP + HLK，2028 上半年停掉非 PnP 软件驱动的 attestation。
+
+## GitHub 热门开源项目 / 工具
+
+- **[Luxir](https://luxir.org/)**：Solr 原作者 Yonik Seeley 的 C++ 搜索引擎，单次请求同时做全文、向量、分面检索；缺 benchmark，社区在追问它和 Manticore/Typesense 的差别。
+- **[uv 0.14.0](https://github.com/astral-sh/uv/releases/tag/0.14.0)**：默认内容寻址缓存，同一 wheel 跨 index 只存一份；macOS/Windows 默认用系统证书库；强制 index 下载大小上限。[0.13.17](https://github.com/astral-sh/uv/releases/tag/0.13.17) 加了 PEP 832 的 `.venv` 重定向和 `--tls-ca-store`。
+- **[DeepSeek 3FS](https://github.com/deepseek-ai/3fs)**：重依赖 FoundationDB 存元数据；有人指出两年前发过、commit 历史被清；也有人在推 S3 对象存储路线。
+- **TypeScript Content Mapper API**（[文章](https://colinhacks.com/essays/typescript-content-mappers)）：TS 类型直接映射 SQL/GraphQL/JSON/XML schema，部分替代 ORM 和手写断言；有人说类型越硬 AI 写代码越不容易跑偏。
+- **Datasette 一周六七个版本**（[1.0a49](https://simonwillison.net/2026/Dec/16/datasette/) / [Enrichments 0.7a0](https://simonwillison.net/2026/Dec/16/datasette-enrichments/) / [datasette-lite npm](https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/)）：列抽取 + API explorer、富化界面搬进 modal 并接 Agent、浏览器版变 Web Component；配套 [re2-pyodide](https://simonwillison.net/2026/Dec/17/re2-pyodide/) 和 [ijson-pyodide](https://simonwillison.net/2026/Dec/18/ijson-pyodide/) 补齐 WebAssembly wheel。SQLite 数据探索可以完全不要后端。
+- **[Canvas Browser](https://news.ycombinator.com/item?id=50975131)**：单人开发的 macOS 浏览器，无限画布代替标签页，Option 点链接在源页旁边开新页。
+- **[C64 新游戏《Rome: Rise and Fall》](https://windigoproductions.itch.io/rome-rise-and-fall)**：没用一行生成式 AI，还出实体版——硬约束反而逼出工程纪律。
+
+## 开发者生态与工程实践
+
+- **Kimi K3.1 Pro 在 AMD MI355X 做分离推理**（[vLLM](https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x)）：每节点 1.8TB 主机内存当共享缓存（命中 62.2% token）、MegaMoE 去集合通信 + MXFP4 把 11% 退化变成 14.7% 墙钟时间下降，每卡吞吐 +48.4%。
+- **TikTok OneTrans 生产服务**（[vLLM](https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving)）：进程内执行 + gRPC 二进制数组把平均延迟 152ms 降到 114ms；LIFO 调度护住 P99；前缀 KV 走主机内存回填，批延迟 103.83ms → 37.75ms；结果缓存吃掉 30–50% 请求。
+- **"trace 说是 all-reduce 慢"其实是主机侧**（[vLLM](https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce)）：roofline 算出理论最大 0.16–0.26ms、实际 7.81ms，根因是 HIP graph 捕获不全 + CPU 争抢造成 130–160ms 停顿；修好后跨卡抖动降 460 倍，真瓶颈是 W4A8 分组 MoE GEMM，decode +63% / prefill +48%。方法论比结论更值钱。
+- **Jetson 上同时跑四个开源模型**（[NVIDIA](https://developer.nvidia.com/blog/build-your-next-ai-project-using-open-models-on-nvidia-jetson/)）：Cosmos 配字幕、GR00T 策略控机器人、llama.cpp 做语音对话、轻量决策模型触发 VLM 解释事件；统一内存是关键。
+- **AI 生成的代码通常要往回删**（[观点](https://simonwillison.net/2026/Dec/18/hang-xu/)）：工程师从"建造者"变成"删减者"，验收标准得提前定。
+- **datasette.io 的 baked data 架构**（[原文](https://simonwillison.net/2026/Dec/19/datasette-io/)）：构建时预渲染、字幕走 MacWhisper + Claude Code。
+- **保持好奇、往栈底学**（[原帖](https://simonwillison.net/2026/Dec/15/hn-50906511/)）；**互联网没变差，只是你过了那个年纪**（[Sean Goedecke](https://seangoedecke.com/the-internet-didnt-get-worse-you-just-got-old/)）。
+
+## 融资与公司动态 / 政策
+
+- **高通确认裁员 7%**（[报道](https://finance.sina.com.cn/tech/roll/2026-12-18/doc-inkeqcuh5979175.shtml)）：1700–2000 人，持续到 2027 年 2 月，上一季手机芯片收入 51.37 亿美元、同比 -26%。
+- **《大西洋月刊》：芯片出口管制没达到目的**（[原文](https://www.theatlantic.com/international/2026/12/nvidia-huang-selling-chips/689862/)）：既没拖慢中国，也没保住美国领先；观点文，但和本周存储涨价、国产栈位级对齐能对上。
+- **中国规范银行保险投诉**（[新规](https://weibo.com/1642634100/RwGmKiR1G)）：简单投诉 10 个工作日、复杂 30 天，可逐级申诉到总部；虚假投诉明确处罚。
+- **博客园被罚 100 万**（[报道](https://www.landian.news/archives/156159.html)）：170 万篇 GEO 文章、日均 4000+、约 3 元一篇，污染训练语料。官方第一次用金额给"语料投毒"定了价。
+
+## 趋势观察
+
+规则在收紧、工具在变硬：许可证与条款正在成为技术竞争的一部分。技术主线从"谁的单卡更快"转到"不同厂商的硬件能不能算出同一个数"。安全上是两条平行坏消息：第三方 CDN 能绕过所有边界防御，消费级 AI 上线后的监控仍有盲区。产业压力来自最上游的存储——AI 服务器吃产能，套片一年涨近四倍，传导到翻新颗粒、取消充电器、芯片厂裁员。而那份 45% 正确率的研究提醒所有人：agent 越好用，"人有没有真的看懂"就越该被当成指标来测。
+
+本周采集 87 条 / 入选 54 条
+
+To stop or manage this job, send me a new message (e.g. "stop reminder AI科技圈热点全景周报").

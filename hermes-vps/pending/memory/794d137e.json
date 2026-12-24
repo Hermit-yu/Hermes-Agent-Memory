@@ -1,0 +1,26 @@
+{
+  "id": "794d137e",
+  "subsystem": "memory",
+  "action": "batch",
+  "summary": "background review consolidation (batch on memory): - replace entry matching '智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shouzhangben）' -> whole entry becomes: 智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shouzh",
+  "origin": "background_review",
+  "created_at": 1794064037.437377,
+  "payload": {
+    "action": "batch",
+    "target": "memory",
+    "operations": [
+      {
+        "action": "replace",
+        "content": "智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shouzhangben）：账本 /root/.hermes/mistake-ledger/LEDGER.md + tally.py（唯一事实源重算累计列）。失误 -5、做对 +2、基准 100，同族复犯额外 -5。周复核：cron b6d74b841745 已改为周一 09:00 独立复核智能体（改名 weekly-independent-auditor），任务规范 /root/.hermes/dual-review/weekly-audit-prompt.md，只用于周复核，平时纠错机制（关工记账+双模型裁判）不停。双模型复核（skill=dual-model-review, judge.py）：主模型执行、sensenova 裁判复核，成品交付前必跑。",
+        "old_text": "智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shouzhangben）",
+        "target": "memory",
+        "matched_entry": "智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shouzhangben）：账本 /root/.hermes/mistake-ledger/LEDGER.md + tally.py（唯一事实源重算累计列）。失误 -5、做对 +2、基准 100，同族复犯额外 -5。内置周期自审循环：每周六 09:00 cron job b6d74b841745 自动做 tally 对账+失误模式分析+skill 健康精简+趋势提建议，审计结果回写账本。双模型复核（skill=dual-model-review, judge.py）：主模型执行、sensenova 裁判复核，成品交付前必跑。"
+      },
+      {
+        "action": "add",
+        "content": "Honcho 现状（2026-11-06 修复后）：OpenRouter 欠费 402 导致 /search 500 → embedding 改走本机 honcho-mock-provider 容器（SHA256 哈希 1536 维向量，只保证不 500+去重，非真语义）；LLM 侧指 sensenova 免费档 sensenova-6.8-flash-lite；714 向量全 synced。完整修复配方+回滚锚点在 skill honcho-local-service「本机无真实 embedding 时的降级配置」节。/v3 search 端点必填 query 字段。",
+        "target": "memory"
+      }
+    ]
+  }
+}

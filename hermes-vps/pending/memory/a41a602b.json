@@ -1,0 +1,32 @@
+{
+  "id": "a41a602b",
+  "subsystem": "memory",
+  "action": "batch",
+  "summary": "background review consolidation (batch on memory): - remove: 云瞳面板伺服拓扑：yuntongd 用 http.FileServer 直接伺服 web/dist/（无构建链，改源码即时生效、不用重启）；但可交付的 dist-bundle/*.tar.gz 是拷贝，改前端后必须 deploy/build-bundle.sh 重建否则 tar",
+  "origin": "background_review",
+  "created_at": 1795372604.3967938,
+  "payload": {
+    "action": "batch",
+    "target": "memory",
+    "operations": [
+      {
+        "action": "remove",
+        "old_text": "云瞳面板伺服拓扑：yuntongd 用 http.FileServer 直接伺服 web/dist/（无构建链，改源码即时生效、不用重启）；但可交付的 dist-bundle/*.tar.gz 是拷贝，改前端后必须 deploy/build-bundle.sh 重建否则 tarball 脱节。bundle 进 git（M5 先例）。",
+        "matched_entry": "云瞳面板伺服拓扑：yuntongd 用 http.FileServer 直接伺服 web/dist/（无构建链，改源码即时生效、不用重启）；但可交付的 dist-bundle/*.tar.gz 是拷贝，改前端后必须 deploy/build-bundle.sh 重建否则 tarball 脱节。bundle 进 git（M5 先例）。"
+      },
+      {
+        "action": "remove",
+        "old_text": "云瞳终局载体上线(2026-10-13): FastAPI=/root/yuntong/api(systemd yuntong-api, venv基于系统py3.12, pip --target装入), Next.js=/root/yuntong/web(standalone, systemd yuntong-web), 均绑宿主docker网关172.20.0.1(非公网), ufw规则 'from 172.20.0.0/16 to any 8891,3000'; nginx conf指向172.20.0.1; PHP面板(172.18.0.3:8890, yuntong-php服务)保留做回滚兜底, 配置备份/home/web/conf.d/yuntong.taoque.top.conf.php-backup-20261012; node真实路径/root/.hermes/tools/node-26.7.0-linux-x64/bin/node。",
+        "matched_entry": "云瞳终局载体上线(2026-10-13): FastAPI=/root/yuntong/api(systemd yuntong-api, venv基于系统py3.12, pip --target装入), Next.js=/root/yuntong/web(standalone, systemd yuntong-web), 均绑宿主docker网关172.20.0.1(非公网), ufw规则 'from 172.20.0.0/16 to any 8891,3000'; nginx conf指向172.20.0.1; PHP面板(172.18.0.3:8890, yuntong-php服务)保留做回滚兜底, 配置备份/home/web/conf.d/yuntong.taoque.top.conf.php-backup-20261012; node真实路径/root/.hermes/tools/node-26.7.0-linux-x64/bin/node。"
+      },
+      {
+        "action": "add",
+        "content": "§\nIMA(腾讯)skill+智妍记忆库: /root/.hermes/skills/ima-skill/(notes+knowledge-base+ima_api.cjs)。凭证~/.config/ima/{client_id,api_key}0600。智妍记忆库KB=ima_kb_jrUWt41K。坑: ①import_urls真实上限10/批(文档写50错, 超限报between 1 and 10) ②create_folder文档未载但可用(media_type=99=文件夹) ③网页条目get_media_info只返回url不给正文, search返回highlight片段 ④get_knowledge_list分页cursor异常+file_number异步延迟=计数不可靠, 以import逐页ret_code为成功凭证。读原文: 拿URL后直接curl。调用: node ima_api.cjs <path> <bodyJSON> '{}' 自动载~/.config/ima凭证。"
+      },
+      {
+        "action": "add",
+        "content": "§\n6人编程agent团队(官方Kanban+多Profile架构): profiles=cto-zhiyan(朴智妍CTO统筹决策编排)/architect-eunjung(含恩静架构设计)/fullstack-sunyeon(朴素妍全栈)/qa-hyomin(朴孝敏测试质量)/security-juri(李居丽安全性能)/devops-boran(全宝蓝DevOps交付)。各profile有职责SOUL.md+路由description。团队目录/home/coding team/(docs/src/tests/security/ops/reports/decisions/archive+README流程)。坑: profile create不继承API key, worker会crash报No API key→须手动同步OPENROUTER等三key到各profile .env。端到端已验证。"
+      }
+    ]
+  }
+}

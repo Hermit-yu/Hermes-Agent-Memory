@@ -1,0 +1,26 @@
+{
+  "id": "e58ad1fd",
+  "subsystem": "memory",
+  "action": "batch",
+  "summary": "background review consolidation (batch on memory): - replace entry matching '云瞳平台 2026-10-23 本机遗留物整体拆除完毕，且用户要求不留任何后路：数据兜底 /root/backups/yuntong-final-20261023/(全库dump+crontab备份) 与治理 skill personal/yun",
+  "origin": "background_review",
+  "created_at": 1795252501.7097428,
+  "payload": {
+    "action": "batch",
+    "target": "memory",
+    "operations": [
+      {
+        "action": "replace",
+        "content": "生产nginx(2026-11-21 nginx2root处置): docker nginx容器已换官方nginx:1.31.9-alpine(修5个CVE,改compose image字段); 宿主遗留nginx1.24.0已apt purge删; 旧镜像+配置备份全删光=无快速回滚,出问题重拉镜像+/home/web/配置重搭。坑: docker DNAT绕ufw,UDP443/QUIC公网可达。生产是docker nginx非宿主,站点配置在/home/web/conf.d/,改完docker exec nginx nginx -t再reload。",
+        "new_text": "生产nginx(2026-11-21 nginx2root处置): docker nginx容器已换官方nginx:1.31.9-alpine(修5个CVE,改compose image字段); 宿主遗留nginx1.24.0已apt purge删; 旧镜像+配置备份全删光=无快速回滚,出问题重拉镜像+/home/web/配置重搭。坑: docker DNAT绕ufw,UDP443/QUIC公网可达。生产是docker nginx非宿主,站点配置在/home/web/conf.d/,改完docker exec nginx nginx -t再reload。",
+        "old_text": "云瞳平台 2026-10-23 本机遗留物整体拆除完毕，且用户要求不留任何后路：数据兜底 /root/backups/yuntong-final-20261023/(全库dump+crontab备份) 与治理 skill personal/yuntong-product-governance 均已按用户指令删除。本机现无任何 yuntong 实物(systemd/nginx/conf/证书/mysql库/cron/SSH密钥/凭据/日志/备份/skill 全清)，全机 find 扫描为空。systemd yuntong-api/web 早已不在本机；139 载体也已死(inactive、/opt/yuntong 不存在)。SSHD 加固 conf 改名 99-hardening.conf 保留(全局安全项，与云瞳无关)。DNS yuntong.taoque.top 仍指向 38.14.254.100，如需彻底下线另改 DNS。共享服务 nginx/php/mysql/redis/vaultwarden/subconv 完好，www/sub/subs/komari/pass 五域名站点正常。",
+        "matched_entry": "云瞳平台 2026-10-23 本机遗留物整体拆除完毕，且用户要求不留任何后路：数据兜底 /root/backups/yuntong-final-20261023/(全库dump+crontab备份) 与治理 skill personal/yuntong-product-governance 均已按用户指令删除。本机现无任何 yuntong 实物(systemd/nginx/conf/证书/mysql库/cron/SSH密钥/凭据/日志/备份/skill 全清)，全机 find 扫描为空。systemd yuntong-api/web 早已不在本机；139 载体也已死(inactive、/opt/yuntong 不存在)。SSHD 加固 conf 改名 99-hardening.conf 保留(全局安全项，与云瞳无关)。DNS yuntong.taoque.top 仍指向 38.14.254.100，如需彻底下线另改 DNS。共享服务 nginx/php/mysql/redis/vaultwarden/subconv 完好，www/sub/subs/komari/pass 五域名站点正常。"
+      },
+      {
+        "action": "add",
+        "content": "ocp-sampler坑(历史趋势数据源): 定义Requires=ocp-agent→停agent级联停sampler,而Restart=on-failure把SIGTERM级联停止当干净退出不自愈→曾4天无采样数据(历史趋势6h/24h空缺无法回填)。已改Restart=always(无状态安全)。纪律: stop/restart ocp-agent必须连带确认ocp-sampler起来。数据在/var/lib/ocp/metrics.db(WAL模式,db文件mtime不刷新是正常看-wal),raw30秒/次,hourly整点。历史趋势页空≠bug,先查sampler活没活。",
+        "target": "memory"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ca42d821",
+  "subsystem": "memory",
+  "action": "batch",
+  "summary": "background review consolidation (batch on memory): - patch span '云瞳平台（2026-10-23 全拆）：本机与 139 载体均无实物，数据兜底/治理 skill 按用户要求一并删除，find 扫描为空。仅遗留：DNS yuntong.taoque.top 仍指向 38.14.254.100（未下线，如需彻底关停另改 DNS）；SSH",
+  "origin": "background_review",
+  "created_at": 1798050698.7661366,
+  "payload": {
+    "action": "batch",
+    "target": "memory",
+    "operations": [
+      {
+        "action": "patch",
+        "content": "云瞳平台已全拆（本机/139 均无实物，skill 已删）；遗留 DNS yuntong.taoque.top→38.14.254.100 未下线；SSHD 99-hardening.conf 保留。",
+        "old_text": "云瞳平台（2026-10-23 全拆）：本机与 139 载体均无实物，数据兜底/治理 skill 按用户要求一并删除，find 扫描为空。仅遗留：DNS yuntong.taoque.top 仍指向 38.14.254.100（未下线，如需彻底关停另改 DNS）；SSHD 99-hardening.conf 保留（全局安全项）。",
+        "matched_entry": "云瞳平台（2026-10-23 全拆）：本机与 139 载体均无实物，数据兜底/治理 skill 按用户要求一并删除，find 扫描为空。仅遗留：DNS yuntong.taoque.top 仍指向 38.14.254.100（未下线，如需彻底关停另改 DNS）；SSHD 99-hardening.conf 保留（全局安全项）。"
+      },
+      {
+        "action": "patch",
+        "content": "PHP RCE 处置完(2026-10-22): 38.14 php容器→8.5.12(kjlion), 坑:新版listen回退TCP 9000, 已挂zz-socket.conf钉回socket; 139 ldnmp-php→8.5.12(compose备份.bak-20261022); 回滚镜像 kjlion/php:8.3.31-rollback-20261022 / php:8.4.27-rollback-20261022; php74 stop+restart=no。",
+        "old_text": "PHP RCE(CVE-2026-109618/19)处置完(2026-10-22): 38.14 php容器 8.3.31→8.5.12(kjlion, 坑:新版listen回退TCP 9000, 已挂zz-socket.conf钉回socket); 139 ldnmp-php→8.5.12, compose备份/opt/ldnmp/docker-compose.yml.bak-20261022; 回滚锚点: 本机kjlion/php:8.3.31-rollback-20261022, 139 php:8.4.27-rollback-20261022; php74已stop+restart=no; 167已过期不续费不管了。",
+        "matched_entry": "PHP RCE(CVE-2026-109618/19)处置完(2026-10-22): 38.14 php容器 8.3.31→8.5.12(kjlion, 坑:新版listen回退TCP 9000, 已挂zz-socket.conf钉回socket); 139 ldnmp-php→8.5.12, compose备份/opt/ldnmp/docker-compose.yml.bak-20261022; 回滚锚点: 本机kjlion/php:8.3.31-rollback-20261022, 139 php:8.4.27-rollback-20261022; php74已stop+restart=no; 167已过期不续费不管了。"
+      },
+      {
+        "action": "add",
+        "content": "记忆仓库=/root/Hermes-Agent-Memory(origin git@github.com:Hermit-yu/Hermes-Agent-Memory)；/root/.hermes/Hermes-Agent-Memory 不存在。每日04:00 hermes-memory-sync.sh 只同步 memories+SOUL，不含 skills/wiki；wiki(/data/Hermes-Agent-KnowledgeBase/wiki) 由 cron 每周日02:30 备份推送。"
+      },
+      {
+        "action": "add",
+        "content": "Hindsight 记忆库(/data/hindsight, 卷 hindsight_pg_data): bank=zhiyan-mem, API localhost:8888/v1/default; embedding 必须 bge-small-zh-v1.5(512维，默认 MiniLM 中文无区分度); 手册=skill personal/hindsight-memory-ops; 入库后必做去重+对齐验证; crontab 每日04:30 backup_hindsight.sh(pg_dump 留7天 + 文本推仓库 hermes-vps/hindsight/)。"
+      }
+    ]
+  }
+}

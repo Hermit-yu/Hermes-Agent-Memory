@@ -1,0 +1,15 @@
+{
+  "id": "a15e7730",
+  "subsystem": "memory",
+  "action": "replace",
+  "summary": "background review consolidation (replace on user): - replace entry matching '简报/报告类交付偏好（2026-11-05）：哥哥要求正文之外直接把成品文件（.md 等）以附件发上来，\"以后也一样\"——定时任务里已固化（cronjob 末尾 MEDIA: 行发文件）。' -> whole entry becomes: 简报/",
+  "origin": "background_review",
+  "created_at": 1795421432.505128,
+  "payload": {
+    "action": "replace",
+    "target": "user",
+    "content": "简报/报告类交付偏好（2026-11-05，2026-11-23 升级）：成品文件（.md 等）以附件直接发上来（\"以后也一样\"）；出处/参考链接一律 Markdown 超链接 [标题](url)，禁纯文本 URL。周报已从《AI科技圈热点简报》升级为《AI科技圈热点全景周报》——哥哥要内容更丰富：3000 字以上、每条 3-4 句深度解读、开头数据统计 + 本周热度 TOP5 榜 + 趋势观察、财经保留独立板块、**不要任何评分数字**（人工按重要性排序，更像人写）、新增 GitHub 开源动态/开发者生态板块。cronjob ec3f986cb48f（周一 08:30）已改用全景模板，成品 /opt/AI NEWS/AI科技圈热点全景周报-<日期>.md。2026-11-23 跑挂因模型改写中文时陷入 repetition loop，prompt 已加防循环提醒。",
+    "old_text": "简报/报告类交付偏好（2026-11-05）：哥哥要求正文之外直接把成品文件（.md 等）以附件发上来，\"以后也一样\"——定时任务里已固化（cronjob 末尾 MEDIA: 行发文件）。",
+    "matched_entry": "简报/报告类交付偏好（2026-11-05）：哥哥要求正文之外直接把成品文件（.md 等）以附件发上来，\"以后也一样\"——定时任务里已固化（cronjob 末尾 MEDIA: 行发文件）。"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "8ca41428",
+  "subsystem": "memory",
+  "action": "batch",
+  "summary": "background review consolidation (batch on memory): - replace entry matching 'OrangeCatPanel(ocp) 演示站全量复刻全部完成(2026-11-15, c93a3a2): 16/16模块 — 13真实绑定(Overview/AI/Sites/Docker/Files/Terminal/Diagnostics/",
+  "origin": "background_review",
+  "created_at": 1794789669.062837,
+  "payload": {
+    "action": "batch",
+    "target": "memory",
+    "operations": [
+      {
+        "action": "replace",
+        "content": "OrangeCatPanel(ocp) 演示站全量复刻+P6-P16推进中(2026-11-16, HEAD 897dddc): 16/16模块全绿(c93a3a2)+P6-P15十里程碑(6daf9a2→456f151, P6站点状态派生/P7备份审计通知/P8单机诚实集群/P9分享+TOTP+AI多会话/P10 Docker多阶段non-root/P11应用目录异步安装/P12双模式桌面/P13隔离浏览器/P14多渠道通知+阈值告警/P15中英i18n)+P16演示站重画(概览 c85351d 5卡+硬件网格+网络位置+net.public, Nginx站点 eddead5 3标签+7列+徽章+新建删除真实, 运行中计数修复 897dddc running_pure纯R); 生产HTTPS hermes.taoque.top/orangecat/ 200, agent+panel active, ai=false安全基线, PTY/browser启用(drop-in); 手账本100分49笔(失误14/做对35, 回基准线); 坑: loadavg=R+D不是纯R, running_pure用ps -eo stat权威。",
+        "old_text": "OrangeCatPanel(ocp) 演示站全量复刻全部完成(2026-11-15, c93a3a2): 16/16模块 — 13真实绑定(Overview/AI/Sites/Docker/Files/Terminal/Diagnostics/Activity/Process/Monitoring/Settings/System/Audit)+3标依赖未就绪(Apps P11/Cluster P8/VMs 无qemu, 不编造); 切片A-E(fb4ae6e/bddd715/4b60c68/051d137/d039ae2/5b6173f)+G/H/F/I/J(9c74dcb/c63760f/4a19002/d135a1b/c93a3a2); 生产HTTPS hermes.taoque.top/orangecat/ 200, agent/panel active, 探针28/28, 侧栏20入口, 手账本86分42笔; 改密码API真实(常量时间+原子写0600+审计password_changed=2), Process有state/cpu_pct真实, Monitoring时间范围raw+hourly真实, Settings外观localStorage+主机健康真实。人工对账16/16全绿(裁判连续无正文降级)。",
+        "matched_entry": "OrangeCatPanel(ocp) 演示站全量复刻全部完成(2026-11-15, c93a3a2): 16/16模块 — 13真实绑定(Overview/AI/Sites/Docker/Files/Terminal/Diagnostics/Activity/Process/Monitoring/Settings/System/Audit)+3标依赖未就绪(Apps P11/Cluster P8/VMs 无qemu, 不编造); 切片A-E(fb4ae6e/bddd715/4b60c68/051d137/d039ae2/5b6173f)+G/H/F/I/J(9c74dcb/c63760f/4a19002/d135a1b/c93a3a2); 生产HTTPS hermes.taoque.top/orangecat/ 200, agent/panel active, 探针28/28, 侧栏20入口, 手账本86分42笔; 改密码API真实(常量时间+原子写0600+审计password_changed=2), Process有state/cpu_pct真实, Monitoring时间范围raw+hourly真实, Settings外观localStorage+主机健康真实。人工对账16/16全绿(裁判连续无正文降级)。"
+      }
+    ]
+  }
+}

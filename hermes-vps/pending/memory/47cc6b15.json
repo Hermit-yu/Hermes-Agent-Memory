@@ -1,0 +1,35 @@
+{
+  "id": "47cc6b15",
+  "subsystem": "memory",
+  "action": "batch",
+  "summary": "background review consolidation (batch on memory): - remove: 云瞳面板伺服拓扑：yuntongd 用 http.FileServer; - replace entry matching 'AI已接真模型agnes' -> whole entry becomes: agnes API(apihub.agnes-ai.com/v1, key=",
+  "origin": "background_review",
+  "created_at": 1794114704.7798584,
+  "payload": {
+    "action": "batch",
+    "target": "memory",
+    "operations": [
+      {
+        "action": "remove",
+        "old_text": "云瞳面板伺服拓扑：yuntongd 用 http.FileServer",
+        "matched_entry": "云瞳面板伺服拓扑：yuntongd 用 http.FileServer 直接伺服 web/dist/（无构建链，改源码即时生效、不用重启）；但可交付的 dist-bundle/*.tar.gz 是拷贝，改前端后必须 deploy/build-bundle.sh 重建否则 tarball 脱节。bundle 进 git（M5 先例）。"
+      },
+      {
+        "action": "replace",
+        "old_text": "AI已接真模型agnes",
+        "content": "agnes API(apihub.agnes-ai.com/v1, key=HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY): 调用须带浏览器 UA 绕 WAF。云瞳平台本体(139载体/M4审批fail-closed/M7防火墙双层检测)已随 2026-10-23 拆除失效, 本条只留 agnes API 常识。",
+        "matched_entry": "AI已接真模型agnes: 线上.env AI_PROVIDER=agnes/AI_MODEL=agnes-3.0-flash, key取环境变量HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY, 端点 apihub.agnes-ai.com/v1/chat/completions, 须带浏览器UA绕WAF。审批后端M4(plan/approve/retest,execute fail-closed)。M7防火墙双层检测已交付(commit e17127e, 迁移13_v2_3_firewall.sql): 采集层firewall探针collect_all多层聚合(ufw/iptables/nft/fail2ban能采几层采几层,不短路); firewall_disabled升v2.0.0(任一层在防护即通过,全关才报,采不到不猜); 新增/api/evidence/push(agent token鉴权+类型白名单+5000字截断+服务端脱敏+同内容hash去重+content_b64通道供POSIX sh agent); agent.sh加fw_push; 前端labels加EV_SOURCE/审计字典。38/38测试过; 139真数据#193(ufw active+iptables -P INPUT DROP)喂detector trigger=false正确不报; 本地容器collect_probe(firewall)=unsupported兜底正确。坑: 判换行真假唯一可靠法=SQL LENGTH-LENGTH(REPLACE(content,CHAR(10),''))算真换行+CHAR(92)算字面反斜杠n数, 别信od/CLI肉眼的\\n。下一步=第四优先级异常行为分析+隔离执行器验证。"
+      },
+      {
+        "action": "replace",
+        "old_text": "TCP Window Optimizer (当前任务",
+        "content": "TCP Window Optimizer(已归档): 代码仓 Hermit-yu/taoqe(main ~e7d3635), 主入口 tcp-window-optimizer.sh + src/lib 9模块; 默认只读, --apply 需 root+--yes, 回滚只删自己 90-* conf; BDP=bw×rtt(单位换算注意); 通用 bash 约定: 禁 set -e 只用 set -u, 关联数组必须 ${ARR[key]} 花括号, 主入口硬校验模块加载(缺即退2), 产物 /opt/<TaskName>。",
+        "matched_entry": "TCP Window Optimizer (当前任务 / 环境事实): 工作目录 `/opt/TCP Window Optimizer/`; 交付文件夹名按项目走 `TCP-Window-Optimizer/`; 代码仓库 `https://github.com/Hermit-yu/taoqe` (main 分支, 提交 ~e7d3635), 与记忆仓库 `Hermes-Agent-Memory` 完全分开 (用户明确要求); 脚本结构: 主入口 `tcp-window-optimizer.sh` + `src/lib/*.sh` (共 9 模块: common/hwdetect/sysdetect/tcpcaps/netdetect/bdp/configmgmt/apply/report); 默认只读 (`--detect`); `--apply` 需 root + 确认 (`--yes`); 回滚仅删自己生成的 `sysctl.d/90-xxx.conf`; 数据源可覆盖 (`TWO_BASE_PROC`/`TWO_BASE_SYS`); 测速默认开启但受限 (curl ≤20MB/30s, `-o /dev/null` 不落盘, 失败不阻断), 关可 `TWO_DISABLE_SPEEDTEST=1` / `--no-speedtest`, 改目标/大小 `--speedtest-url`/`--speedtest-mb`; BDP = bw × rtt × 1000 / 8; 延迟 (`NET[rtt_ms]`) 必须纳入推荐计算并直接写入输出 (如 `延迟=0.8ms 信任度:medium`); 速率计算 `bytes*8/1000000/s` (已修 `/1000` 错误); 所有用户可见信息必须大白话直说, 无 `TCP_NET:` / `%s` 机器格式, 实测值直接嵌入中文句子; `set -e` 禁止, 只用 `set -u`; 每模块写完即 `bash -n` + `shellcheck -S error`; 关联数组引用必须带花括号 `${ARRAY[key]}`; 主脚本必加 `two_load_libs` 硬校验 (缺模块立即退 2 并打印修复指引, 不蒙混); 产物目录固定 `/opt/<TaskName>`, 路径通过 `SCRIPT_DIR` 推导; 测试覆盖 10 轮 (小内存≤512MB/高内存/高带宽/无 cpuinfo/无 meminfo/无 sysctl), 每轮验证报告含计算过程; 安全: MAC 只本地不泄露, `sysctl` 安全顺序不可调换 (备份 → 90- conf → 语法检查 → `sysctl -p` 只加载自己文件 → 逐项验证 → 失败自动回滚); 技能安装 `/root/.hermes/skills/` (169 个可用), `engineering-framework` (含 Bash 模块化参考 `references/bash-modular-sysctl.md`) 已验证覆盖本任务类; 记忆仓库 `Hermes-Agent-Memory` 未被此推修改; `taoqe` 仓库独立存代码."
+      },
+      {
+        "action": "add",
+        "content": "云速 YunSu(原 Hysteria2-NetOpt, 2026-11-08): /opt/YunSu/yunsu-netopt.sh + src/lib 11模块, 仓 Hermit-yu/Yunsu(master b9da128; .git/info/exclude 排除 reports//backups/, yunsu.conf 未入库因含真实凭据路径)。conf: yunsu.conf.example(139) / yunsu-45.conf(45)。v2 数据驱动: detect(基线含出向带宽/RTT/CPU_CORES/CC_NOW 实测) → recommend(BDP=bw×rtt×125+内存封顶+带宽三档生成11项sysctl, 过程落md) → autotune闭环(基准→生成→安全应用→重测→评价, 回退>30%自动回滚, 无测试床降级不虚报)。sysctl apply 参数文件驱动, 同键冲突默认阻断(--force放行)。坑: 139 有5个90-/99- sysctl文件, 字典序开机覆盖 90-hyst2-netopt.conf(主冲突 90-netopt.conf); 45 的 99-sysctl.conf 开机覆盖 90-hyst2-netopt-45.conf 缓冲值。45 已调优(bw=847/rtt=4.4→rmem/wmem=931700 已验证)。分流: 两端均未做, 45 的 /tmp/sb-h2-client-*.json 无 routing/dns 全默认走 h2 隧道, 45 无 sing-box 进程在跑(clean 停掉, 配置残留)。无引号 heredoc 注入动态变量时, 所有远端 $var/$( ) 必须转义, 否则本地展开偷执行。"
+      }
+    ]
+  }
+}

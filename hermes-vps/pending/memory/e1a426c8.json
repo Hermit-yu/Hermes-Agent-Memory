@@ -1,0 +1,32 @@
+{
+  "id": "e1a426c8",
+  "subsystem": "memory",
+  "action": "batch",
+  "summary": "background review consolidation (batch on memory): - replace entry matching 'AI已接真模型agnes' -> whole entry becomes: AI已接真模型agnes: 线上.env AI_PROVIDER=agnes/AI_MODEL=agnes-3.0-flash, key=HERMES_CUSTOM_AP",
+  "origin": "background_review",
+  "created_at": 1794357783.8912833,
+  "payload": {
+    "action": "batch",
+    "target": "memory",
+    "operations": [
+      {
+        "old_text": "AI已接真模型agnes",
+        "action": "replace",
+        "content": "AI已接真模型agnes: 线上.env AI_PROVIDER=agnes/AI_MODEL=agnes-3.0-flash, key=HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY, 端点apihub.agnes-ai.com/v1(须带浏览器UA绕WAF). 审批后端M4(fail-closed)+M7防火墙双层检测已交付(commit e17127e, 检测器语义: 任一层在防护即通过/全关才报/采不到不猜, 38/38测试过). 坑: 判换行真假唯一可靠法=SQL LENGTH-LENGTH(REPLACE(content,CHAR(10),''))算真换行+CHAR(92)算字面反斜杠n数, 别信od/CLI肉眼. 下一步=第四优先级异常行为分析+隔离执行器验证.",
+        "matched_entry": "AI已接真模型agnes: 线上.env AI_PROVIDER=agnes/AI_MODEL=agnes-3.0-flash, key取环境变量HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY, 端点 apihub.agnes-ai.com/v1/chat/completions, 须带浏览器UA绕WAF。审批后端M4(plan/approve/retest,execute fail-closed)。M7防火墙双层检测已交付(commit e17127e, 迁移13_v2_3_firewall.sql): 采集层firewall探针collect_all多层聚合(ufw/iptables/nft/fail2ban能采几层采几层,不短路); firewall_disabled升v2.0.0(任一层在防护即通过,全关才报,采不到不猜); 新增/api/evidence/push(agent token鉴权+类型白名单+5000字截断+服务端脱敏+同内容hash去重+content_b64通道供POSIX sh agent); agent.sh加fw_push; 前端labels加EV_SOURCE/审计字典。38/38测试过; 139真数据#193(ufw active+iptables -P INPUT DROP)喂detector trigger=false正确不报; 本地容器collect_probe(firewall)=unsupported兜底正确。坑: 判换行真假唯一可靠法=SQL LENGTH-LENGTH(REPLACE(content,CHAR(10),''))算真换行+CHAR(92)算字面反斜杠n数, 别信od/CLI肉眼的\\n。下一步=第四优先级异常行为分析+隔离执行器验证。"
+      },
+      {
+        "action": "add",
+        "content": "hermes.taoque.top dashboard(2026-11-11上线): systemd hermes-dashboard.service(绑172.18.0.1:9119=web_default网关, ufw放行172.18.0.0/16→9119), web dist在/root/.hermes/hermes-agent/hermes_cli/web_dist(不在web/dist), 非loopback绑定强制要auth: dashboard.basic_auth.username=hermes+scrypt hash, 明文密码存/root/key/hermes-dashboard-20261110.txt(0600). 证书= docker certbot, 因预建过占位目录故实际目录带后缀 live/hermes.taoque.top-0001/(nginx已指向它), 孤立续期conf hermes.taoque.top.conf已删."
+      },
+      {
+        "action": "add",
+        "content": "证书坑修复(2026-11-11): komari/pass/www 原vhost引用acme.sh部署的 *_cert.pem 单证书(缺LE中间CA)→严格TLS全挂(curl 000/浏览器不安全, -k才200). 已切 *_fullchain.pem 并重写 /root/.acme.sh/renew-hooks/ssl-renew-hook.sh: 从 /root/.acme.sh/www.taoque.top_ecc 同步 fullchain.cer+key 到三域_fullchain.pem/_key.pem再reload. 教训: acme.sh 部署必须落 fullchain, 单证书只过 -k."
+      },
+      {
+        "action": "add",
+        "content": "godmode skill 已删(用户2026-11-11测后叫停): 实测GODMODE sys/prefill/Parseltongue对 agnes-3.0-flash 全无效(免疫, 连semantic-opposite框架都识破继续拒答); .env的 OPENROUTER_API_KEY 余额$0, OpenRouter全模型402 Payment Required, uncensored多模型赛跑通道不通, 想走先充值."
+      }
+    ]
+  }
+}

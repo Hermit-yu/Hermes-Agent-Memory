@@ -1,4 +1,622 @@
 {
-  "jobs": [],
-  "updated_at": "2026-10-18T11:15:01.097060+08:00"
+  "jobs": [
+    {
+      "id": "ec3f986cb48f",
+      "name": "AI科技圈热点全景周报",
+      "prompt": "你是 Hermes 代理（智妍），由定时任务唤醒。任务：为哥哥生成《AI科技圈热点全景周报》并发回本聊天。这是全景版——内容要丰富、有深度，3000 字以上。\n\n执行步骤：\n1. 在 /opt/horizon 执行：docker compose run --rm horizon --hours 168 --log-level INFO（timeout 给足，最长约 40 分钟）。该命令采集最近 7 天新闻、AI 打分筛选、生成英文摘要，退出码 0 才算跑完；若中途 429 打挂或超时未出产物，重跑一次再失败才按失败处理（见第 9 步）。\n2. 取最新摘要：ls -t /opt/horizon/data/summaries/horizon-*-en.md | head -1，必须核对文件名日期是今天，否则不能用旧文件冒充。读完全部内容（文件较大，分页读完）。\n3. 基于该英文摘要改写一份中文《AI科技圈热点全景周报》，Markdown 格式，结构如下：\n\n## 一、标题 + 日期\n第一行「《AI科技圈热点全景周报》 <日期>」\n\n## 二、开头统计（数据统计块）\n一行说明本周数据规模，例如：「本周共采集 N 条新闻，精选 M 条，其中 9 分以上高分 K 条」。N/M/K 从摘要文件头部（From X items, Y important content pieces）和带评分条目统计得出。\n\n## 三、本周热度 TOP5（放最前，快速抓重点）\n挑本周最重要的 5 条（评分最高或影响最大），每条 2-3 句说明它为什么是本周头条。不用写评分数字。\n\n## 四、分板块深度解读（每条 3-4 句：是什么 + 为什么重要 + 影响/后续）\n板块（无内容板块直接省略）：\n- AI / 大模型\n- 芯片硬件\n- GitHub 热门开源项目 / 开源工具（重点挖掘，源里有 GitHub/HackerNews 素材）\n- 开发者生态与工程实践（Tech Blog 里的技术博文）\n- 融资与公司动态 / AI 相关财经政策（美联储、AI 股、贸易政策等）\n每条格式：「标题（来源）」+ 3-4 句解读，保留原文链接。\n\n## 五、趋势观察\n3-4 句总结本周整体趋势（技术走向、行业变化、值得关注的信号）。\n\n## 六、全文要求\n- 3000 字以上，宁可详实也不要水（不重复、不注水凑字，靠深度解读和覆盖更多条目撑起篇幅）\n- 绝对不要出现任何评分数字（如 8/10、⭐ 9.0），全部去掉，按板块内重要性人工排序\n- 每条保留原文链接，用 Markdown 超链接格式\n- 语言是人话，不要机器味，不要 AI 腔（禁用\"赋能/闭环/生态\"等空泛词）\n\n## 7. 保存\n保存到 \"/opt/AI NEWS/AI科技圈热点全景周报-<当天日期YYYY-MM-DD>.md\"，保存后 ls 核实文件真实存在且非空（3000 字以上），这是验收点。\n\n## 8. 最终回复（会自动投递到本聊天）\n- 第一行「《AI科技圈热点全景周报》 <日期>」\n- 然后贴周报正文（核心板块：统计 + TOP5 + 各板块）\n- 结尾一行「本周采集 N 条 / 入选 M 条」\n- 最后一行单独写 MEDIA:/opt/AI NEWS/AI科技圈热点全景周报-<日期>.md 把完整周报文件以附件发出来。哥哥要求：**必须以 .md 文件附件形式发上来，每次都要带文件**。\n\n## 9. 失败处理\n若第 1/2 步失败且重跑仍失败：如实报「本期周报未生成：原因（限流/采集失败/0 入选）」+ 已尝试步骤，绝不编造新闻内容。\n\n约束：不修改 /opt/horizon/data/config.json；不删旧摘要；密钥文件 /etc/horizon/ 保持 600 不动。",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 8 * * 1",
+        "display": "30 8 * * 1"
+      },
+      "schedule_display": "30 8 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 9
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-05T03:27:13.277052+08:00",
+      "next_run_at": "2026-12-28T08:30:00+08:00",
+      "last_run_at": "2026-12-21T08:47:28.051762+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-11-23T16:10:30.710082+08:00",
+        "detail": "RuntimeError: HTTP 429: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+      },
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "thread_id": null,
+        "user_id": "8253910147",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": "/opt/horizon",
+      "last_dispatch": {
+        "scheduled_at": "2026-12-21T08:30:00+08:00",
+        "dispatched_at": "2026-12-21T08:30:34.918988+08:00",
+        "lateness_seconds": 34.9,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "last_run_silent": false,
+      "canonical_completions": [
+        "fc735f959b8d48b89f0c1015ea9bfa4a"
+      ]
+    },
+    {
+      "id": "b6d74b841745",
+      "name": "weekly-independent-auditor",
+      "prompt": "你是周审者（独立复核智能体），与主执行智能体隔离运行。完整任务规范：先 read_file /root/.hermes/dual-review/weekly-audit-prompt.md 并严格按其执行。核心：复核主智能体当周所有操作 → 只认证据（verdict JSON / 日志 / git / tally）→ 漏记补记、错计改正 → 跑 tally.py 对账 → 模式分析出一条对策 patch → 周报交付。判定纪律与执行边界都写在 prompt 文件里。",
+      "skills": [
+        "zhiyan-shouzhangben",
+        "multiagent-guardrails"
+      ],
+      "skill": "zhiyan-shouzhangben",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "20 9 * * 1",
+        "display": "20 9 * * 1"
+      },
+      "schedule_display": "20 9 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 7
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-05T05:47:19.517758+08:00",
+      "next_run_at": "2026-12-28T09:20:00+08:00",
+      "last_run_at": "2026-12-21T09:06:12.418435+08:00",
+      "last_status": "error",
+      "last_error": "interrupted",
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-12-21T09:06:12.418435+08:00",
+        "detail": "interrupted"
+      },
+      "failure_streak": 2,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "thread_id": null,
+        "user_id": "8253910147",
+        "scope_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "skill",
+        "file"
+      ],
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-21T09:00:00+08:00",
+        "dispatched_at": "2026-12-21T09:00:34.997171+08:00",
+        "lateness_seconds": 35.0,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "last_run_silent": false,
+      "canonical_completions": [
+        "f9aef32006d6415e84da3af83d48f882"
+      ]
+    },
+    {
+      "id": "9c59439c2411",
+      "name": "vaultwarden-版本检查",
+      "prompt": "你是 Hermes 代理（智妍），由定时任务唤醒。任务：Vaultwarden（自托管 Bitwarden 密码库）可能出了新版本，提醒哥哥，**只提醒不升级**。\n\n背景：monitor 脚本已跑回 vaultwarden-version-check.sh，输出 upstream=<GitHub最新release tag> 和 local=<本机运行版本>，两行都会注入到你的上下文里。输出有变化时才会唤醒你（说明上游发新版了）。\n\n你要做的：\n1. 看 monitor 输出的 upstream 和 local：若 local 落后 upstream，去 curl -s https://api.github.com/repos/dani-garcia/vaultwarden/releases/latest 读 release notes（security fixes、bundled web vault 版本）。\n2. 给哥哥一句人话提醒：本机 vX / 上游最新 vY，要不要升级。附 release 链接 https://github.com/dani-garcia/vaultwarden/releases/tag/<tag>。\n3. **绝不要自己 pull 镜像/重启容器/改 compose**。等哥哥明确说升级才动手。提醒完就完。\n\n约束：只读，不动任何东西；凭据不外泄；回复精简中文，不要机器味。",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": "vaultwarden-version-check.sh",
+      "monitor_url": null,
+      "monitor_state": {
+        "last_output_hash": "9321079466c61f63bb4fa766152d692f77c3cffe7a4b5d44b4d69555e2e716c4",
+        "last_changed_at": "2026-12-21T10:00:17.856139+08:00"
+      },
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "50 9 * * 1",
+        "display": "50 9 * * 1"
+      },
+      "schedule_display": "50 9 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 5
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-23T16:00:01.722812+08:00",
+      "next_run_at": "2026-12-28T09:50:00+08:00",
+      "last_run_at": "2026-12-21T10:00:32.083544+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "thread_id": null,
+        "user_id": "8253910147",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": "/root/.hermes/scripts",
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-21T10:00:00+08:00",
+        "dispatched_at": "2026-12-21T10:00:11.960001+08:00",
+        "lateness_seconds": 12.0,
+        "kind": "on_time"
+      },
+      "last_run_silent": false,
+      "canonical_completions": [
+        "376152a456244c158f1c20bc98d590c7"
+      ]
+    },
+    {
+      "id": "16c37f9b0b3b",
+      "name": "wiki-每日编译",
+      "prompt": "每天早上帮我把知识库里新放进来的资料整理成笔记。\n\n具体做这几件事：\n1. 打开 /data/Hermes-Agent-KnowledgeBase/wiki 这个文件夹，看看里面 raw 文件夹今天有没有新加进来或者改过的资料。\n2. 如果有新的，把每份资料的核心观点总结出来，找出里面提到的人、公司、工具、项目这些具体对象，各自写成或更新成一页笔记。\n3. 把这些笔记互相链接起来（相关的内容要能点过去），方便以后顺着找。\n4. 最后更新两样东西：目录页 index.md（让人一眼看到有哪些笔记）和工作日志 log.md（记上今天整理了哪些资料）。\n5. 每页笔记开头都要写清楚：标题、创建日期、更新日期、来源链接、可信度。每页至少要链接到另外两页。事实类的内容要标明是什么时候核实过的。\n\n如果今天没有新资料，就什么都不用做，简单说一句\"今天没有新资料\"就行。",
+      "skills": [
+        "llm-wiki"
+      ],
+      "skill": "llm-wiki",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * *",
+        "display": "0 7 * * *"
+      },
+      "schedule_display": "0 7 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 15
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-10T16:37:39.648011+08:00",
+      "next_run_at": "2026-12-25T07:00:00+08:00",
+      "last_run_at": "2026-12-24T07:01:20.161968+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "thread_id": null,
+        "user_id": "8253910147",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": "/data/Hermes-Agent-KnowledgeBase",
+      "last_dispatch": {
+        "scheduled_at": "2026-12-24T07:00:00+08:00",
+        "dispatched_at": "2026-12-24T07:00:26.929778+08:00",
+        "lateness_seconds": 26.9,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "last_run_silent": false,
+      "canonical_completions": [
+        "964f8f12db69403bbea75a7b0b667a4c"
+      ]
+    },
+    {
+      "id": "9387e3f25dc8",
+      "name": "wiki-每周Lint审计",
+      "prompt": "对 /data/Hermes-Agent-KnowledgeBase/wiki 执行 llm-wiki 规范里的 lint 健康度审计：孤立页面(无入链)、断链、缺失或不合规 frontmatter、tag 不在 taxonomy 内、过期未复核内容、应建未建的交叉引用、单源却标高置信度的页。输出审计报告到 /data/Hermes-Agent-KnowledgeBase/wiki/_lint/audit-YYYY-MM-DD.md，并把要点摘要回传给我。",
+      "skills": [
+        "llm-wiki"
+      ],
+      "skill": "llm-wiki",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "10 9 * * 1",
+        "display": "10 9 * * 1"
+      },
+      "schedule_display": "10 9 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 2
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-10T16:37:56.819237+08:00",
+      "next_run_at": "2026-12-28T09:10:00+08:00",
+      "last_run_at": "2026-12-21T09:06:12.113530+08:00",
+      "last_status": "error",
+      "last_error": "interrupted",
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-12-21T09:06:12.113530+08:00",
+        "detail": "interrupted"
+      },
+      "failure_streak": 2,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "thread_id": null,
+        "user_id": "8253910147",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": "/data/Hermes-Agent-KnowledgeBase",
+      "last_dispatch": {
+        "scheduled_at": "2026-12-21T09:00:00+08:00",
+        "dispatched_at": "2026-12-21T09:00:34.997171+08:00",
+        "lateness_seconds": 35.0,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "last_run_silent": false,
+      "canonical_completions": [
+        "24cb873505fa4255acc1a6218f2e45f5"
+      ]
+    },
+    {
+      "id": "5a68e9518289",
+      "name": "wiki-每周自我进化",
+      "prompt": "对 /data/Hermes-Agent-KnowledgeBase/wiki 做综合分析页生成与实体 Topic 维护：把本周 index/log 里反复出现的高频查询主题和实体，升级成独立的 wiki 页面(comparisons/ 或 concepts/)，补齐交叉引用，更新 index.md 分区和 log.md。遵循 SCHEMA.md 的页面阈值：内容在 2 个以上来源出现或为核心实体才建页。",
+      "skills": [
+        "llm-wiki"
+      ],
+      "skill": "llm-wiki",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 9 * * 1",
+        "display": "30 9 * * 1"
+      },
+      "schedule_display": "30 9 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 2
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-10T16:37:59.308173+08:00",
+      "next_run_at": "2026-12-28T09:30:00+08:00",
+      "last_run_at": "2026-12-21T09:48:35.386747+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-12-14T09:33:33.189664+08:00",
+        "detail": "RuntimeError: HTTP 429: Provider returned error"
+      },
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "thread_id": null,
+        "user_id": "8253910147",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": "/data/Hermes-Agent-KnowledgeBase",
+      "last_dispatch": {
+        "scheduled_at": "2026-12-21T09:30:00+08:00",
+        "dispatched_at": "2026-12-21T09:30:11.991524+08:00",
+        "lateness_seconds": 12.0,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "last_run_silent": false,
+      "canonical_completions": [
+        "66ea27f1a6724026a6f6d26bb04e3b2b"
+      ]
+    },
+    {
+      "id": "88c5ae4b340b",
+      "name": "wiki-每周归档",
+      "prompt": "检查 /data/Hermes-Agent-KnowledgeBase/wiki/raw 中超过 30 天未修改的素材：先用 grep 确认每个素材的观点已被某个 wiki 页面覆盖（页面 sources 或溯源标记 ^[raw/...] 引用过它），确认后才用 mv 移入 /data/Hermes-Agent-KnowledgeBase/wiki/_archive/；未被覆盖的不要动，列出来告诉我。归档后在 log.md 追加 archive 记录。",
+      "skills": [
+        "llm-wiki"
+      ],
+      "skill": "llm-wiki",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 2 * * 0",
+        "display": "0 2 * * 0"
+      },
+      "schedule_display": "0 2 * * 0",
+      "repeat": {
+        "times": null,
+        "completed": 2
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-10T16:38:16.547797+08:00",
+      "next_run_at": "2026-12-27T02:00:00+08:00",
+      "last_run_at": "2026-12-20T02:02:34.502494+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "thread_id": null,
+        "user_id": "8253910147",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": "/data/Hermes-Agent-KnowledgeBase",
+      "last_dispatch": {
+        "scheduled_at": "2026-12-20T02:00:00+08:00",
+        "dispatched_at": "2026-12-20T02:00:33.890219+08:00",
+        "lateness_seconds": 33.9,
+        "kind": "on_time"
+      },
+      "fire_claim": null
+    },
+    {
+      "id": "e6d5246498ae",
+      "name": "wiki-每周备份同步",
+      "prompt": "每周日半夜帮我把知识库备份到 GitHub，防止电脑出事把资料弄丢。\n\n具体做这几件事：\n1. 把 /data/Hermes-Agent-KnowledgeBase/wiki 这个文件夹里的最新内容，完整复制到仓库 /root/Hermes-Agent-Memory 里的 hermes-vps/knowledge-base/wiki 目录（以知识库为准，仓库那份要跟它一模一样）。\n2. 提交这次改动，提交说明写清楚是哪天的备份。\n3. 推送到 GitHub 上。\n4. 推送之前一定要先检查一遍：有没有不小心把密码、密钥、令牌这类敏感信息带上去。如果有，先别推，马上用中文告诉我具体是什么、在哪个文件里。\n\n如果知识库这一周没有任何变化，就不用提交，简单说一句\"本周无变化\"。\n如果推送失败，用中文把失败原因告诉我。",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 2 * * 0",
+        "display": "30 2 * * 0"
+      },
+      "schedule_display": "30 2 * * 0",
+      "repeat": {
+        "times": null,
+        "completed": 4
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-10T16:38:31.857412+08:00",
+      "next_run_at": "2026-12-27T02:30:00+08:00",
+      "last_run_at": "2026-12-20T02:34:05.726482+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "thread_id": null,
+        "user_id": "8253910147",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": "/root/Hermes-Agent-Memory",
+      "failure_deliver": "telegram",
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-20T02:30:00+08:00",
+        "dispatched_at": "2026-12-20T02:30:33.887517+08:00",
+        "lateness_seconds": 33.9,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "9ce3b156c6df",
+      "name": "agent-team-看板巡检",
+      "prompt": "每天早上帮我检查一下任务看板，看看有没有事情卡住了需要处理。\n\n具体做这几件事：\n1. 列出所有还没做完的任务（用 hermes kanban list 看）。\n2. 按\"谁更急\"排个序：会出事故的、你正等着要的排最前面；日常的排中间；能往后拖的（比如整理文档、优化）排最后。\n3. 遇到卡住的任务（状态是 blocked 的），判断一下是不是因为模型额度用完、或者跑太久超时导致的。如果是这两种原因，先别急着重新跑（重新跑也是白烧额度），把它记下来告诉我就行。 另外，观复那种要大量搜索核验的任务，创建时要给 30 分钟上限（原来 20 分钟经常不够用）。如果是别的原因、而且重新跑确实有意义，才提示我可以重开。\n4. 看看有没有任务一直显示\"正在跑\"但其实早就不动了（可能程序挂了），有的话报给我。\n5. 如果发现模型额度紧张（比如频繁被限流），今天只跑最急的那几个任务，不急的先放着，等额度宽松了再说。宁可慢一点，也别把额度烧光。\n\n最后用一两句话总结给我：今天该派几个任务、有几个卡住了、额度够不够用、有没有需要我拍板的事。",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * *",
+        "display": "0 9 * * *"
+      },
+      "schedule_display": "0 9 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 15
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-11T08:04:06.731376+08:00",
+      "next_run_at": "2026-12-25T09:00:00+08:00",
+      "last_run_at": "2026-12-24T09:07:06.674994+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-12-21T09:06:12.349320+08:00",
+        "detail": "interrupted"
+      },
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-24T09:00:00+08:00",
+        "dispatched_at": "2026-12-24T09:00:26.940969+08:00",
+        "lateness_seconds": 26.9,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "last_run_silent": false,
+      "canonical_completions": [
+        "7d6a998164f24505a5987eb5335a5379"
+      ]
+    },
+    {
+      "id": "1722e4088637",
+      "name": "hermes-版本检查(每月1号)",
+      "prompt": "每月1号帮我看一次 Hermes Agent 有没有出新版本。只检查，绝对不要自己升级。\n\n做法：\n1. 运行 hermes update --check（前面加 timeout 300，防止拉取太慢卡住）。\n2. 如果发现有新版本，用中文告诉我三件事：现在是什么版本、最新是什么版本、落后多少个提交。再给一句建议：版本跨度小就随时可升；跨度大（比如跨大版本）就先看有没有破坏性变更再决定。\n3. 如果已经是最新的，回 [SILENT]，不要发消息打扰我。\n\n绝对不要执行 hermes update 本体，也不要改任何配置。只做检查和报告。",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "10 10 1 * *",
+        "display": "10 10 1 * *"
+      },
+      "schedule_display": "10 10 1 * *",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-20T20:29:24.287785+08:00",
+      "next_run_at": "2027-01-01T10:10:00+08:00",
+      "last_run_at": "2026-12-20T20:31:51.376077+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "jitter_seconds": 300,
+      "fire_claim": null,
+      "last_run_silent": true,
+      "canonical_completions": [
+        "585aec6427a64333af64b48588051454"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-24T13:05:49.399946+08:00"
 }

@@ -1,0 +1,15 @@
+{
+  "id": "6266c446",
+  "subsystem": "memory",
+  "action": "replace",
+  "summary": "background review consolidation (replace on memory): - replace entry matching '智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shouzhangben）' -> whole entry becomes: 智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shou",
+  "origin": "background_review",
+  "created_at": 1793896223.3370762,
+  "payload": {
+    "action": "replace",
+    "target": "memory",
+    "content": "智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shouzhangben）：账本 /root/.hermes/mistake-ledger/LEDGER.md + tally.py（唯一事实源重算累计列，写流水后必读回对账）。失误 -5、做对 +2、基准 100，同族复犯额外 -5。内置周期自审循环：每周六 09:00 cron job b6d74b841745 自动做 tally 对账+失误模式分析+skill 健康精简+趋势提建议，审计结果回写账本并发周报。双模型复核（skill=dual-model-review，judge.py 在 /root/.hermes/dual-review/）：主模型执行、sensenova 裁判（sensenova-6.8-flash-lite，key 在 /root/.hermes/.env 的 SENSENOVA_API_KEY），成品交付前必跑；judge.py 已内置 5 维 rubric（ACC/TRACE/COMP/EVQ/EFF）+ 评终态不评路径 + 小样本起步（均源自 Anthropic 官方 multi-agent research 文章）。配套 skill=multiagent-guardrails：多智能体四类失败模式对策（趋同/串通/认知/目标冲突），派子代理/蜂群前过。全量备份 v2 已收口：实体 /data 中文目录 backup-20261105（12G，rsync 8 块，逐块 SHA256 全绿，裁判 8/8 PASS），仓库 719d995 已推。",
+    "old_text": "智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shouzhangben）",
+    "matched_entry": "智妍手账本长效机制（哥哥 2026-11-05 立，skill=zhiyan-shouzhangben）：账本 /root/.hermes/mistake-ledger/LEDGER.md + tally.py（唯一事实源重算累计列）。失误 -5、做对 +2、基准 100，同族复犯额外 -5。内置周期自审循环：每周六 09:00 cron job b6d74b841745 自动做 tally 对账+失误模式分析+skill 健康精简+趋势提建议，审计结果回写账本。双模型复核（skill=dual-model-review, judge.py）：主模型执行、sensenova 裁判复核，成品交付前必跑。"
+  }
+}

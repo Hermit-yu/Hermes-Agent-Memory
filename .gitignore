@@ -56,3 +56,5 @@ hermes-evolution/governance/sansheng-liubu/review-log/*.json
 # Python 缓存
 __pycache__/
 *.pyc
+# 嵌套 git 仓（plugins 第三方安装）：gitlink 换机会断，按 MANIFEST 登记 re-clone
+/hermes-vps/plugins/superpowers/

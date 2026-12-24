@@ -1,0 +1,34 @@
+{
+  "id": "09fde963",
+  "subsystem": "memory",
+  "action": "batch",
+  "summary": "background review consolidation (batch on memory): - patch span '139隧道服务端当前=sing-box hyst2版: systemd=sing-box-hyst2.service(active+自启), 配置/etc/sing-box/hyst2.json(in-band DNS cf1/cf2+domain_resolver+l",
+  "origin": "background_review",
+  "created_at": 1798039627.4342687,
+  "payload": {
+    "action": "batch",
+    "target": "memory",
+    "operations": [
+      {
+        "action": "patch",
+        "content": "139隧道服务端=sing-box hyst2版: systemd=sing-box-hyst2.service(active+自启), 配置/etc/sing-box/hyst2.json(in-band DNS cf1/cf2+domain_resolver+log warning, 密码外置)。坑: hyst2 inbound 只认 up_mbps/down_mbps, 写 up_gbps/down_gbps 会 FATAL 拒绝启动(已修, 备份hyst2.json.bak-upgbps-20261108)。独立版Hysteria2 v2.12.3保留备用: /usr/local/bin/hysteria + /etc/hysteria/config.yaml(quic 25/64MB+bandwidth1gbps+bbr aggressive) + hysteria-server.service(已disable), 证书/etc/hysteria/certs/(cron每日08:50从acme.sh同步)。45客户端=sing-box h2 127.0.0.1:7890 /tmp/sb-h2-client-45.json(非systemd, setsid)。基线CF中位~156ms。切换: stop sing-box-hyst2 && start hysteria-server。",
+        "old_text": "139隧道服务端当前=sing-box hyst2版: systemd=sing-box-hyst2.service(active+自启), 配置/etc/sing-box/hyst2.json(in-band DNS cf1/cf2+domain_resolver+log warning, 密码外置)。坑: sing-box hyst2 inbound 只认 up_mbps/down_mbps, 写 up_gbps/down_gbps 会 FATAL \"unknown field\" 拒绝启动(2026-11-08曾误写导致restart连续失败, 已删该两字段, 备份hyst2.json.bak-upgbps-20261108)。独立版Hysteria2 v2.12.3保留备用: /usr/local/bin/hysteria + /etc/hysteria/config.yaml(quic窗口25/64MB+bandwidth1gbps+bbrProfile aggressive, YAML语法可写gbps) + hysteria-server.service(已disable), 证书在/etc/hysteria/certs/(cron每日08:50 h2-cert-sync.sh从acme.sh同步)。45客户端=sing-box h2 127.0.0.1:7890 /tmp/sb-h2-client-45.json(非systemd, setsid拉起)。基线: 经隧道CF中位~156ms。切换: 停sing-box启独立版=systemctl stop sing-box-hyst2 && systemctl start hysteria-server; 反向同理。",
+        "matched_entry": "139隧道服务端当前=sing-box hyst2版: systemd=sing-box-hyst2.service(active+自启), 配置/etc/sing-box/hyst2.json(in-band DNS cf1/cf2+domain_resolver+log warning, 密码外置)。坑: sing-box hyst2 inbound 只认 up_mbps/down_mbps, 写 up_gbps/down_gbps 会 FATAL \"unknown field\" 拒绝启动(2026-11-08曾误写导致restart连续失败, 已删该两字段, 备份hyst2.json.bak-upgbps-20261108)。独立版Hysteria2 v2.12.3保留备用: /usr/local/bin/hysteria + /etc/hysteria/config.yaml(quic窗口25/64MB+bandwidth1gbps+bbrProfile aggressive, YAML语法可写gbps) + hysteria-server.service(已disable), 证书在/etc/hysteria/certs/(cron每日08:50 h2-cert-sync.sh从acme.sh同步)。45客户端=sing-box h2 127.0.0.1:7890 /tmp/sb-h2-client-45.json(非systemd, setsid拉起)。基线: 经隧道CF中位~156ms。切换: 停sing-box启独立版=systemctl stop sing-box-hyst2 && systemctl start hysteria-server; 反向同理。"
+      },
+      {
+        "action": "patch",
+        "content": "38(taoque)证书两套管理方: ①acme.sh(/root/.acme.sh)管 komari/pass/www→/home/web/certs/*_cert.pem(cron每日11:20); ②docker certbot(sub-taoque-cert-renew.timer)管 sub/subs→/home/web/certs/live/。宿主certbot已清除(10月迁移僵尸遗留, 备份letsencrypt-host-legacy-20261110.tgz)。坑: certbot conf的[webroot_map]逐域名行优先级高于顶层webroot_path; nginx容器acme路由root=/var/www/letsencrypt实际挂宿主机/home/web/letsencrypt。",
+        "old_text": "38(taoque)证书三套管理方(2026-11-10理清): ①acme.sh(/root/.acme.sh)管 komari/pass/www→deploy到/home/web/certs/*_cert.pem(cron每日11:20); ②docker certbot(sub-taoque-cert-renew.timer)管 sub/subs→/home/web/certs/live/; ③宿主certbot(/etc/letsencrypt)=10月迁移前僵尸遗留(无vhost引用), 已清除: timer已mask, /etc/cron.d/certbot已删, 目录删除, 备份/root/backup/letsencrypt-host-legacy-20261110.tgz。坑: certbot conf的[webroot_map]逐域名行优先级高于顶层webroot_path(只改顶层不生效); nginx容器acme路由root=/var/www/letsencrypt实际挂的是宿主机/home/web/letsencrypt。线上6域名证书全健康(sub/subs 51-68天, komari/pass/www Dec31)。",
+        "matched_entry": "38(taoque)证书三套管理方(2026-11-10理清): ①acme.sh(/root/.acme.sh)管 komari/pass/www→deploy到/home/web/certs/*_cert.pem(cron每日11:20); ②docker certbot(sub-taoque-cert-renew.timer)管 sub/subs→/home/web/certs/live/; ③宿主certbot(/etc/letsencrypt)=10月迁移前僵尸遗留(无vhost引用), 已清除: timer已mask, /etc/cron.d/certbot已删, 目录删除, 备份/root/backup/letsencrypt-host-legacy-20261110.tgz。坑: certbot conf的[webroot_map]逐域名行优先级高于顶层webroot_path(只改顶层不生效); nginx容器acme路由root=/var/www/letsencrypt实际挂的是宿主机/home/web/letsencrypt。线上6域名证书全健康(sub/subs 51-68天, komari/pass/www Dec31)。"
+      },
+      {
+        "action": "add",
+        "content": "记忆 provider（2026-12-22 变更）：honcho 已整体拆除（容器/卷/镜像/插件/CLI/仓库文件全清；依据=同步率 3.4%、deriver 提炼 580 次全失败、API 零业务调用；唯一有价值内容「观复三道硬门」已并入 wiki）。现 memory.provider=default（核心内置文件记忆）。核心 provider 合法值仅 \"\"/default/builtin/built-in/none，写 `local` 会被当外部插件名去 plugins/memory/ 找并解析失败。plugin-catalog 原生有 hindsight（v2.0.0/需>=0.21.4；local embedded 可用，cloud/local external 会把每轮对话+工具名+参数外发，禁用）。"
+      },
+      {
+        "action": "add",
+        "content": "Kanban 两个硬坑（2026-12-22 实测）：①kanban.dispatch_interval_seconds 改完必须重启 gateway 才生效（watcher 启动时只解析一次），且 `hermes gateway restart --yes` 不强杀 live session、只无限等 idle，实际靠 `systemctl --user restart hermes-gateway.service`；②managed worker 在本机不可用（session_managed_worker.py 的 HELLO_SECONDS=60 硬编码，profile 加载超 60s，7 次 run 全 hello_timeout/failed），长任务改用 cron 直跑+执行完建卡立即 complete 的审计模式。观复战役已按此改造（content_rounds.sh 支持 ROUNDS=1，脚本内 flock 防重入）。"
+      }
+    ]
+  }
+}
