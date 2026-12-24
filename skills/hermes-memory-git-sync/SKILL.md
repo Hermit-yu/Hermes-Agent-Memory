@@ -222,6 +222,17 @@ verify 证的是仓侧自洽，restore 侧每一步都要有对应动作；缺�
 - **`set -e` + 空 glob 会无声中止脚本**：`X=$(ls -1t dir/pattern* 2>/dev/null | head -1)` 在无匹配时 `ls` 返回非 0，pipefail 传染到赋值，脚本就地退出、日志停在上一步、exit code 可能仍是 0——看起来像"同步跑完了"，其实后面全没执行。写法：赋值行加 `|| true`，并在脚本头部加 `trap 'rc=$?; log "ERROR 第 $LINENO 行失败 rc=$rc"; exit $rc' ERR`，让任何一步失败都留痕。
 - **布局变更要一次传播到全部下游，漏一个就留一条假警报**：仓库搬/归档/改名/加密化一个文件，会同时影响至少 6 处——`hermes-memory-sync.sh`（glob 与排除项）、`sync-verify.py`（比对清单）、`symmetry/verify.py`（ENTRIES）、`restore.sh`（拷贝/解密步）、`recovery-check.py`（路径存在性断言）、文档（`SYNC-MANIFEST`/`REPOSITORY-MAP`/`README` 里的数字与路径）。改完立刻按「五路验收」全跑一遍，**把 GAP 先当"校验器过期"怀疑，再当"内容漂移"处理**：布局刚变时 GAP 几乎都是校验器还在找旧路径。
 - **sn-*/.env 软链纪律**：活侧 36 个 `sn-*/.env` 应全部是指向 `sn-env/.env` 的绝对路径软链；发现某个变成实体（885B 含真 key）要恢复成软链，而不是只“挡出 git”——挡出后仓里那条 32B 软链文本会与活侧失配，R→L 报孤儿。
+- **cron 运行时心跳不算内容**：`cron/ticker_heartbeat`、`cron/ticker_last_success` 每次调度都变，当 MIRROR 比对会天天报差异。加进 sync-verify/verify 的忽略清单并从仓库删掉残留——cron 目录里真正要镜像的只有 `jobs.json`。
+
+## 自述文件（README / INDEX / MAP）审计
+
+被问"自述/README 要不要改"时**默认要改**：它们最容易停在旧快照，而且没人跑 lint 就发现不了。
+
+- **实测数字必须重测再写**：文件数与体积（`git ls-files | wc -l`、`du -sh --exclude=.git`）、skills 规模、会话条数、目录清单。写死的旧值（"638 文件盘点""51MB/1676 文件""12k messages/84 sessions"）等于给下一个人错误事实。
+- **定性陈述比数字更容易腐坏**：顶层 `MEMORY.md`/`USER.md` 已降级为存根、`services/` 已是加密恢复材料、`SOUL.core.md` 已归档——布局一变就要跟着改，否则读者按旧描述去找权威源。
+- **补"先看哪里 + 自检命令"两节**：导航指向 MAP / RUNBOOK / SYNC-MANIFEST，命令给 `sync --check` / `sync-verify` / `recovery-check` 三条，读者不必先读完整 skill。
+- **让 lint 兜住死链**：把 README / INDEX / MAP / SYNC-MANIFEST / RUNBOOK 加进 `agent-text-lint` manifest 的 `repo-doc` 资产；解析器要跳过表格碎片（`(memories/`、`=SOUL.md`）并允许纯文件名全仓唯一匹配，否则一次刷出几十条假 WARN 掩盖真问题。
+- 改完对文档里每个路径逐条 `test -e` 验一遍——手册链接不通，换机就断在第一步。
 
 ## 失败处理
 

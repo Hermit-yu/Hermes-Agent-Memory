@@ -12,11 +12,39 @@ metadata:
 
 # Hindsight 记忆系统运维
 
+## 铁律：只收「重要且有实际作用」的内容（入库前必须过质量门）
+
+**每条候选内容必须先过 `/root/.hermes/scripts/hindsight/gate.py` 的质量门（G1–G6），`ACCEPT` 才允许 retain，`REJECT` 连同理由写入 `/root/.hermes/hindsight/rejects.jsonl` 日志，禁止直接入库。**
+
+| 规则 | 要求 |
+|---|---|
+| G1 | 有出处（source 在白名单 + ref 非空） |
+| G2 | 够具体（≥60 字；或含命令/路径 ≥30 字） |
+| G3 | 非临时状态（排除「刚刚/今天/进度/稍后」类） |
+| G4 | 非纯数据（数字占比 <35%） |
+| G5 | 不含密钥（sk-/ghp_/PRIVATE KEY/password=） |
+| G6 | 有实际作用（含命令、路径、规则词、坑/教训/步骤/为什么） |
+
+来源白名单：`memory / user / ledger / skill / wiki-query / doc-verified`。自测必须 `gate.py --selftest` 9/9 通过（每条规则都能在坏样本上开火）。
+
+**LLM-Wiki 侧同一条铁律由它自己的每周 Lint 强制**（`wiki-每周Lint审计` cron）：缺 frontmatter、无来源、单源却标高置信度的页会被审计出来。
+
+## 自动链路（每日 03:30，绿静默红播报）
+
+```bash
+bash /root/.hermes/scripts/hindsight-daily.sh   # = ingest.py 全量增量 + health.py
+```
+
+- `ingest.py`：读 MEMORY/USER 条目、LEDGER 行、wiki queries → 过 gate → 增量 retain（4 条批量自适应降级）→ dedupe --near → verify。
+- `health.py`：API 可达 + 节点数 ≥300 + verify 100% + 增量 ≤48h；非 0 退出码 = 异常，cron 才播报。
+- cron `517993b8f0ab`（每日 03:30，no_agent）：stdout 空 = 静默，异常才发消息。
+
 ## When to Use
 
-- 向 Hindsight 灌入或补灌任何记忆内容
+- 向 Hindsight 灌入或补灌任何记忆内容（先 `ingest.py --dry-run` 看会进什么/拒什么）
 - 排查 Hindsight 召回不准、返回 0 条、retain 报错
-- 检查记忆库与事实源是否对齐
+- 检查记忆库与事实源是否对齐（`health.py`）
+- 回答「以前怎么配的/为什么这么定」之前 → **召回入口**（见下）
 
 部署在 `/data/hindsight`（docker compose：`hindsight-app` + `hindsight-db`），bank = `zhiyan-mem`，API `http://localhost:8888/v1/default`。
 
@@ -38,9 +66,23 @@ python3 verify_hindsight.py                  # 对齐验证，必须 100% 命中
 - **单条内容 ≤ 250 字**：超长先按句号/分号拆分，否则 400 `inference request is invalid`。
 - **retain 是提炼改写**：`memory_units.text` 不等于原文，所以「原文精确匹配」判断是否入库会误报全缺失。核对只能用语义召回。
 
-## recall 正确参数
+## 召回入口（代理要查历史记忆就用这个）
 
-`limit` 参数**不存在**（被静默忽略，返回全部）。正确用法：
+```bash
+python3 /root/.hermes/scripts/hindsight/recall.py "关键词" --limit 5
+python3 /root/.hermes/scripts/hindsight/recall.py --self-test   # 链路自检
+```
+
+**什么时候调用**：用户问「以前怎么配的 / 为什么这么定 / 上次怎么解决的」，或要改一个以前动过的系统（防火墙、隧道、证书、cron 网格）之前，先召回一次再动手。
+
+- 服务端**不认 `limit`**（静默忽略），用 `max_tokens: 1500` 控返回量；`limit` 只做客户端截断。
+- **相关度看 `scores.semantic`，不是 `scores.final`**：`final` 被关键词加成后全部 ≥1.0，没有区分度；实测相关 0.52–0.71、无关 0.385，所以脚本用 `semantic ≥ 0.45` 过滤、按 semantic 排序。低于阈值的直接返回「库里没有相关条目」。
+- `rerank: true` 在当前 rrf 配置下会导致返回 0 条，别开。
+- 召回失败时兜底：`session_search` + 记忆文件 + wiki `queries/`。
+
+## recall 原始接口参数
+
+正确用法：
 
 ```bash
 curl -s -X POST "$API/banks/zhiyan-mem/memories/recall" \
@@ -68,6 +110,10 @@ curl -s -X POST "$API/banks/zhiyan-mem/memories/recall" \
 
 | 脚本 | 用途 |
 |---|---|
+| `~/.hermes/scripts/hindsight/gate.py` | 质量门（G1–G6，`--selftest` 9/9） |
+| `~/.hermes/scripts/hindsight/ingest.py` | 增量入库（`--dry-run` 预演） |
+| `~/.hermes/scripts/hindsight/health.py` | 健康门（API+节点+verify+增量时效） |
+| `~/.hermes/scripts/hindsight/recall.py` | 召回入口（semantic ≥0.45） |
 | `ingest_batch.py [start] [end]` | 批量入库，自适应降级 |
 | `retry_missing.py` | 补灌缺失，单条重试 |
 | `dedupe_hindsight.py [--apply] [--near]` | 去重 |

@@ -91,6 +91,20 @@ if [ -d "$LIVE/scripts" ]; then
       cp -f "$f" "$REPO/scripts/$b.tmp.$$" && mv -f "$REPO/scripts/$b.tmp.$$" "$REPO/scripts/$b"
     fi
   done
+  # hindsight 四件套（gate/ingest/health/recall）在子目录里，必须单独镜像，否则仓库漏掉
+  if [ -d "$LIVE/scripts/hindsight" ]; then
+    mkdir -p "$REPO/scripts/hindsight"
+    for f in "$LIVE/scripts/hindsight"/*.py; do
+      [ -e "$f" ] || continue
+      b=$(basename "$f")
+      if [ "$MODE" = check ]; then
+        cmp -s "$f" "$REPO/scripts/hindsight/$b" || { CHANGES="$CHANGES
+  scripts/hindsight/$b"; log "DIFF scripts/hindsight/$b"; }
+      else
+        cp -f "$f" "$REPO/scripts/hindsight/$b.tmp.$$" && mv -f "$REPO/scripts/hindsight/$b.tmp.$$" "$REPO/scripts/hindsight/$b"
+      fi
+    done
+  fi
   log "SYNC scripts 完成"
 fi
 
