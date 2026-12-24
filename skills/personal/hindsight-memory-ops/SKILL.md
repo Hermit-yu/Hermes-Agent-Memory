@@ -156,7 +156,9 @@ docker exec -i hindsight-db pg_restore -U hindsight_user -d hindsight_db --clean
 
 ## 常见故障
 
+- **批量降级会丢条目**：外层 `for i in range(0, n, 4)` 切片 + 内层 `for bs in (4,2,1)` 降级时，4 条失败降到 1 条只入库 1 条，**剩下 3 条被外层下一轮直接跳过**（实测 115 条只进了 51）。必须用指针 `while i < len(accepted)` + `i += len(part)`，失败跳过也要 `i += 1` 防死循环。
 - **retain 500**：批量太大或单条太长，降级到 1 条并缩短内容。
 - **recall 返回 0 条**：`max_tokens` 太小，或开了 `rerank: true`。
-- **recall 排序乱**：embedding 模型是英文的，换 bge-small-zh。
+- **recall 排序乱/什么都相关**：相关度看 `scores.semantic`（`final` 被关键词加成后全 ≥1.0，没区分度）；embedding 必须是 bge-small-zh。
+- **recall 一次返回上百条**：服务端不认 `limit`，只能客户端截断。
 - **容器 OOM**：模型加载占约 700MB，机器需 ≥2GB 空闲。

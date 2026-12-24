@@ -134,8 +134,9 @@ def main():
         return 0
 
     ok = 0
-    for i in range(0, len(accepted), 4):
-        chunk = accepted[i:i + 4]
+    i = 0
+    while i < len(accepted):
+        chunk = accepted[i:]
         for bs in (4, 2, 1):
             part = chunk[:bs]
             try:
@@ -143,12 +144,14 @@ def main():
                 ok += len(part)
                 for it in part:
                     state["ingested"][h(it["text"])] = it["ref"]
-                print(f"  入库 {len(part)} 条（{part[0]['ref']}…）")
-                chunk = chunk[bs:]
+                print(f"  入库 {len(part)} 条（{part[0]['ref']}…）", flush=True)
+                i += len(part)          # 指针前进：批量降级也不会丢条目
                 break
             except Exception as e:
-                print(f"  {bs} 条失败 {type(e).__name__}: {str(e)[:60]}，降级重试")
+                print(f"  {bs} 条失败 {type(e).__name__}: {str(e)[:60]}，降级重试", flush=True)
                 time.sleep(5)
+        else:
+            i += 1                        # bs=1 也失败：跳过这条继续，绝不死循环
         time.sleep(3)
 
     state["last_run"] = time.strftime("%Y-%m-%dT%H:%M:%S")
