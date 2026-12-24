@@ -33,6 +33,15 @@ ACTIONABLE = re.compile(
     r"IP|端口|域名|路径|版本|配置|证书|服务|目录|已拆|已停|已删|已迁移|已下线|现状|默认|禁用|启用)", re.I)
 DATAISH = re.compile(r"^[\d\s.,:%|/-]+$")
 
+# G7：已下线项目/服务的「运维细节」不该进长期库（云瞳面板 2026-10-23 全拆、橘猫面板 2026-11-24 全拆、167 已停服）
+# 但墓碑记录（全拆/已过期/仅遗留 DNS）和跨项目教训（AGPL 只蒸馏思想、ANSI/OSC 三坑）必须放行
+DEAD_PROJ = re.compile(r"(云瞳|yuntong|橘猫|orangecat|KPanel|PanelLite|\b167\b)")
+OP_MARK = re.compile(r"(拓扑|伺服|构建链|改源码即时生效|无构建链|UI[ \t]*对齐|图标|浏览器实测|交付自验|演示站|"
+                     r"逐页截图|布局切换|PTY 会话|徽章|面板为|img 为|42x42|34x34|重做|对齐 KPanel)")
+TOMB_MARK = re.compile(r"(全拆|已拆|拆除|无实物|仅遗留|尚未下线|另改|还需|仍需|另行修改|已过期|不续费|已 stop|restart=no|"
+                       r"只做思想级蒸馏|AGPL 不抄|坑及解法|准则|原则|蒸馏成|教训|复犯|指纹对齐|注释名不可靠|"
+                       r"无活跃|已移除|已删除|备份留|留存经验)")
+
 
 def judge(item: dict) -> tuple[str, str]:
     """返回 (ACCEPT|REJECT, 理由)。"""
@@ -62,6 +71,10 @@ def judge(item: dict) -> tuple[str, str]:
     if SECRET.search(text):
         return "REJECT", "G5 疑似凭据"
 
+    # G7：任何「已下线项目」的内容，除非是墓碑/跨项目教训，否则一律拒（运维细节、模块细节都算）
+    if DEAD_PROJ.search(text) and not TOMB_MARK.search(text):
+        return "REJECT", "G7 已下线项目的内容（云瞳/橘猫/KPanel/167 已停，细节不再有用）"
+
     if not has_action:
         return "REJECT", "G6 没有实际作用（无命令/路径/规则/坑/步骤）"
 
@@ -78,6 +91,14 @@ FIXTURES = [
     ({"text": "规则：改 cron 必须用 `crontab -l` 合并式，禁整表替换。", "source": "doc-verified", "ref": "AGENTS.md#L43"}, "ACCEPT"),
     ({"text": "规则：9-11 点定时任务按 10 分钟网格排（09:00 看板巡检、09:10 wiki-Lint、09:20 独立审计），改 cron 必须用 `crontab -l` 合并式。", "source": "memory", "ref": "MEMORY.md#cron-grid"}, "ACCEPT"),
     ({"text": "规则：改 cron 必须用 `crontab -l` 合并式，禁整表替换。", "source": "chat", "ref": "x"}, "G1"),
+    # —— 真实样本夹具（来自 hindsight 库实际内容，哥哥 2026-12-25 排查已下线项目时发现）——
+    ({"text": "云瞳面板伺服拓扑：yuntongd 用 http.FileServer 直接伺服 web/dist/，没有构建链，改源码即时生效。", "source": "memory", "ref": "MEMORY.md#6"}, "G7"),
+    ({"text": "2026-11-21 交付自验：superpowers 流程全面体检橘猫面板(ae0b3e1) 全部通过——build/vet/test/check.sh 全绿、3 个服务 active、6 个站点返回 200。", "source": "ledger", "ref": "LEDGER.md#60"}, "G7"),
+    ({"text": "橘猫面板对标 KPanel 整体重构阶段 0-3 完成交付自验，提交为 5811a68/7ddf773/08dc216，并产出完整重构计划 docs/REFACTOR-PLAN-KPANEL.md。", "source": "ledger", "ref": "LEDGER.md#62"}, "G7"),
+    ({"text": "KPanel 的 AGPL 独立重构架构为：单根 Go module + 宿主 root agent（Unix socket 白名单 dispatcher）+ 非特权 web panel + 单文件前端。", "source": "memory", "ref": "MEMORY.md#x"}, "G7"),
+    ({"text": "云瞳平台(2026-10-23 全拆)：本机与 139 均无实物。仅遗留：DNS yuntong.taoque.top 仍指 38.14.254.100（未下线，彻底关停需另改 DNS）；SSHD 99-hardening.conf 保留（全局安全项）。", "source": "memory", "ref": "MEMORY.md#4"}, "ACCEPT"),
+    ({"text": "准则：方法论/流程/架构类准则默认蒸馏成跨项目底层 skill；KPanel 只做思想级蒸馏，因 AGPL 不抄代码、字段名、JSON shape 或文档措辞。只有项目专属不变量才下沉到项目内，不要锁进单项目。", "source": "memory", "ref": "MEMORY.md#5"}, "ACCEPT"),
+    ({"text": "167 服务器已过期不续费，其上服务全部停用，不要再尝试登录或部署。", "source": "memory", "ref": "MEMORY.md#8"}, "ACCEPT"),
     ({"text": "规则：改 cron 必须用 `crontab -l` 合并式，禁整表替换。", "source": "memory", "ref": ""}, "G1"),
 ]
 

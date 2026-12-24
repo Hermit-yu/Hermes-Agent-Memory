@@ -24,8 +24,13 @@ metadata:
 | G4 | 非纯数据（数字占比 <35%） |
 | G5 | 不含密钥（sk-/ghp_/PRIVATE KEY/password=） |
 | G6 | 有实际作用（含命令、路径、规则词、坑/教训/步骤/为什么） |
+| G7 | 非已下线项目内容（云瞳/橘猫/KPanel/167 已停：除墓碑和跨项目教训外一律拒） |
 
-来源白名单：`memory / user / ledger / skill / wiki-query / doc-verified`。自测必须 `gate.py --selftest` 9/9 通过（每条规则都能在坏样本上开火）。
+**G7 判定**：`DEAD_PROJ`（云瞳|yuntong|橘猫|orangecat|KPanel|PanelLite|167）命中 且 无 `TOMB_MARK`（全拆/已过期/仅遗留/另改 DNS/只蒸馏/坑及解法/教训/复犯…）→ REJECT。墓碑和跨项目教训（如 ufw canary 教训、AGPL 只蒸馏思想、ANSI/OSC 三坑）必须放行。
+
+**存量清理**：已入库的旧死项目细节用 `prune_dead.py` 一次性清（`--dry-run` 先看清单，真删自动备份到 `prune-dead.jsonl`），2026-12-25 已清 99 条（云瞳 AI/面板拓扑、橘猫面板 46 条模块细节、KPanel 重构日志、167 面板 UI 等）。**注意**：库是派生存储，源头在 MEMORY.md；若源头仍有死项目条目，gate G7 会在下次 ingest 拦下，不会重进。
+
+来源白名单：`memory / user / ledger / skill / wiki-query / doc-verified`。自测必须 `gate.py --selftest` 17/17 通过（每条规则都能在坏样本上开火）。
 
 **LLM-Wiki 侧同一条铁律由它自己的每周 Lint 强制**（`wiki-每周Lint审计` cron）：缺 frontmatter、无来源、单源却标高置信度的页会被审计出来。
 
@@ -117,6 +122,7 @@ curl -s -X POST "$API/banks/zhiyan-mem/memories/recall" \
 | `~/.hermes/scripts/hindsight/ingest.py` | 增量入库（`--dry-run` 预演） |
 | `~/.hermes/scripts/hindsight/health.py` | 健康门（API+节点+verify+增量时效） |
 | `~/.hermes/scripts/hindsight/recall.py` | 召回入口（semantic ≥0.45） |
+| `~/.hermes/scripts/hindsight/prune_dead.py` | 已下线项目存量清理（G7，--dry-run 先看） |
 | `ingest_batch.py [start] [end]` | 批量入库，自适应降级 |
 | `retry_missing.py` | 补灌缺失，单条重试 |
 | `dedupe_hindsight.py [--apply] [--near]` | 去重 |
