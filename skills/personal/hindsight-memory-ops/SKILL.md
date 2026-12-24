@@ -20,7 +20,7 @@ metadata:
 |---|---|
 | G1 | 有出处（source 在白名单 + ref 非空） |
 | G2 | 够具体（≥60 字；或含命令/路径 ≥30 字） |
-| G3 | 非临时状态（排除「刚刚/今天/进度/稍后」类） |
+| G3 | 非临时状态（排除「刚刚/今天/进度/稍后」类；**常驻排程不算**——「每日 03:30」「周一 09:10」这类固定计划是长期规则，不能因含时间就判临时） |
 | G4 | 非纯数据（数字占比 <35%） |
 | G5 | 不含密钥（sk-/ghp_/PRIVATE KEY/password=） |
 | G6 | 有实际作用（含命令、路径、规则词、坑/教训/步骤/为什么） |
@@ -35,8 +35,11 @@ metadata:
 bash /root/.hermes/scripts/hindsight-daily.sh   # = ingest.py 全量增量 + health.py
 ```
 
-- `ingest.py`：读 MEMORY/USER 条目、LEDGER 行、wiki queries → 过 gate → 增量 retain（4 条批量自适应降级）→ dedupe --near → verify。
-- `health.py`：API 可达 + 节点数 ≥300 + verify 100% + 增量 ≤48h；非 0 退出码 = 异常，cron 才播报。
+- `ingest.py`：读 MEMORY/USER 条目、LEDGER 行、wiki queries → 过 gate → **逐条** retain（>250 字先拆块、429 退避 25s、其他 5s、3 次失败落 `pending.jsonl` 绝不静默丢）→ dedupe --near → verify。按整条哈希记账，超长才在入库时拆。
+- 状态文件只在**跑完那一刻**落盘：中途 kill 会丢掉本轮内存里的进度，重跑会重灌一遍已入库条目，靠 dedupe --near 清重影（可接受，别为此频繁中断）。
+- `health.py`：API 可达 + 节点数 ≥300 + verify 100% + 增量 ≤48h + `pending.jsonl` 为空；非 0 退出码 = 异常，cron 才播报。pending 非空必须算异常，否则失败留存会被「绿」掩盖。
+
+**汇报口径（12-25 哥哥立）**：报入库结果时不能只给单元数/文档数这类聚合数字，**必须同时给出可指认的实物**——过质量门的源条目（带 `source`/`ref`）和库里实际存下的 fact 文本。只有数字等于没有交付。
 - cron `517993b8f0ab`（每日 03:30，no_agent）：stdout 空 = 静默，异常才发消息。
 
 ## When to Use
@@ -62,7 +65,7 @@ python3 verify_hindsight.py                  # 对齐验证，必须 100% 命中
 
 ## 入库要点
 
-- **批量上限 4 条**：一次 retain 超过 4 条约 40% 概率 500。用 `ingest_batch.py`（自适应降级 4→2→1）或 `retry_missing.py`（单条 + 5 次重试 + 退避）。
+- **批量上限 4 条**：一次 retain 超过 4 条约 40% 概率 500。`ingest_batch.py`（自适应降级 4→2→1）/ `retry_missing.py`（单条重试）是**遗留脚本**；现行 `ingest.py` 已改为逐条 + 退避 + 拆分，别再改回批量。
 - **单条内容 ≤ 250 字**：超长先按句号/分号拆分，否则 400 `inference request is invalid`。
 - **retain 是提炼改写**：`memory_units.text` 不等于原文，所以「原文精确匹配」判断是否入库会误报全缺失。核对只能用语义召回。
 
@@ -157,7 +160,11 @@ docker exec -i hindsight-db pg_restore -U hindsight_user -d hindsight_db --clean
 ## 常见故障
 
 - **批量降级会丢条目**：外层 `for i in range(0, n, 4)` 切片 + 内层 `for bs in (4,2,1)` 降级时，4 条失败降到 1 条只入库 1 条，**剩下 3 条被外层下一轮直接跳过**（实测 115 条只进了 51）。必须用指针 `while i < len(accepted)` + `i += len(part)`，失败跳过也要 `i += 1` 防死循环。
-- **retain 500**：批量太大或单条太长，降级到 1 条并缩短内容。
+- **retain 400 `inference request is invalid`**：单条 >250 字。按句号类标点贪心拆成 ≤250 字的块再 retain（ingest.py 的 `split_long`），不要靠「缩短内容」硬凑。
+- **retain 429 `rpm exhausted`**：sensenova 的 RPM 配额耗尽。退避 25s 再试（12-25 从 60s 降），只退 5s 等于白等一轮仍会撞。
+- **retain 500**：多为瞬态，单条重试 3 次仍失败才落 pending 等下轮；不要用「批量太大」当解释——批量已改为逐条。
+- **失败条目绝不静默丢**：批量降级（4→2→1）时外层切片会让尾部条目被下一轮跳过；失败条目要落 `pending.jsonl` 并由 health.py 计入异常，否则「绿」是假的绿。
+- **`pkill -f` 匹配不到 ingest**：命令行是 `python3 /root/.../ingest.py`，`-f "python3 ingest.py"` 中间隔了路径会漏杀，要用 pid 显式 kill。
 - **recall 返回 0 条**：`max_tokens` 太小，或开了 `rerank: true`。
 - **recall 排序乱/什么都相关**：相关度看 `scores.semantic`（`final` 被关键词加成后全 ≥1.0，没区分度）；embedding 必须是 bge-small-zh。
 - **recall 一次返回上百条**：服务端不认 `limit`，只能客户端截断。

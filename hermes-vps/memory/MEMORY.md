@@ -63,3 +63,5 @@ hermes.taoque.top 控制台(11-11)：hermes-dashboard.service 绑 172.18.0.1:911
 记忆字符上限(12-24)：MEMORY.md 与 USER.md 均 25000 字符。落点：/root/.hermes/config.yaml 嵌套键 memory.memory_char_limit / memory.user_char_limit（必须 `hermes config set memory.memory_char_limit 25000`，写顶层键会生成重复条目需 unset 清）；代码默认值 hermes_cli/config_defaults.py 同步改。超限拒写/批量合并/原子写逻辑不变。
 §
 Hermes CLI 沙箱隔离坑(12-24 实测)：`HERMES_HOME=<临时目录> hermes chat -q` 起不来——网关按 profile 名复用（host gateway 已服务 default），报「gateway exited with status 0 before it could serve」；要隔离实验必须用 `hermes --profile <新profile> chat -q "..." --oneshot -Q --max-turns N`（新建 profile 立即被网关服务，无需重启）。新 profile 的 skills/ 是实物拷贝不是软链，可整目录替换为空/软链。另：`--oneshot`/`-Q` 单查询模式下远端 git push 被审批门拦下（本地 commit 正常），测「推送成功」类任务要另设判据。
+§
+hindsight 记忆系统（12-25 接入，skill=hindsight-memory-ops）：质量门 gate.py G1-G6（只收重要+有实际作用，REJECT 写 rejects.jsonl）；自动链路 hindsight-daily.sh cron 517993b8f0ab 每日 03:30 绿静默红播报；召回入口 recall.py（semantic≥0.45）。
