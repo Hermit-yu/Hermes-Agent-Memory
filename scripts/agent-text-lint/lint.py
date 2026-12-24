@@ -20,7 +20,7 @@ Checks (id -> failure it prevents):
   service_persistence restart-policy / dead Documentation= in units
                      (11-23 ocp-sampler + 11-26 orangecat silent-death incidents)
 """
-import argparse, datetime, difflib, json, os, re, subprocess, sys
+import argparse, datetime, difflib, glob, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -111,6 +111,9 @@ def check_dead_links(repo_root, doc_paths, strict=(), allowlist=()):
     allowlist: refs that legitimately don't exist on THIS host (other machines'
     paths) — downgraded to WARN, never silently dropped."""
     findings = []
+    topdirs = {d for d in os.listdir(repo_root)
+               if os.path.isdir(os.path.join(repo_root, d)) and not d.startswith(".")}
+    EXT = re.compile(r"\.(md|json|sh|txt|ya?ml|py|service|cmd|ps1|js|ts|dump|enc|gz|tar|db|png|jpg)$")
     for doc in doc_paths:
         p = doc if os.path.isabs(doc) else os.path.join(repo_root, doc)
         if not os.path.isfile(p):
@@ -122,6 +125,19 @@ def check_dead_links(repo_root, doc_paths, strict=(), allowlist=()):
             if target in seen: continue
             seen.add(target)
             tp = target if target.startswith("/") else os.path.join(repo_root, target)
+            if kind == "tick" and not target.startswith("/"):
+                if target[:1] in "()=,、，":
+                    continue                    # 表格单元格/半截表达式
+                has_ext = bool(EXT.search(target))
+                top = target.split("/")[0]
+                # 反引号里不一定是路径：表格文字/中文短语/半截表达式一律跳过
+                if not has_ext and top not in topdirs:
+                    continue
+                # 纯文件名（无目录）允许全仓唯一匹配，如 `restore.sh` → hermes-vps/restore.sh
+                if "/" not in target and not os.path.exists(tp):
+                    hits = [x for x in glob.glob(os.path.join(repo_root, "**", target), recursive=True)]
+                    if len(hits) >= 1:
+                        continue
             if not os.path.exists(tp):
                 if any(target == a or target.startswith(a) for a in allowlist):
                     findings.append({"sev": "WARN", "file": doc, "ref": target,

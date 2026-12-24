@@ -1,7 +1,15 @@
 # Hermes-Agent-Memory Repository Index / 仓库导航索引
 
-> This is the short operational map. The full 638-file inventory is archived at `archive/reports/REPOSITORY-ORGANIZATION-REPORT-2026-10-02.md`.
-> 这是日常使用的简版地图。638 个文件的完整盘点已归档到上述路径。
+> This is the short operational map. Repo size as of 2026-12-25: 5,373 tracked files / 311MB. The 2026-10-02 inventory is archived at `archive/reports/REPOSITORY-ORGANIZATION-REPORT-2026-10-02.md`.
+> 这是日常使用的简版地图。2026-12-25 实测：git 跟踪 5,373 个文件 / 311MB；2026-10-02 的历史盘点归档于上述路径。
+
+## 三条自检命令 / Three checks
+
+```bash
+bash scripts/hermes-memory-sync.sh --check   # 活侧 vs 仓库，应「无变化」
+python3 scripts/sync-verify.py               # 逐类比对，应「全一致 ✅」
+python3 scripts/recovery-check.py            # 换机就绪，exit 0 = 可换机
+```
 
 ## Authority / 权威来源
 
@@ -17,13 +25,15 @@
 ```text
 Hermes-Agent-Memory/
 ├── governance/       Active rules and protocols / 当前治理规则与协议
+├── hermes-evolution/ Self-learning engine HEF / 自学习引擎
+├── Workspace/        Working area (reference repos) / 操作工作区
 ├── hermes-vps/       Hermes identity and recovery / Hermes 人格与恢复镜像
 ├── memory-echoDB/    Long-term memory archive / 长期记忆归档
 ├── memory/           Daily and migration memory / 日志与迁移记忆
 ├── projects/         Active project sources / 活跃项目源文件
 ├── skills/           Reusable skill packages / 可复用 Skill 技能包
 ├── scripts/          Maintained sync utilities / 维护中的同步脚本
-├── services/         Service manifests / 服务部署清单
+├── services/         Encrypted recovery material: vault + state-snapshot / 加密恢复材料
 ├── ops/              Runbooks and checks / 运维手册与检查
 ├── deliveries/       Historical delivery snapshots / 历史交付快照
 ├── archive/          Non-active historical material / 非活跃历史材料

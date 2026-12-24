@@ -1,74 +1,172 @@
 {
-  "version": 1,
-  "repo_root": "/root/Hermes-Agent-Memory",
-  "live_side": {
-    "memories_dir": "/root/.hermes/memories",
-    "skills_dir": "/root/.hermes/skills",
-    "soul": "/root/.hermes/SOUL.md"
-  },
-  "d3": {
-    "scan_git_tracked": true,
-    "symlinks_are_safe": true,
-    "extra_patterns": [],
-    "allowlist": [
-      "scripts/hermes-memory-sync.sh",
-      "Workspace/scripts/hermes-memory-sync.sh",
-      "scripts/agent-text-lint/lint.py",
-      "hermes-vps/plugins/hermes-mobile-app-connector/tests/test_hermes_turn_hooks.py",
-      "hermes-vps/plugins/hermes-mobile-app-connector/tests/test_push_delivery.py",
-      "skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md",
-      "skills/hermes-memory-git-sync/SKILL.md"
-    ]
-  },
-  "dead_links": {
-    "allowlist": [],
-    "note": "extra refs that are legitimately absent on this host; stale_path_whitelist prefixes apply too"
-  },
-  "assets": [
-    {"path": "AGENTS.md", "class": "repo-doc", "active": true,
-     "note": "repo workspace agent instructions; every-session class when cwd=repo"},
-    {"path": "MEMORY.md", "class": "live-mirror", "active": true,
-     "note": "deprecated stub since 2026-12-24 audit; authoritative mirror = hermes-vps/memory/MEMORY.md"},
-    {"path": "USER.md", "class": "live-mirror", "active": true,
-     "note": "deprecated stub since 2026-12-24 audit; authoritative mirror = hermes-vps/memory/USER.md"},
-    {"path": "SOUL.md", "class": "live-mirror", "active": true,
-     "note": "mirror of live /root/.hermes/SOUL.md via hermes-memory-sync.sh"},
-    {"path": "hermes-vps/memory/MEMORY.md", "class": "live-mirror", "active": true,
-     "note": "synced live long-term memory (budget 25000 chars)"},
-    {"path": "hermes-vps/memory/USER.md", "class": "live-mirror", "active": true,
-     "note": "synced live user profile (budget 25000 chars)"},
-    {"path": "hermes-vps/SOUL.master.md", "class": "live-soul", "active": true,
-     "note": "authoritative persona master; sync script must never overwrite"},
-    {"path": "hermes-vps/SOUL.core.md", "class": "live-mirror", "active": true,
-     "note": "core runtime persona mirror"},
-    {"path": "scripts/agent-text-lint/lint.py", "class": "repo-tooling", "active": true},
-    {"path": "scripts/agent-text-lint/manifest.json", "class": "repo-tooling", "active": true},
-    {"path": "scripts/ufw-canary.sh", "class": "repo-tooling", "active": true,
-     "note": "post-ufw-change canary; lesson from 2 ufw failures (10-11) + nginx purge (11-17)"},
-    {"path": "scripts/service-delivery-check.sh", "class": "repo-tooling", "active": true,
-     "note": "residual-persistence checklist; lessons: ocp-sampler 11-23, orangecat 11-26, KICKOFF dead link 11-24"}
-  ],
-  "cron_grid": {
-    "window": ["09:00", "11:59"],
-    "min_gap_min": 10,
-    "hermes_jobs": "/root/.hermes/cron/jobs.json",
-    "system_participants": [
-      {"name": "scout_pipeline", "cron": "40 9 * * *", "is_agent_task": true},
-      {"name": "health_covers", "cron": "0 10 * * *", "is_agent_task": true}
-    ]
-  },
-  "service_units": [
-    {"unit": "hermes-dashboard.service", "rule": "restart_always", "bridge_bound": true,
-     "note": "binds docker bridge 172.18.0.1:9119; 11-26 lesson: Restart=on-failure silently dies if bridge not up; local host only (fq-horizon lives on the remote fq host)"}
-  ],
-  "stale_path_whitelist": [
-    "/root/.hermes/",
-    "/root/Hermes-Agent-Memory/",
-    "/data/",
-    "/opt/",
-    "/etc/",
-    "/var/",
-    "/usr/local/bin/hysteria",
-    "/root/sysctl-backup-20261108"
+ "version": 1,
+ "repo_root": "/root/Hermes-Agent-Memory",
+ "live_side": {
+  "memories_dir": "/root/.hermes/memories",
+  "skills_dir": "/root/.hermes/skills",
+  "soul": "/root/.hermes/SOUL.md"
+ },
+ "d3": {
+  "scan_git_tracked": true,
+  "symlinks_are_safe": true,
+  "extra_patterns": [],
+  "allowlist": [
+   "scripts/hermes-memory-sync.sh",
+   "Workspace/scripts/hermes-memory-sync.sh",
+   "scripts/agent-text-lint/lint.py",
+   "hermes-vps/plugins/hermes-mobile-app-connector/tests/test_hermes_turn_hooks.py",
+   "hermes-vps/plugins/hermes-mobile-app-connector/tests/test_push_delivery.py",
+   "skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md",
+   "skills/hermes-memory-git-sync/SKILL.md"
   ]
+ },
+ "dead_links": {
+  "allowlist": [
+   "models_dev_cache.json",
+   "auth.json",
+   ".env",
+   "state.db"
+  ],
+  "note": "extra refs legitimately absent on this host (runtime/excluded files); stale_path_whitelist prefixes apply too"
+ },
+ "assets": [
+  {
+   "path": "AGENTS.md",
+   "class": "repo-doc",
+   "active": true,
+   "note": "repo workspace agent instructions; every-session class when cwd=repo"
+  },
+  {
+   "path": "MEMORY.md",
+   "class": "live-mirror",
+   "active": true,
+   "note": "deprecated stub since 2026-12-24 audit; authoritative mirror = hermes-vps/memory/MEMORY.md"
+  },
+  {
+   "path": "USER.md",
+   "class": "live-mirror",
+   "active": true,
+   "note": "deprecated stub since 2026-12-24 audit; authoritative mirror = hermes-vps/memory/USER.md"
+  },
+  {
+   "path": "SOUL.md",
+   "class": "live-mirror",
+   "active": true,
+   "note": "mirror of live /root/.hermes/SOUL.md via hermes-memory-sync.sh"
+  },
+  {
+   "path": "hermes-vps/memory/MEMORY.md",
+   "class": "live-mirror",
+   "active": true,
+   "note": "synced live long-term memory (budget 25000 chars)"
+  },
+  {
+   "path": "hermes-vps/memory/USER.md",
+   "class": "live-mirror",
+   "active": true,
+   "note": "synced live user profile (budget 25000 chars)"
+  },
+  {
+   "path": "hermes-vps/SOUL.master.md",
+   "class": "live-soul",
+   "active": true,
+   "note": "authoritative persona master; sync script must never overwrite"
+  },
+  {
+   "path": "hermes-vps/SOUL.core.md",
+   "class": "live-mirror",
+   "active": true,
+   "note": "core runtime persona mirror"
+  },
+  {
+   "path": "scripts/agent-text-lint/lint.py",
+   "class": "repo-tooling",
+   "active": true
+  },
+  {
+   "path": "scripts/agent-text-lint/manifest.json",
+   "class": "repo-tooling",
+   "active": true
+  },
+  {
+   "path": "scripts/ufw-canary.sh",
+   "class": "repo-tooling",
+   "active": true,
+   "note": "post-ufw-change canary; lesson from 2 ufw failures (10-11) + nginx purge (11-17)"
+  },
+  {
+   "path": "scripts/service-delivery-check.sh",
+   "class": "repo-tooling",
+   "active": true,
+   "note": "residual-persistence checklist; lessons: ocp-sampler 11-23, orangecat 11-26, KICKOFF dead link 11-24"
+  },
+  {
+   "path": "README.md",
+   "class": "repo-doc",
+   "active": true,
+   "note": "自述；链接须可达"
+  },
+  {
+   "path": "REPOSITORY-INDEX.md",
+   "class": "repo-doc",
+   "active": true,
+   "note": "导航索引"
+  },
+  {
+   "path": "REPOSITORY-MAP.md",
+   "class": "repo-doc",
+   "active": true,
+   "note": "全量地图"
+  },
+  {
+   "path": "hermes-vps/SYNC-MANIFEST.md",
+   "class": "repo-doc",
+   "active": true,
+   "note": "同步口径"
+  },
+  {
+   "path": "ops/RECOVERY-RUNBOOK.md",
+   "class": "repo-doc",
+   "active": true,
+   "note": "换机手册"
+  }
+ ],
+ "cron_grid": {
+  "window": [
+   "09:00",
+   "11:59"
+  ],
+  "min_gap_min": 10,
+  "hermes_jobs": "/root/.hermes/cron/jobs.json",
+  "system_participants": [
+   {
+    "name": "scout_pipeline",
+    "cron": "40 9 * * *",
+    "is_agent_task": true
+   },
+   {
+    "name": "health_covers",
+    "cron": "0 10 * * *",
+    "is_agent_task": true
+   }
+  ]
+ },
+ "service_units": [
+  {
+   "unit": "hermes-dashboard.service",
+   "rule": "restart_always",
+   "bridge_bound": true,
+   "note": "binds docker bridge 172.18.0.1:9119; 11-26 lesson: Restart=on-failure silently dies if bridge not up; local host only (fq-horizon lives on the remote fq host)"
+  }
+ ],
+ "stale_path_whitelist": [
+  "/root/.hermes/",
+  "/root/Hermes-Agent-Memory/",
+  "/data/",
+  "/opt/",
+  "/etc/",
+  "/var/",
+  "/usr/local/bin/hysteria",
+  "/root/sysctl-backup-20261108"
+ ]
 }
