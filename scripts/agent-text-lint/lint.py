@@ -70,7 +70,11 @@ def check_d3_secrets(repo_root, extra_patterns=(), allowlist=()):
 REF_RE = re.compile(r"(?:\[.*?\]\(([^)#\s]+)\)|`([^`]+)`|file://(/\S+))")
 
 def _candidate_targets(text):
-    """Return (target, kind) where kind in {link, tick, fileurl}."""
+    """Return (target, kind) where kind in {link, tick, fileurl}.
+
+    Backticked spans often contain whole commands ("bash scripts/x.sh <ports>",
+    "python3 /path/tally.py") — peel the command word and trailing args off so
+    the checker tests the real path instead of the sentence."""
     out = []
     for m in REF_RE.finditer(text):
         link, ticked, fileurl = m.group(1), m.group(2), m.group(3)
@@ -81,18 +85,31 @@ def _candidate_targets(text):
         if t.startswith("http"): continue
         if any(ch in t for ch in "<>{}*"): continue
         if "YYYY" in t or "MM-DD" in t: continue          # template placeholders
+        kind = "tick" if link is None else "link"
+        if kind == "tick":
+            # command line -> first path-looking token
+            for tok in t.split():
+                tok = tok.rstrip(".,;:)，。")
+                if tok.startswith("-"):
+                    break                              # rest are flags
+                if tok.startswith("/") or "/" in tok or re.search(r"\.(md|json|sh|txt|ya?ml|py|service)$", tok):
+                    t = tok
+                    break
+            else:
+                continue
         if t.startswith("/"):
-            out.append((t, "tick" if link is None else "link")); continue
-        kind = "link" if link else "tick"
+            out.append((t, kind)); continue
         if "/" in t or re.search(r"\.(md|json|sh|txt|ya?ml|py|service)$", t):
             out.append((t, kind))
     return out
 
-def check_dead_links(repo_root, doc_paths, strict=()):
+def check_dead_links(repo_root, doc_paths, strict=(), allowlist=()):
     """doc_paths: files to scan; strict: subset where missing refs = FAIL.
     Bare backticked filenames without a slash are WARN (generic mentions,
     e.g. `SKILL.md`); markdown links / file:// urls / slashed paths are FAIL
-    when the doc is in strict (the active instruction docs)."""
+    when the doc is in strict (the active instruction docs).
+    allowlist: refs that legitimately don't exist on THIS host (other machines'
+    paths) — downgraded to WARN, never silently dropped."""
     findings = []
     for doc in doc_paths:
         p = doc if os.path.isabs(doc) else os.path.join(repo_root, doc)
@@ -106,6 +123,10 @@ def check_dead_links(repo_root, doc_paths, strict=()):
             seen.add(target)
             tp = target if target.startswith("/") else os.path.join(repo_root, target)
             if not os.path.exists(tp):
+                if any(target == a or target.startswith(a) for a in allowlist):
+                    findings.append({"sev": "WARN", "file": doc, "ref": target,
+                                     "why": "allowlisted: not a path on this host"})
+                    continue
                 sev = "FAIL" if not (kind == "tick" and doc not in strict) else "WARN"
                 findings.append({"sev": sev, "file": doc, "ref": target,
                                  "why": "referenced file does not exist"})
@@ -422,7 +443,9 @@ def main():
             repo,
             [a["path"] for a in manifest.get("assets", [])
              if a["class"] == "repo-doc" and a.get("active", True)],
-            strict=["AGENTS.md"]),
+            strict=["AGENTS.md"],
+            allowlist=tuple(manifest.get("dead_links", {}).get("allowlist", []))
+            + tuple(manifest.get("stale_path_whitelist", []))),
         "memory_hygiene": lambda: check_memory_hygiene(
             {f"{os.path.basename(live['memories_dir'])}/MEMORY.md": os.path.join(live["memories_dir"], "MEMORY.md"),
              "USER.md": os.path.join(live["memories_dir"], "USER.md")},

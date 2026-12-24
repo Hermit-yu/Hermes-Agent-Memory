@@ -13,11 +13,16 @@
     "allowlist": [
       "scripts/hermes-memory-sync.sh",
       "Workspace/scripts/hermes-memory-sync.sh",
+      "scripts/agent-text-lint/lint.py",
       "hermes-vps/plugins/hermes-mobile-app-connector/tests/test_hermes_turn_hooks.py",
       "hermes-vps/plugins/hermes-mobile-app-connector/tests/test_push_delivery.py",
       "skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md",
       "skills/hermes-memory-git-sync/SKILL.md"
     ]
+  },
+  "dead_links": {
+    "allowlist": [],
+    "note": "extra refs that are legitimately absent on this host; stale_path_whitelist prefixes apply too"
   },
   "assets": [
     {"path": "AGENTS.md", "class": "repo-doc", "active": true,

@@ -28,7 +28,7 @@
 ## 汇报铁律（结果汇报 fail-closed）
 
 - 任何过程/最终结果汇报不得造假、不得把未完成说成已完成。
-- 成品/结果性汇报必须先过 `hermes-evolution/governance/sansheng-liubu/report_gate.py`（刑部证据实跑 → 枢密院一致性 → 中枢院终审，fail-closed，REJECT 不得汇报），且最终结果真实落地应用之后才做最终汇报。机制定义见同目录 `charter.json`。
+- 成品/结果性汇报必须先过 `hermes-evolution/governance/sansheng-liubu/report_gate.py`（刑部证据实跑 → 枢密院一致性 → 中枢院终审，fail-closed，REJECT 不得汇报），且最终结果真实落地应用之后才做最终汇报。机制定义见 `hermes-evolution/governance/sansheng-liubu/charter.json`。
 - 简报/报告类成品文件直接以附件交付；出处/参考链接用 Markdown 超链接，禁纯文本 URL；治理审核草稿默认跑完即删不入库。
 
 ## 失误账本（关工必做）
