@@ -1,0 +1,57 @@
+[WARN] d3_secrets: D3 pattern hit on allowlisted doc/fixture path (pattern text, not a live secret) {"file": "Workspace/scripts/hermes-memory-sync.sh"}
+[WARN] d3_secrets: D3 pattern hit on allowlisted doc/fixture path (pattern text, not a live secret) {"file": "hermes-vps/plugins/hermes-mobile-app-connector/tests/test_hermes_turn_hooks.py"}
+[WARN] d3_secrets: D3 pattern hit on allowlisted doc/fixture path (pattern text, not a live secret) {"file": "hermes-vps/plugins/hermes-mobile-app-connector/tests/test_push_delivery.py"}
+[WARN] d3_secrets: D3 pattern hit on allowlisted doc/fixture path (pattern text, not a live secret) {"file": "scripts/agent-text-lint/lint.py"}
+[WARN] d3_secrets: D3 pattern hit on allowlisted doc/fixture path (pattern text, not a live secret) {"file": "scripts/hermes-memory-sync.sh"}
+[WARN] d3_secrets: D3 pattern hit on allowlisted doc/fixture path (pattern text, not a live secret) {"file": "skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md"}
+[WARN] d3_secrets: D3 pattern hit on allowlisted doc/fixture path (pattern text, not a live secret) {"file": "skills/hermes-memory-git-sync/SKILL.md"}
+[WARN] dead_links: allowlisted: not a path on this host {"file": "AGENTS.md", "ref": "/etc/sysctl.d/90-netopt.conf"}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "imagegen", "desc_chars": 180}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-da-non-spreadsheet-analysis", "desc_chars": 381}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "terminal-killer", "desc_chars": 359}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-ppt-story", "desc_chars": 313}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-ppt-workbench", "desc_chars": 200}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-deepresearch-cli", "desc_chars": 287}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-search-market-cn", "desc_chars": 284}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-update", "desc_chars": 452}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-image-doctor", "desc_chars": 343}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "nuwa-skill", "desc_chars": 344}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-ppt-doctor", "desc_chars": 195}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-deep-research", "desc_chars": 384}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-image-resume", "desc_chars": 355}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-team-harness", "desc_chars": 453}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "frontend-design", "desc_chars": 204}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "personal/ziyan-governance", "desc_chars": 358}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-ppt-creative", "desc_chars": 164}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "self-improving-agent", "desc_chars": 445}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "git-workflows", "desc_chars": 264}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "pdf", "desc_chars": 248}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-da-large-file-analysis", "desc_chars": 420}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-motion-html", "desc_chars": 448}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "marketing/launch", "desc_chars": 305}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "marketing/cro", "desc_chars": 357}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "marketing/ai-seo", "desc_chars": 336}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "marketing/copywriting", "desc_chars": 478}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "marketing/content-strategy", "desc_chars": 310}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "marketing/seo-audit", "desc_chars": 405}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "writing/ai-slop-detector", "desc_chars": 209}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "clawsec-suite", "desc_chars": 189}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-infographic", "desc_chars": 260}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-image-base", "desc_chars": 319}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-ppt-standard", "desc_chars": 361}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "ima-skill", "desc_chars": 211}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "memory-git-sync", "desc_chars": 190}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "canvas-design", "desc_chars": 289}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "git-sync-guard", "desc_chars": 178}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-ppt-tools", "desc_chars": 165}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "ni-haixia-perspective", "desc_chars": 288}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-image-imitate", "desc_chars": 323}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-ppt-dazzle", "desc_chars": 243}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-md-to-html-report", "desc_chars": 201}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "doc-coauthoring", "desc_chars": 428}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "skillget", "desc_chars": 303}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "creative/archify", "desc_chars": 167}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "creative/editorial-web-design", "desc_chars": 162}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "creative/archify-pr", "desc_chars": 361}
+[WARN] skill_catalog: catalog description >160 chars {"skill": "sn-code-video", "desc_chars": 386}
+summary: 0 FAIL / 56 WARN across 7 checks

@@ -1,0 +1,8 @@
+  PASS  d3_secrets (planted sk- key detected)
+  PASS  dead_links (missing-target.md flagged)
+  PASS  memory_hygiene (near-dup entries flagged)
+  PASS  skill_catalog (>500-char description flagged)
+  PASS  cron_grid (5-min gap flagged)
+  PASS  service_persistence (bad Restart + dead Documentation flagged)
+  PASS  manifest_selftest (invalid manifest flagged)
+selftest: 7/7 checks fire as expected

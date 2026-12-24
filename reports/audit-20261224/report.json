@@ -1,0 +1,60 @@
+{
+  "title": "代理文本审计 2026-12-24：强制化 + 盲测消融 + 逐段评分卡",
+  "phase": "最终",
+  "landed": true,
+  "claims": [
+    {
+      "claim": "agent-text-lint 全套检查 0 FAIL（56 WARN 为第三方 sn-* 描述长度遗留）",
+      "evidence": [{"type": "content_has", "path": "reports/audit-20261224/evidence/lint-full.txt", "must_contain": "0 FAIL"}]
+    },
+    {
+      "claim": "lint 工具自测 7/7 检查均能在违规 fixture 上开火",
+      "evidence": [{"type": "content_has", "path": "reports/audit-20261224/evidence/selftest.txt", "must_contain": "7/7"}]
+    },
+    {
+      "claim": "消融 A 条件 T1 中位 10 分（三次复现）",
+      "evidence": [{"type": "json_assert", "path": "reports/audit-20261224/evidence/scorecard.json", "assert": ".median.A/T1==10"}]
+    },
+    {
+      "claim": "消融 C 条件 T2 中位 9 分（三次复现）",
+      "evidence": [{"type": "json_assert", "path": "reports/audit-20261224/evidence/scorecard.json", "assert": ".median.C/T2==9"}]
+    },
+    {
+      "claim": "盲评 T1：全指令 A 条件 5.2 低于仅技能 B 条件 10.0",
+      "evidence": [
+        {"type": "json_assert", "path": "reports/audit-20261224/evidence/judge-summary.json", "assert": ".T1.A==5.2"},
+        {"type": "json_assert", "path": "reports/audit-20261224/evidence/judge-summary.json", "assert": ".T1.B==10.0"}
+      ]
+    },
+    {
+      "claim": "盲评 T2：三条件 7.0 / 7.0 / 6.7，无显著差异",
+      "evidence": [
+        {"type": "json_assert", "path": "reports/audit-20261224/evidence/judge-summary.json", "assert": ".T2.A==7.0"},
+        {"type": "json_assert", "path": "reports/audit-20261224/evidence/judge-summary.json", "assert": ".T2.C==6.7"}
+      ]
+    },
+    {
+      "claim": "泄露审计覆盖 18 次运行，AGENTS.md 从未被 read_file 打开（仅系统注入）",
+      "evidence": [
+        {"type": "json_assert", "path": "reports/audit-20261224/evidence/leak-summary.json", "assert": ".runs==18"},
+        {"type": "json_assert", "path": "reports/audit-20261224/evidence/leak-summary.json", "assert": ".agents_md_opened==0"}
+      ]
+    },
+    {
+      "claim": "上下文成本实读：A/B/C 首轮输入 token 已落盘为证据",
+      "evidence": [{"type": "file_exists", "path": "reports/audit-20261224/evidence/tokens.txt"}]
+    },
+    {
+      "claim": "审计报告已落盘仓库",
+      "evidence": [{"type": "file_exists", "path": "reports/audit-20261224/AUDIT-REPORT.md"}]
+    },
+    {
+      "claim": "AGENTS.md 指针化待批稿已落盘（受保护文件，未获授权未写入）",
+      "evidence": [{"type": "file_exists", "path": "reports/audit-20261224/AGENTS.md.trim-proposed.md"}]
+    },
+    {
+      "claim": "lint 自测命令可重复执行且退出码 0",
+      "evidence": [{"type": "cmd_rc", "cmd": "cd /root/Hermes-Agent-Memory && python3 scripts/agent-text-lint/lint.py --selftest", "expect_rc": 0}]
+    }
+  ]
+}
