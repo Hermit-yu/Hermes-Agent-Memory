@@ -1,0 +1,5 @@
+{"at":"2026-11-15T08:39:44.202557844Z","type":"pty","outcome":"success","reason":"pty_input_sent","client_ip":"38.14.254.100","method":"POST"}
+{"at":"2026-11-15T08:40:03.361175355Z","type":"pty","outcome":"success","reason":"pty_open_sent","client_ip":"38.14.254.100","method":"POST"}
+{"at":"2026-11-15T08:40:03.574208207Z","type":"pty","outcome":"success","reason":"pty_input_sent","client_ip":"38.14.254.100","method":"POST"}
+{"at":"2026-11-15T08:40:05.230112585Z","type":"pty","outcome":"success","reason":"pty_close_sent","client_ip":"38.14.254.100","method":"POST"}
+{"at":"2026-11-15T08:41:49.040253915Z","type":"pty","outcome":"rejected","reason":"pty_open_failed","client_ip":"38.14.254.100","method":"POST"}

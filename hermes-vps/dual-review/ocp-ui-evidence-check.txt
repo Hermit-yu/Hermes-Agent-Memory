@@ -1,0 +1,7 @@
+# check.sh 门禁输出（8/8）
+## [7/8] 前端请求行为测试
+9 pass / 0 fail
+## [8/8] Git 空白差异
+本地门禁全部通过
+## [1/8] Go 全量测试
+ok agent/internal/actions, panel/cmd/ocp-panel, panel/cmd/ocp-sampler, panel/internal/*

@@ -1,0 +1,100 @@
+### 1. 备份目录 6 块齐全?
+/data/智妍的家/backup-20261105/db
+/data/智妍的家/backup-20261105/etc-config
+/data/智妍的家/backup-20261105/hermes-home
+/data/智妍的家/backup-20261105/home-web
+/data/智妍的家/backup-20261105/opt-srv
+/data/智妍的家/backup-20261105/root-caches
+### 2. 灵魂层六件核心
+OK SOUL.md
+OK memories
+OK skills
+OK cron
+OK state
+OK sessions
+### 3. pg_dump 非0字节 + 13表 + 基线
+-rw-r--r-- 1 root root 2937925 Nov  5 05:23 /data/智妍的家/backup-20261105/db/honcho-pg.sql
+13
+honcho_messages_baseline=685  (dump体积=2.9M)
+### 4. docker 镜像 tar 非空
+-rw------- 1 root root 2.0G Nov  5 05:19 /data/智妍的家/backup-20261105/docker-images.tar
+### 5. docker 卷 tgz 非空
+-rw-r--r-- 1 root root 31M Nov  5 05:19 /data/智妍的家/backup-20261105/docker-volumes.tgz
+### 6. etc-config 内容 + horizon 密钥源权限
+/data/智妍的家/backup-20261105/etc-config
+/data/智妍的家/backup-20261105/etc-config/root-crontab.txt
+/data/智妍的家/backup-20261105/etc-config/sub-store.service
+/data/智妍的家/backup-20261105/etc-config/horizon
+/data/智妍的家/backup-20261105/etc-config/horizon/horizon.env
+/data/智妍的家/backup-20261105/etc-config/horizon/github.env
+/data/智妍的家/backup-20261105/etc-config/letsencrypt
+/data/智妍的家/backup-20261105/etc-config/letsencrypt/renewal
+/data/智妍的家/backup-20261105/etc-config/letsencrypt/accounts
+/data/智妍的家/backup-20261105/etc-config/letsencrypt/archive
+/data/智妍的家/backup-20261105/etc-config/letsencrypt/renewal-hooks
+/data/智妍的家/backup-20261105/etc-config/letsencrypt/live
+/data/智妍的家/backup-20261105/etc-config/letsencrypt/cli.ini
+/data/智妍的家/backup-20261105/etc-config/letsencrypt/.updated-ssl-dhparams-pem-digest.txt
+/data/智妍的家/backup-20261105/etc-config/letsencrypt/ssl-dhparams.pem
+/data/智妍的家/backup-20261105/etc-config/letsencrypt/options-ssl-nginx.conf
+/data/智妍的家/backup-20261105/etc-config/letsencrypt/.updated-options-ssl-nginx-conf-digest.txt
+/data/智妍的家/backup-20261105/etc-config/sub-taoque-cert-renew.service
+/data/智妍的家/backup-20261105/etc-config/nezha-dashboard.service
+/data/智妍的家/backup-20261105/etc-config/nezha-agent.service
+600 /etc/horizon/github.env
+600 /etc/horizon/horizon.env
+### 7. SHA256 复验全绿(后台校验原始输出)
+crontab -l > "$B/etc-config/root-crontab.txt" 2>/dev/null || true
+
+log "6/6 docker images + volumes + pg_dump"
+docker save -o "$B/docker-images.tar" $(docker images -q | tr '\n' ' ') && log "images ok"
+tar czf "$B/docker-volumes.tgz" -C /var/lib/docker volumes 2>&1 | grep -v 'file changed\|socket ignored' ; log "volumes ok"
+docker exec honcho-local-database-1 psql -U postgres -d postgres --single-transaction --if-exists \
+  > "$B/db/honcho-pg.sql" 2>"$B/db/pg-err.txt"
+log "pg_dump done ($(du -h $B/db/honcho-pg.sql|cut -f1)), messages基线=$(docker exec honcho-local-database-1 psql -U postgres -d postgres -tAc 'select count(*) from messages')"
+
+log "=== 校验 ==="
+cd "$B"; du -sh hermes-home root-caches home-web opt-srv etc-config docker-images.tar docker-volumes.tgz db
+log "=== ALL DONE (rsync 版) ==="
+hermes-home OK
+root-caches OK
+home-web OK
+opt-srv OK
+etc-config OK
+db OK
+### 8. 总盘口
+12G	/data/智妍的家/backup-20261105
+/dev/vdb1        49G   12G   35G  25% /data
+### 9. 备份日志尾部
+[2026-11-05 05:16:36] 1/6 rsync hermes-home (~6G 灵魂层, 活目录)
+[2026-11-05 05:17:29] 2/6 rsync root-caches (playwright/vite-plus/acme.sh)
+[2026-11-05 05:17:44] 3/6 rsync home-web (LDNMP 站点+mysql数据+vaultwarden+subconv)
+[2026-11-05 05:17:54] 4/6 rsync opt-srv (horizon/sub-store/nezha/交付目录)
+[2026-11-05 05:18:07] 5/6 rsync etc-config (systemd/letsencrypt/horizon密钥600/cron.d)
+[2026-11-05 05:18:07] 6/6 docker images + volumes + pg_dump
+[2026-11-05 05:19:38] images ok
+[2026-11-05 05:19:46] volumes ok
+[2026-11-05 05:19:47] pg_dump done (0), messages基线=685
+[2026-11-05 05:19:47] === 校验 ===
+[2026-11-05 05:19:51] === ALL DONE (rsync 版) ===
+### 3b. db 块文件清单(ls 实证)
+total 2876
+-rw-r--r-- 1 root root 2937925 Nov  5 05:23 honcho-pg.sql
+-rw-r--r-- 1 root root      48 Nov  5 05:23 pg-baseline.txt
+-rw-r--r-- 1 root root       0 Nov  5 05:23 pg-err.txt
+### 7b. 签名文件清单(ls 实证)
+-rw-r--r-- 1 root root  245 Nov  5 05:25 /data/智妍的家/backup-20261105/SHA256.db
+-rw-r--r-- 1 root root 5.8K Nov  5 05:25 /data/智妍的家/backup-20261105/SHA256.etc-config
+-rw-r--r-- 1 root root  27M Nov  5 05:25 /data/智妍的家/backup-20261105/SHA256.hermes-home
+-rw-r--r-- 1 root root 974K Nov  5 05:25 /data/智妍的家/backup-20261105/SHA256.home-web
+-rw-r--r-- 1 root root  22K Nov  5 05:25 /data/智妍的家/backup-20261105/SHA256.opt-srv
+-rw-r--r-- 1 root root 1.6M Nov  5 05:25 /data/智妍的家/backup-20261105/SHA256.root-caches
+-rw-r--r-- 1 root root  333 Nov  5 05:25 /data/智妍的家/backup-20261105/SHA256SUMS
+### 7c. 逐块 sha256sum -c 现场重验(从 $B 目录跑, 相对路径正确)
+CHECK hermes-home OK
+CHECK root-caches OK
+CHECK home-web OK
+CHECK opt-srv OK
+CHECK etc-config OK
+CHECK db OK
+CHECK top-level OK

@@ -1,0 +1,1 @@
+postJSON("/api/processes/kill",{pid:Number(b.dataset.pid),signal:"TERM",start_time:b.dataset.st?Number(b.dataset.st):undefined}

@@ -1,0 +1,4 @@
+# 第3条证据：登录响应
+POST /api/login 响应：
+{"ok":true}
+浏览器登录后：dash hidden=False（主界面显示）、loginBox hidden=True

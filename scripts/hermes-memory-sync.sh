@@ -1,68 +1,165 @@
 #!/bin/bash
-# hermes-memory-sync.sh — 把 Hermes 运行时记忆与核心 SOUL 同步到 Hermes-Agent-Memory
-# 完整人格母本 hermes-vps/SOUL.master.md 由权威仓库维护，本脚本绝不覆盖。
+# hermes-memory-sync.sh — 活侧 /root/.hermes 全量镜像到记忆仓库
+#
+# 用法： hermes-memory-sync.sh [--check] [commit message]
+#   --check  只预演（rsync --dry-run / cmp 对比），不写文件、不提交、不推送
+#
+# 镜像类别（活侧 → 仓库）：
+#   memories/        → hermes-vps/memory/
+#   SOUL.md          → hermes-vps/SOUL.md、hermes-vps/SOUL.core.md、SOUL.md
+#   skills/          → skills/            （排除 .hub/.locks/.curator/.usage 等运行时状态）
+#   scripts/*.sh     → scripts/           （只增改，不删仓库独有工具）
+#   cron/jobs.json   → hermes-vps/cron/
+#   mistake-ledger/  → hermes-vps/mistake-ledger/
+#   hooks-gates/     → hermes-vps/hooks-gates/
+#   dual-review/     → hermes-vps/dual-review/
+#   config.yaml      → hermes-vps/config.yaml.example（脱敏）
+# 绝不镜像：state.db*、sessions/、logs/、cache/、tools/、installs/、profiles/*/state.db、
+#           auth.json、.env、gateway*、kanban.db*、_archive/、state-snapshots/
+#
 # 护栏：D3 命中即中止；无变更不提交；不 force-push；rebase 冲突中止。
+# 2026-12-25：从「只同步 memories+SOUL」扩到九类；脚本自身改用临时文件+mv 原子替换
+#             （旧写法 cp 覆盖正在执行的脚本会让 bash 读到半截，01:29 实测崩过一次）。
 set -euo pipefail
 
-SRC_MEM="/root/.hermes/memories/"
-SRC_SOUL_CORE="/root/.hermes/SOUL.md"
-REPO="/root/Hermes-Agent-Memory"
-DEST="$REPO/hermes-vps"
-LOG="/root/.hermes/logs/memory-sync.log"
-MSG="${1:-chore(ziyan): hermes memory backup $(date +'%Y-%m-%d %H:%M %Z')}"
+MODE=apply
+if [ "${1:-}" = "--check" ]; then MODE=check; shift; fi
+MSG="${1:-chore(ziyan): hermes mirror sync $(date +'%Y-%m-%d %H:%M %Z')}"
 
-log(){ echo "[$(date +'%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
+LIVE=/root/.hermes
+REPO=/root/Hermes-Agent-Memory
+DEST=$REPO/hermes-vps
+LOG=$LIVE/logs/memory-sync.log
+DRY=""; [ "$MODE" = check ] && DRY="--dry-run"
+CHANGES=""
 
-mkdir -p "$(dirname "$LOG")" "$DEST/memory"
+log(){ echo "[$(date +'%F %T')] $*" | tee -a "$LOG"; }
+mkdir -p "$(dirname "$LOG")"
 
-# 1. 同步运行时记忆（排除备份、锁和数据库）。
-rsync -a --delete \
-  --exclude='*.bak*' --exclude='*.lock' --exclude='*.db' --exclude='*.db-wal' --exclude='*.db-shm' \
-  "$SRC_MEM" "$DEST/memory/"
+# sync_dir <label> <src> <dst> [excludes...]
+sync_dir(){
+  local label=$1 src=$2 dst=$3; shift 3
+  if [ ! -d "$src" ]; then log "SKIP $label（活侧缺 $src）"; return 0; fi
+  mkdir -p "$dst"
+  local args=(-a --delete --itemize-changes $DRY)
+  local e
+  for e in "$@"; do args+=(--exclude="$e"); done
+  local out; out=$(rsync "${args[@]}" "$src/" "$dst/" || true)
+  local n; n=$(printf '%s\n' "$out" | grep -cE '^[<>ch*]' || true)
+  if [ "$n" -gt 0 ]; then
+    CHANGES="$CHANGES
+  $label: $n 项"
+    log "SYNC $label: $n 项变化"
+  else
+    log "OK   $label 无变化"
+  fi
+}
 
-# 2. 同步核心运行人格与旧流程兼容镜像；母本不在写入列表中。
-[ -f "$SRC_SOUL_CORE" ] && cp -f "$SRC_SOUL_CORE" "$DEST/SOUL.core.md"
-[ -f "$SRC_SOUL_CORE" ] && cp -f "$SRC_SOUL_CORE" "$DEST/SOUL.md"
-log "COPY_OK -> $DEST (memory + core SOUL; master preserved)"
+# ---- 1. 记忆 ----
+sync_dir "memories" "$LIVE/memories/" "$DEST/memory/" \
+  '*.lock' '*.db' '*.db-wal' '*.db-shm' '*.bak*'
 
-# 3. D3 敏感串拦截（命中即中止；allowlist=已知误报，来源 scripts/agent-text-lint/manifest.json）。
-# 2026-12-24 修正：命中文件不再 rm（旧行为会删掉合法测试 fixture），改为保留+中止+人工审查。
+# ---- 2. 人格（母本 SOUL.master.md 不在写入列表）----
+if [ -f "$LIVE/SOUL.md" ]; then
+  for t in "$DEST/SOUL.md" "$DEST/SOUL.core.md" "$REPO/SOUL.md"; do
+    if [ "$MODE" = check ]; then
+      cmp -s "$LIVE/SOUL.md" "$t" || { CHANGES="$CHANGES
+  SOUL: $(basename "$t")"; log "DIFF SOUL -> $t"; }
+    else
+      cp -f "$LIVE/SOUL.md" "$t.tmp.$$" && mv -f "$t.tmp.$$" "$t"
+    fi
+  done
+  [ "$MODE" = apply ] && log "COPY_OK SOUL（master 保留）"
+fi
+
+# ---- 3. 技能（排除运行时状态）----
+sync_dir "skills" "$LIVE/skills/" "$REPO/skills/" \
+  '.hub/' '.locks/' 'cache/' '__pycache__/' '.curator_ledger.jsonl' '.curator_state' '.usage.json' '*.lock'
+
+# ---- 4. 脚本（只增改，不删仓库独有工具；原子替换避免覆盖正在执行的自身）----
+if [ -d "$LIVE/scripts" ]; then
+  mkdir -p "$REPO/scripts"
+  for f in "$LIVE/scripts"/*.sh; do
+    [ -e "$f" ] || continue
+    b=$(basename "$f")
+    if [ "$MODE" = check ]; then
+      cmp -s "$f" "$REPO/scripts/$b" || { CHANGES="$CHANGES
+  scripts/$b"; log "DIFF scripts/$b"; }
+    else
+      cp -f "$f" "$REPO/scripts/$b.tmp.$$" && mv -f "$REPO/scripts/$b.tmp.$$" "$REPO/scripts/$b"
+    fi
+  done
+  log "SYNC scripts 完成"
+fi
+
+# ---- 5. cron 定义 ----
+if [ -f "$LIVE/cron/jobs.json" ]; then
+  mkdir -p "$DEST/cron"
+  if [ "$MODE" = check ]; then
+    cmp -s "$LIVE/cron/jobs.json" "$DEST/cron/jobs.json" || { CHANGES="$CHANGES
+  cron/jobs.json"; log "DIFF cron/jobs.json"; }
+  else
+    cp -f "$LIVE/cron/jobs.json" "$DEST/cron/jobs.json.tmp.$$" && mv -f "$DEST/cron/jobs.json.tmp.$$" "$DEST/cron/jobs.json"
+    log "COPY_OK cron/jobs.json"
+  fi
+fi
+
+# ---- 6/7/8. 账本、治理钩子、双模型裁判 ----
+sync_dir "mistake-ledger" "$LIVE/mistake-ledger/" "$DEST/mistake-ledger/" '__pycache__/'
+sync_dir "hooks-gates"    "$LIVE/hooks-gates/"    "$DEST/hooks-gates/"    '__pycache__/'
+sync_dir "dual-review"    "$LIVE/dual-review/"    "$DEST/dual-review/"    '__pycache__/' 'evidence-*/' '*.log'
+
+# ---- 9. 配置脱敏示例 ----
+if [ -f "$LIVE/config.yaml" ]; then
+  if [ "$MODE" = apply ]; then
+    python3 "$REPO/scripts/sanitize-config.py" "$LIVE/config.yaml" "$DEST/config.yaml.example" >/dev/null
+    log "COPY_OK config.yaml.example（已脱敏）"
+  else
+    log "CHECK config.yaml → config.yaml.example（预演不写）"
+  fi
+fi
+
+if [ "$MODE" = check ]; then
+  printf '%b\n' "${CHANGES:-  无变化}"
+  log "CHECK_DONE 预演结束（未写文件）"
+  exit 0
+fi
+
+# ---- 10. D3 敏感串拦截（扫 git 跟踪文件）----
 cd "$REPO"
 PAT='sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN OPENSSH PRIVATE KEY-----'
 ALLOWLIST=$(python3 -c "
 import json
 try:
-    m = json.load(open('/root/Hermes-Agent-Memory/scripts/agent-text-lint/manifest.json'))
+    m = json.load(open('$REPO/scripts/agent-text-lint/manifest.json'))
     for p in m.get('d3', {}).get('allowlist', []):
         print(p)
 except Exception:
     pass" 2>/dev/null || true)
-HITS=$(grep -rlE "$PAT" hermes-vps/ 2>/dev/null || true)
+git add -A >/dev/null 2>&1 || true
+HITS=$(git grep -lE "$PAT" -- . 2>/dev/null || true)
 FAILHITS=""
 if [ -n "$HITS" ]; then
   while IFS= read -r f; do
     [ -z "$f" ] && continue
     if printf '%s\n' "$ALLOWLIST" | grep -qxF "$f"; then
-      log "D3 allowlist hit (已知误报，跳过): $f"
+      log "D3 allowlist hit（已知误报，跳过）: $f"
     else
       FAILHITS="$FAILHITS $f"
     fi
   done <<< "$HITS"
 fi
 if [ -n "$FAILHITS" ]; then
-  log "ABORT: 检测到疑似 D3 敏感串（非 allowlist 文件），已中止 push，文件保留待人工审查：$FAILHITS"
+  log "ABORT: 检测到疑似 D3 敏感串（非 allowlist），已中止，文件保留待人工审查：$FAILHITS"
   exit 2
 fi
 log "SCAN_OK 无敏感串（或仅 allowlist 误报）"
 
-# 4. 幂等提交。
-git add -A hermes-vps/
+# ---- 11. 幂等提交 + push ----
 if git diff --cached --quiet; then
   log "NO_CHANGE 无需提交"
   exit 0
 fi
-
-# 5. pull --rebase 后 push。
 BR=$(git rev-parse --abbrev-ref HEAD)
 git -c user.name="ziyan-vps" -c user.email="hermit-yu@users.noreply.github.com" \
     commit -m "$MSG" >> "$LOG" 2>&1

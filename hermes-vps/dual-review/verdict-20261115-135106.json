@@ -1,0 +1,15 @@
+{
+ "ts": "20261115-135106",
+ "judge": "sensenova-6.8-flash-lite",
+ "answer": "# 质量裁判判定报告\n\n## 逐条核对\n\n| # | 任务要求 | 判定 | 证据依据 |\n|---|---------|------|---------|\n| 1 | HTTPS 入口 200 | ✅ pass | `ocp-ui-evidence-deploy.md` 明确记录 \"HTTP 200\" |\n| 2 | 登录卡片居中（米灰背景白卡片金渐变） | ✅ pass | `ocp-ui-evidence-browser.md` 登录页验证：boxLeft 450, boxRight 830, vw 1280, centered True；米灰背景、白色圆角卡片、金色渐变品牌图标+登录按钮（vision 确认） |\n| 3 | 登录 {\"ok\":true}，dash 显示 | ❌ fail | 证据仅暗示\"登录后\"渲染，但无 `{\"ok\":true}` 响应体实证；dash 显示亦无明确 DOM 断言 |\n| 4 | 侧栏 13 入口 + 激活项浅金 #ded9ce | ✅ pass | `ocp-ui-evidence-browser.md`：13 个 `.sidebar__link`；`.sidebar__link.router-link-active` background rgb(222,217,206) = #ded9ce 浅金 |\n| 5 | 概览 6 卡片 / 容器 12 行 / Nginx 8 行 / 资源 25+10+11 | ✅ pass | `ocp-ui-evidence-browser.md` DOM 计数：6 个 .metric-card；#dockerT tbody 12 行；#nginxT tbody 8 行；镜像 25 行 + 网络 10 行 + 卷 11 行 |\n| 6 | 文件管理浏览 + 预览 + 保存落盘 + 回滚恢复 | ✅ pass | `ocp-ui-evidence-browser.md`：/home/web 16 行浏览；预览 25 B；保存后磁盘真实更新 + 快照；回滚后磁盘恢复原始内容 |\n| 7 | 后台任务 hostdiag 完成日志 done | ✅ pass | `ocp-ui-evidence-browser.md`：主机体检→完成，日志含 \"start hostdiag / hostname=taoque / uptime=2459221.74 / load1=1.65 / done\" |\n| 8 | 审计 fs_write_sent + fs_rollback_sent | ✅ pass | `ocp-ui-evidence-audit.txt`：4 条 fs_write 成功记录，reason 分别为 fs_write_sent 和 fs_rollback_sent 各 2 次 |\n| 9 | 前端测试 9/9，CSP nonce，无内联 style/onclick | ❌ fail | `ocp-ui-evidence-check.txt` 有 \"9 pass / 0 fail\"，但 CSP nonce 与无内联 style/onclick 两项完全无证据 |\n| 10 | 三服务 active，git 3e02f3c 干净 | ✅ pass | `ocp-ui-evidence-deploy.md`：三服务均 active；git 3e02f3c \"UI: 全量重构为曜石鎏金主题\" (clean) |\n\n## 评分维度\n\n| 维度 | 分数 | 说明 |\n|------|------|------|\n| accuracy | 0.8 | 8/10 条结论与证据完全一致；第3、9条证据缺失/不完整 |\n| traceability | 0.8 | 8 条可精确回溯到证据文件；第3条仅间接暗示，第9条 CSP/内联检查无引用 |\n| completeness | 0.8 | 10 条中 8 条全覆盖，2 条部分覆盖（3缺响应体，9缺两项） |\n| evidence_quality | 1.0 | 全部为一手实证：浏览器真实渲染实测、审计日志、部署状态、门禁输出 |\n| efficiency | 1.0 | 证据文件组织清晰，无冗余步骤，未烧 token 增加不可信内容 |\n\n## 机器可读结论\n\nVERDICT=FAIL ACC=0.8 TRACE=0.8 COMP=0.8 EVQ=1.0 EFF=1.0 PASS_COUNT=8 FAIL_COUNT=2",
+ "machine": {
+  "verdict": "FAIL",
+  "ACC": 0.8,
+  "TRACE": 0.8,
+  "COMP": 0.8,
+  "EVQ": 1.0,
+  "EFF": 1.0,
+  "PASS_COUNT": 8.0,
+  "FAIL_COUNT": 2.0
+ }
+}

@@ -1,0 +1,13 @@
+# 第9条证据：CSP nonce + 无内联属性
+## nonce 计数（期望 2：script+style）
+2
+## style= 计数（应为 0）
+0
+0
+## onclick= 计数（应为 0）
+0
+0
+## main_test TestHandleIndexUsesNonceCSP 结果
+--- PASS: TestHandleIndexUsesNonceCSPWithoutInlineAttributes (0.00s)
+PASS
+ok  	github.com/Hermit-yu/OrangeCatPanel/panel/cmd/ocp-panel	(cached)

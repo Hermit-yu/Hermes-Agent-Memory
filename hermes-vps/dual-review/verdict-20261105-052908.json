@@ -1,0 +1,6 @@
+{
+ "ts": "20261105-052908",
+ "judge": "sensenova-6.8-flash-lite",
+ "answer": "1. **pass** — 证据列出 `/data/智妍的家/backup-20261105/` 下 `hermes-home`、`root-caches`、`home-web`、`opt-srv`、`etc-config`、`db` 六个块，且 `/dev/vdb1` 挂载于 `/data`，满足“位于 /data 分区、中文父目录、6 块齐全”。\n\n2. **pass** — 证据显示 `SOUL.md`、`memories`、`skills`、`cron`、`state`、`sessions` 六项均标记 `OK`，灵魂层六件核心齐全。\n\n3. **fail** — `honcho-pg.sql` 非 0 字节（2937925 字节）且有 `13` 表计数、`messages=685` 的证据，但未见 `pg-baseline.txt` 文件存在或写入记录，基线写入要求未获证据支持。\n\n4. **pass** — `docker-images.tar` 存在且 2.0G 非空，日志显示通过 `docker save -o ...` 生成，符合“自构建镜像必须 save，不能靠 pull”。\n\n5. **pass** — `docker-volumes.tgz` 存在且 31M 非空，日志显示通过 `tar czf ... -C /var/lib/docker volumes` 生成。\n\n6. **pass** — `etc-config` 下存在 `sub-store.service`、`sub-taoque-cert-renew.service`、`nezha-dashboard.service`、`nezha-agent.service` 等 systemd 服务文件，`letsencrypt` 目录完整，`horizon` 密钥文件存在且源权限为 `600`。\n\n7. **fail** — 证据标题声称“SHA256 复验全绿”，但实际内容未列出任何 `.sha256` 签名文件，也未给出 `sha256sum -c` 的逐块校验输出；签名文件存在与全绿校验均无证据。\n\n8. **pass** — `du -sh` 显示备份总盘口 `12G`，`/data` 为 `49G` 总量、已用 `12G`、可用 `35G`、使用率 `25%`，余量充足不超载。\n\nVERDICT=FAIL PASS_COUNT=6 FAIL_COUNT=2",
+ "machine": {}
+}

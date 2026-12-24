@@ -19,7 +19,7 @@
 | 5 | `projects/` | 各项目事实源 |
 | 6 | 顶层 `SOUL.md`/`MEMORY.md`/`USER.md` | **历史兼容入口**（旧流程引用，非权威；权威在 `hermes-vps/`） |
 
-**铁律**：自动同步脚本只碰 `hermes-vps/`（memory/SOUL.core/config），**绝不覆盖** `SOUL.master.md`。
+**铁律**：自动同步脚本按 `hermes-vps/SYNC-MANIFEST.md` 镜像九类内容（memory / SOUL / skills / scripts / cron / mistake-ledger / hooks-gates / dual-review / config 脱敏示例），**绝不覆盖** `SOUL.master.md`，**绝不镜像** `state.db*`、`auth.json`、`.env`、`gateway*` 等运行时状态与凭据。
 
 ---
 

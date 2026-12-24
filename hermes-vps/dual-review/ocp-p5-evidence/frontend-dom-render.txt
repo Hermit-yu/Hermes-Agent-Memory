@@ -1,0 +1,11 @@
+浏览器 DOM 实测（https://hermes.taoque.top/orangecat/，登录后）：
+- dash visible: True
+- secTerm exists: True
+- sidebar secTerm btn (data-target=secTerm): True
+- btnTermOpen: True
+- btnTermClose: True
+- termIn: True
+- termState: "未连接（终端能力默认关闭，需 agent 启用）"
+- termBox hidden: True（会话未开）
+- 点击侧栏 secTerm 后 section 可见: True
+- termIn rect 全 0 因 termBox 隐藏（未开会话，符合设计）

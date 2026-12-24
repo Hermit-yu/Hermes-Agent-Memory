@@ -1,0 +1,4 @@
+open: session_id=pty-1794731967557893732, state running
+input echo PTY-REAL-TEST-OK -> chunk 含 PTY-REAL-TEST-OK
+input pwd; exit -> state exited exit_code 0, chunk 含 / 与 EXIT_CODE=0
+offset 0->191, 续读空

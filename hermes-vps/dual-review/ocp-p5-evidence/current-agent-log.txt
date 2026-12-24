@@ -1,0 +1,1 @@
+Nov 15 16:41:47 taoque ocp-agent[95767]: ocp-agent listening on /run/ocp/agent.sock, 41 actions registered (pty=false)

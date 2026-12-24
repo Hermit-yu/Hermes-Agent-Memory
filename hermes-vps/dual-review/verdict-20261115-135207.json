@@ -1,0 +1,15 @@
+{
+ "ts": "20261115-135207",
+ "judge": "sensenova-6.8-flash-lite",
+ "answer": "VERDICT=PASS ACC=1.0 TRACE=1.0 COMP=1.0 EVQ=1.0 EFF=1.0 PASS_COUNT=10 FAIL_COUNT=0",
+ "machine": {
+  "verdict": "PASS",
+  "ACC": 1.0,
+  "TRACE": 1.0,
+  "COMP": 1.0,
+  "EVQ": 1.0,
+  "EFF": 1.0,
+  "PASS_COUNT": 10.0,
+  "FAIL_COUNT": 0.0
+ }
+}

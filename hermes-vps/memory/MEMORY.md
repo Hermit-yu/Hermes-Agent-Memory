@@ -61,3 +61,5 @@ hermes.taoque.top 控制台(11-11)：hermes-dashboard.service 绑 172.18.0.1:911
 9-11 点定时任务 10 分钟网格（12-24 哥哥立）：09:00 看板巡检(每日)、09:10 wiki-Lint(周一)、09:20 独立审计(周一)、09:30 wiki 自我进化(周一)、09:40 scout_pipeline(每日)、09:50 vaultwarden 检查(周一)、10:00 health_covers(每日)、10:10 hermes 版本检查(每月 1 号)。区间外不动：wiki 编译 07:00、热点周报 08:30、wiki 归档/备份周日 02:00/02:30、acme.sh 11:20。改 cron 用 crontab -l 合并式，禁整表替换。网格已由 scripts/agent-text-lint 的 cron_grid 检查兜底。
 §
 记忆字符上限(12-24)：MEMORY.md 与 USER.md 均 25000 字符。落点：/root/.hermes/config.yaml 嵌套键 memory.memory_char_limit / memory.user_char_limit（必须 `hermes config set memory.memory_char_limit 25000`，写顶层键会生成重复条目需 unset 清）；代码默认值 hermes_cli/config_defaults.py 同步改。超限拒写/批量合并/原子写逻辑不变。
+§
+Hermes CLI 沙箱隔离坑(12-24 实测)：`HERMES_HOME=<临时目录> hermes chat -q` 起不来——网关按 profile 名复用（host gateway 已服务 default），报「gateway exited with status 0 before it could serve」；要隔离实验必须用 `hermes --profile <新profile> chat -q "..." --oneshot -Q --max-turns N`（新建 profile 立即被网关服务，无需重启）。新 profile 的 skills/ 是实物拷贝不是软链，可整目录替换为空/软链。另：`--oneshot`/`-Q` 单查询模式下远端 git push 被审批门拦下（本地 commit 正常），测「推送成功」类任务要另设判据。

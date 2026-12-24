@@ -1,0 +1,88 @@
+{
+ "ts": "20261221-093524",
+ "judge": "sensenova-6.8-flash-lite",
+ "answer": "1. 1: pass — PASS\n2. 2: fail — FAIL\n3. 3: pass — PASS\n4. 4: pass — PASS\n5. 5: pass — PASS\n6. 6: pass — PASS\n7. 7: fail — FAIL",
+ "machine": {
+  "verdict": "FAIL",
+  "ACC": 0.71,
+  "PASS_COUNT": 5,
+  "FAIL_COUNT": 2,
+  "source": "itemize",
+  "fails": [
+   2,
+   7
+  ]
+ },
+ "items": {
+  "1": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  },
+  "2": {
+   "verdict": "fail",
+   "reason": "FAIL",
+   "samples": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "raw": "FAIL || FAIL || FAIL"
+  },
+  "3": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  },
+  "4": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  },
+  "5": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  },
+  "6": {
+   "verdict": "pass",
+   "reason": "PASS",
+   "samples": [
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "raw": "PASS || PASS || PASS"
+  },
+  "7": {
+   "verdict": "fail",
+   "reason": "FAIL",
+   "samples": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "raw": "FAIL || FAIL || FAIL"
+  }
+ }
+}

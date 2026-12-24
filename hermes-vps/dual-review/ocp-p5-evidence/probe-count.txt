@@ -1,0 +1,2 @@
+total=27 ok=27
+pty.list ok= True

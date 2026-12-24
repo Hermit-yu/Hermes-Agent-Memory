@@ -1,0 +1,3 @@
+a430b2c P5: 受控终端(PTY)与进程操作
+e1c107b fix(ui): 指标卡平均间隔铺满整行（metric-grid 改固定4列均分）
+c86697d feat(ui): 概览页板块与分块展示同步演示站 panel.kejilion.pro
