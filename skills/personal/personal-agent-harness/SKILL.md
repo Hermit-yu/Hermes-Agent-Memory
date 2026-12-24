@@ -158,6 +158,17 @@ Prioritize automation for the points where "missing the rule causes real harm or
 
 Style-preference rules stay **soft constraints** unless the user explicitly asks for enforcement. Mechanized enforcement targets **safety, permissions, scope, and evidence** — not every piece of conversational phrasing.
 
+### 6b. Prove a text rule earns its context before keeping it
+
+"Mechanize, then delete the prose" only covers rules that CAN be mechanized. The remaining judgment rules must be justified by evidence, not by "it feels important":
+
+- **Duplicate authority is the default failure mode.** If a script, a lint, or a memory entry already carries the rule, the same prose in the root instruction file is pure per-call overhead. Replace it with a one-line pointer to the executable carrier.
+- **Measure the cost, don't argue it.** First-call input tokens (`API call #1: ... in=<N>` in each condition's `agent.log`) give the exact resident-prompt cost; an A/B/C ablation gives the benefit. Cost with no measured benefit = delete.
+- **Pre-register the deletion rule before the first run** ("delete the section unless condition A beats the minimal condition by ≥2 points"). Post-hoc criteria turn an audit into advocacy.
+- **Expect a floor effect and report it as the finding.** When the repository already ships the executable version and memory already states the rule, even the zero-instruction condition scores full marks. That is the conclusion — do not invent a harder task to force a difference.
+- **Text-heavy instructions can actively hurt.** Full-instruction conditions sometimes produce "ask instead of act" on routine work. Keep one explicit line separating routine work (finish it, then report) from destructive work (confirm first).
+- Harness mechanics — profile isolation, sandbox layout, objective probes, blind judging, leak audit: `references/agent-text-ablation.md`.
+
 ### 7. Design Staged Integration
 
 Use small, reversible stages. The recommended default order:
@@ -262,6 +273,7 @@ Periodic audit: re-run the five-dimensional diagnosis on a fixed cadence — not
 
 - `templates/harness-gap-matrix.md` — reusable template for the assessment report the user reviews (used before integration).
 - `references/honcho-db-sync.md` — DB sync procedure: 21-char public_id constraint, insert pattern, recallSync/per-directory settings, service verification (`honcho status`, `/docs`, auth/filter endpoints), troubleshooting (`initializing` -> restart with LLM key).
+- `references/agent-text-ablation.md` — how to prove whether a resident text rule is worth its context: three-condition design, task selection, objective probes, blind judging, token-cost measurement, leak audit, pre-registered deletion rules, and the failure modes that invalidate a run.
 
 ## Revision Log
 

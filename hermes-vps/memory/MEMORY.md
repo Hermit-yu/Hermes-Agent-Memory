@@ -14,7 +14,7 @@
 §
 PHP RCE(CVE-2026-109618/19)已处置(10-22)：38 php 容器 8.3.31→8.5.12(kjlion，新版 listen 回退 TCP 9000，已挂 zz-socket.conf 钉回 socket)；139 ldnmp-php→8.5.12（compose 备份 /opt/ldnmp/docker-compose.yml.bak-20261022）。回滚锚点：本机 kjlion/php:8.3.31-rollback-20261022、139 php:8.4.27-rollback-20261022。php74 已 stop+restart=no；167 已过期不续费。
 §
-换机恢复 kit(10-23 封存)：ops/RECOVERY-RUNBOOK.md=8 步重建；密钥在 services/vault/hermes-secrets-20261023.tar.gz.enc（AES-256-CBC/PBKDF2，13 项），密码离线存 /root/.hermes/cache/scratch/vault-password-20261023.txt(600，不入 git)。纪律：明文密钥永不进 git，提交前 D3 全树扫；ufw 改完当场 canary。换机后：新 IP 写 ops/dns-notes.txt + 旧私钥 GitHub 撤权。
+换机恢复 kit(2026-12-25 重打)：ops/RECOVERY-RUNBOOK.md + scripts/recovery-check.py（就绪自检，exit0=可换机）+ scripts/vault-build.sh（重打密钥包）。密钥包 services/vault/hermes-secrets-<日期>.tar.gz.enc（AES-256-CBC/PBKDF2 iter 200000，解包必须带 -iter 200000，否则报错当损坏）；密码唯一副本 /root/.hermes/vault-passwords/vault-current.txt（600，不入 git，需离线另存）。复原：clone → bash hermes-vps/restore.sh <密码> → 再跑 recovery-check；演练实测 RTO 25-40 分钟。已知短板：state 快照陈旧(历史回退)、月备份同机、仓库 PUBLIC。纪律：明文密钥永不进 git，提交前 D3 全树扫；ufw 改完当场 canary。换机后：新 IP 写 ops/dns-notes.txt + 旧私钥 GitHub 撤权。
 §
 交付质量门（2026-10-26 视频任务确立，跨任务适用）：成品交付前多轮自审+迭代（抽帧/全量对账，修完复验）；自取素材（配乐/参考）核实版权并署名；成品与参考素材同目录区别命名。
 §

@@ -7,14 +7,23 @@ description: 把 VPS Hermes（智妍）的运行时记忆与核心人格同步�
 
 ## 用途
 
-备份落在 `Hermit-yu/Hermes-Agent-Memory` 私有仓库的 `hermes-vps/`：
+备份落在 `Hermit-yu/Hermes-Agent-Memory` 仓库（**先 `gh repo view --json visibility` 查可见性**：它可能被设成 PUBLIC，人格/记忆/审计报告全网可读，加密包也暴露在公网；发现是 public 要先告知用户再决定是否改私有）。同步口径以仓库 `hermes-vps/SYNC-MANIFEST.md` 为准，九类单向镜像：
 
-- `hermes-vps/memory/` ← `/root/.hermes/memories/`
-- `hermes-vps/SOUL.core.md` ← `/root/.hermes/SOUL.md`（每轮加载的短版核心人格）
-- `hermes-vps/SOUL.md` ← 核心人格兼容镜像
-- `hermes-vps/SOUL.master.md` = 完整人格母本，由 Hermes-Agent-Memory 维护；自动同步脚本**不得覆盖**
+| 类别 | 活侧 | 仓库 |
+|---|---|---|
+| 记忆 | `memories/` | `hermes-vps/memory/` |
+| 人格 | `SOUL.md` | `hermes-vps/SOUL.md`、`hermes-vps/SOUL.core.md`、`SOUL.md`（`SOUL.master.md` 母本**不得覆盖**） |
+| 技能 | `skills/` | `skills/`（排除 `.hub/`、`.locks/`、`cache/`、`.curator_*`、`.usage.json`） |
+| 脚本 | `scripts/*.sh` | `scripts/`（只增改，不删仓库独有工具） |
+| cron | `cron/jobs.json` | `hermes-vps/cron/` |
+| 账本 | `mistake-ledger/` | `hermes-vps/mistake-ledger/` |
+| 治理钩子 | `hooks-gates/` | `hermes-vps/hooks-gates/` |
+| 裁判 | `dual-review/` | `hermes-vps/dual-review/`（排除 `evidence-*/`） |
+| 配置 | `config.yaml` | `hermes-vps/config.yaml.example`（`scripts/sanitize-config.py` 脱敏） |
 
-排除：`*.bak*`、`*.lock`、`*.db*`。
+绝不镜像：`state.db*`、`sessions/`、`logs/`、`cache/`、`tools/`、`installs/`、`profiles/*/state.db`、`auth.json`、`.env`、`gateway*`、`kanban.db*`、`_archive/`、`state-snapshots/`（会话历史的**加密快照**是唯一例外，见「会话历史快照」节）。
+
+一致性用两条命令判定，别靠肉眼：`bash scripts/hermes-memory-sync.sh --check`（预演，应「无变化」）+ `python3 scripts/sync-verify.py`（按排除清单双向比对，exit 0 = 全一致）。
 
 ## 权威来源
 
@@ -41,12 +50,47 @@ bash /root/.hermes/scripts/hermes-memory-sync.sh "可选自定义 commit 信息"
 - 无变更不产生空提交。
 - 不 force-push。
 - `pull --rebase` 冲突时自动 `--abort` 并交人工处理。
-- 自动脚本只同步 `memory/`、`SOUL.core.md` 与兼容 `SOUL.md`，不修改 `SOUL.master.md`。
+- 自动脚本镜像九类（见上表），但**不修改** `SOUL.master.md`。
+- **脚本同步自身时必须临时文件 + `mv` 原子替换**：活侧脚本目录同步到仓库时，如果被复制的是**正在执行的那个脚本**，`cp -f` 直接覆写会让 bash 读到半截（bash 按需读文件，不是一次性加载），表现是脚本在某一节突然无声退出、exit code 仍为 0，日志停在中间一行。写成 `cp -f src dst.tmp.$$ && mv -f dst.tmp.$$ dst`。
 - 本同步属用户已授权的日常外部同步；若用户撤销，应停止定时任务。
 - **重建 crontab 用合并式，禁用整表替换**：`echo "new" | crontab -` 会把整张 crontab 替换成一行（曾把 acme.sh --cron 续证行清掉，证书会静默过期）。重建定时任务必须 `crontab -l 2>/dev/null | { 原有行; 新行; } | crontab -` 或 `crontab -l | grep -v 旧pattern; echo 新行 | crontab -`（先读后合并去重），写完 `crontab -l` 逐行核对 acme 等非同步条目还在。acme.sh 续证属"机器级"条目（漏了证书静默过期），任何重建 crontab 后都要当场核对。
 - **MIRROR 镜像前挡出含活凭据的实体**：活侧 skills 若混入 `.env` 实体文件（含真 API key，如 sn-env/.env 被 37 个 sn-* 软链指向），逐字节 MIRROR 会把活凭据送进 git。sync 前先 `find <镜像源> -name '*.env' -type f` 找实体（软链 `-type l` 安全，git 存 mode 120000 路径文本），实体加 `.gitignore` 挡出 + 生成 `env.example` 占位（key 打码、非敏感值保留）+ 本地镜像一份占 `verify` 的 R→L 孤儿。提交后必须 `git ls-tree -r HEAD` 逐 blob 核对 .env 存的是软链文本而非真文件（`git cat-file -p` 跟软链会读到活侧目标、造成"含 key"假阳性，要看 mode 120000 才准）。
 - **重建后对称收口**：verify.py 可能报 `runtime.cfg`/`memories` GAP（同步脚本只 rsync memory/SOUL，不碰 runtime/config.yaml）；收口时 `cp -f /root/.hermes/config.yaml hermes-vps/runtime/config.yaml` 补齐，再跑 verify 到全 ✓。
 - 访问前必须验证 SSH (`ssh -T git@github.com`); 若 crawl/extract 失败，必须报告失败并切换到 SSH/clone 验证，不能假装成功读取。
+
+## 换机就绪自检（被问"现在能不能换宿主机"时先跑这个）
+
+别拿"仓库全绿"当答案：仓库自洽只证明**已有条目**对得上，不证明凭据齐、脚本没断、快照不旧。判定入口：
+
+```bash
+python3 scripts/recovery-check.py     # exit 0 = 可以换机；非 0 = 有阻断项
+```
+
+它逐项实测：密钥包能否解开 + MANIFEST 校验、活侧 `.env` 每个键是否都在包内、`restore.sh` 引用的路径是否都还在、工作件（记忆/人格/技能/cron/账本/AGENTS）是否齐、快照与备份年龄。
+
+必知坑：
+- **解密必须带 `-iter 200000`**：`openssl enc -d -aes-256-cbc -pbkdf2` 默认迭代次数不同，解出来是垃圾，`tar` 报错，看起来像"密码错/包损坏"。先试 `-iter 200000`，再怀疑密码。
+- **密钥包会残**：旧包可能只收了 6 个键，缺当前主模型的 `SENSENOVA`/`AGNES` key，换机后代理直接失联。发现缺键用 `bash scripts/vault-build.sh` 重打（`PBKDF2 200000`，收录 `.env`/`config.yaml`/`auth.json`/SSH/acme/sub-store/install_id），旧的 `.enc` 可留作历史。
+- **密码只有一份副本就是单点**：`/root/.hermes/vault-passwords/vault-current.txt` 在本机，本机报废 = 包永远打不开。每次换机/重打后提醒用户离线另存（密码管理器/纸质）。
+- **restore.sh 会因仓库重组而断**：`set -e` 下 `cp` 一个被归档的路径就整个退出。仓库搬文件（如把 `hermes-vps/MEMORY.md` 归档）后，重跑 `recovery-check.py` 的"复原脚本"项。
+- **复原演练法**：把 `restore.sh` 里的系统路径（`/home/web/certs`、`/opt/sub-store`、`/etc/systemd/system`、`crontab`、`docker`、`systemctl`、`ufw`）用 `sed` 重定向到 `/tmp` 后整跑一遍，再核对产物清单（记忆/SOUL/.env 键数/config/auth.json/ssh/cron/state.db 消息数/skills 项数）。这是唯一能发现"verify 绿但 restore 脚本自己坏"的方法。实测 RTO 25–40 分钟（大头是装 hermes 与首次启动验收）。
+
+## 会话历史快照（state.db → 仓库，必须加密）
+
+换机后要保留对话连续性，就得把 `state.db` 进仓；但它是**全部聊天记录**，而仓库可能 PUBLIC。规则：
+
+```bash
+sqlite3 /root/.hermes/state.db "VACUUM INTO '/tmp/state.db'"   # 一致性副本，不受 WAL 影响
+gzip -9 -c /tmp/state.db | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+  -pass file:/root/.hermes/vault-passwords/vault-current.txt \
+  > services/state-snapshot/state-$(date +%Y%m%d).db.gz.enc
+```
+
+- 用**与密钥包同一把密码**，restore 侧不用多记一个秘密；`restore.sh` 解密后 `gunzip` 回 `$TGT/.hermes/state.db`。
+- `sessions/`、`shared-state.db`、`kanban.db` 同法加密；**只留最新一份**（旧快照删掉，否则仓体积滚雪球）。
+- sync 脚本检测快照超过 30 天自动刷新；`recovery-check.py` 验证快照能解密，解不开 = FAIL。
+- 体积参考：4 万条消息 ≈ 78MB 加密件，GitHub 会告警 GH001 大文件（未超 100MB 单文件限制），属正常。
+- **历史里的明文快照是隐患**：曾经未加密提交过的 `state-*.db.gz` 就算现在删了，仍在 git 历史里（公开仓库 = 已泄露）。清除必须重写历史 + force push，**先问用户**，不要自己动手。
 
 ## 恢复方式
 

@@ -26,7 +26,8 @@ PAIRS = [
 # 运行时状态：不同步，也不算差异
 IGNORE_DIRS = {".git", "__pycache__", "node_modules", ".locks", "cache", ".hub", "evidence-ai-slice-20261115",
                "evidence-demo-full-20261115", "evidence-slices-b-e-20261115"}
-IGNORE_FILES = {".curator_ledger.jsonl", ".curator_state", ".usage.json"}
+IGNORE_FILES = {".curator_ledger.jsonl", ".curator_state", ".usage.json",
+                "ticker_heartbeat", "ticker_last_success"}
 IGNORE_SUFFIX = (".lock", ".db", ".db-wal", ".db-shm", ".pyc", ".log", ".bak")
 
 # scripts 与 skills 目录里仓库独有（活侧没有对应物）

@@ -34,6 +34,8 @@ DRY=""; [ "$MODE" = check ] && DRY="--dry-run"
 CHANGES=""
 
 log(){ echo "[$(date +'%F %T')] $*" | tee -a "$LOG"; }
+# 任何一步失败都留痕（旧版静默中断，日志只写到一半就没了）
+trap 'rc=$?; log "ERROR 第 $LINENO 行失败 rc=$rc（已中止，未提交）"; exit $rc' ERR
 mkdir -p "$(dirname "$LOG")"
 
 # sync_dir <label> <src> <dst> [excludes...]
@@ -120,7 +122,7 @@ if [ -f "$LIVE/config.yaml" ]; then
 fi
 
 # ---- 9.5 会话历史快照（超过 30 天自动刷新，VACUUM+gzip，只留最新一份）----
-SNAPF=$(ls -1t "$REPO"/services/state-snapshot/state-*.db.gz 2>/dev/null | head -1)
+SNAPF=$(ls -1t "$REPO"/services/state-snapshot/state-*.db.gz.enc 2>/dev/null | head -1 || true)
 if [ -z "$SNAPF" ] || [ $(( ( $(date +%s) - $(stat -c %Y "$SNAPF") ) / 86400 )) -ge 30 ]; then
   if [ "$MODE" = apply ]; then
     bash "$REPO/scripts/state-snapshot.sh" 2>&1 | tail -3 | sed 's/^/  /' | tee -a "$LOG"
