@@ -1,3 +1,8 @@
+---
+name: knowledge-base
+description: "Tencent IMA 知识库 OpenAPI：目录/笔记/文档的搜索、读取、导入、批量管理（openapi/wiki/v1）。"
+---
+
 # Knowledge Base (知识库)
 
 API base path: `openapi/wiki/v1` — 完整数据结构和接口参数详见 `references/api.md`。

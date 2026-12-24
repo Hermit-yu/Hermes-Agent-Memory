@@ -25,19 +25,35 @@ rsync -a --delete \
 [ -f "$SRC_SOUL_CORE" ] && cp -f "$SRC_SOUL_CORE" "$DEST/SOUL.md"
 log "COPY_OK -> $DEST (memory + core SOUL; master preserved)"
 
-# 3. D3 敏感串拦截。
+# 3. D3 敏感串拦截（命中即中止；allowlist=已知误报，来源 scripts/agent-text-lint/manifest.json）。
+# 2026-12-24 修正：命中文件不再 rm（旧行为会删掉合法测试 fixture），改为保留+中止+人工审查。
 cd "$REPO"
 PAT='sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN OPENSSH PRIVATE KEY-----'
+ALLOWLIST=$(python3 -c "
+import json
+try:
+    m = json.load(open('/root/Hermes-Agent-Memory/scripts/agent-text-lint/manifest.json'))
+    for p in m.get('d3', {}).get('allowlist', []):
+        print(p)
+except Exception:
+    pass" 2>/dev/null || true)
 HITS=$(grep -rlE "$PAT" hermes-vps/ 2>/dev/null || true)
+FAILHITS=""
 if [ -n "$HITS" ]; then
-  log "ABORT: 检测到疑似 D3 敏感串，已中止 push；命中文件："
-  echo "$HITS" | tee -a "$LOG"
-  git checkout -- hermes-vps/ 2>/dev/null || true
-  echo "$HITS" | xargs rm -f 2>/dev/null || true
-  log "已清除命中文件，未推送任何内容"
+  while IFS= read -r f; do
+    [ -z "$f" ] && continue
+    if printf '%s\n' "$ALLOWLIST" | grep -qxF "$f"; then
+      log "D3 allowlist hit (已知误报，跳过): $f"
+    else
+      FAILHITS="$FAILHITS $f"
+    fi
+  done <<< "$HITS"
+fi
+if [ -n "$FAILHITS" ]; then
+  log "ABORT: 检测到疑似 D3 敏感串（非 allowlist 文件），已中止 push，文件保留待人工审查：$FAILHITS"
   exit 2
 fi
-log "SCAN_OK 无敏感串"
+log "SCAN_OK 无敏感串（或仅 allowlist 误报）"
 
 # 4. 幂等提交。
 git add -A hermes-vps/
@@ -50,7 +66,7 @@ fi
 BR=$(git rev-parse --abbrev-ref HEAD)
 git -c user.name="ziyan-vps" -c user.email="hermit-yu@users.noreply.github.com" \
     commit -m "$MSG" >> "$LOG" 2>&1
-if ! git pull --rebase origin "$BR" >> "$LOG" 2>&1; then
+if ! git pull --rebase --autostash origin "$BR" >> "$LOG" 2>&1; then
   log "REBASE_CONFLICT 需人工处理，已停止（未 push）"
   git rebase --abort 2>/dev/null || true
   exit 3

@@ -132,14 +132,25 @@ verify 证的是仓侧自洽，restore 侧每一步都要有对应动作；缺�
 4. 全树文本替换旧名→新名（仓内文件 + `/root/.hermes` 活侧镜像目录 + SOUL），**别动**运行态 log/cache/sessions/curator。替换活侧时只限 verify 镜像的目录（memories/skills/pending/workspace/SOUL.md），一次 `grep -rl` 枚举再逐文件 sed，别整棵 .hermes 无差别替换。
 5. 改完跑 verify：若某 `MIRROR` 条 GAP，多半是"仓侧正文已改、活侧没改"（或反之）→ 把活侧对应镜像目录做同样的文本替换，再跑，直到全 ✓。
 
+## 本地仓库路径迁移（仓库在磁盘上搬家，不动远端名）
+
+远端没改名、但 clone 目录从旧位置搬走时，记忆与 skills 里写的旧路径全部失效，而 verify/diff 都不会报——它们只比对仓侧与活侧，不校验"文档里提到的路径是否真实存在"。所以"路径不对"只能靠人问出来或靠开工前的存在性检查发现。
+
+1. **先取事实再改**：`ls -d <旧路径>` 确认不存在，再对候选目录 `git -C <候选> remote get-url origin` 确认真的是那个仓库（别拿同名目录当答案）。同时查清"会话默认 cwd"与"操作工作区"是两件事：没有全局 workspace 配置时 cwd 就是 HOME（`/root`），而操作区是仓库下的 `Workspace/`。
+2. **扫描范围**：`/root/.hermes/memories/{MEMORY,USER}.md`、顶层 `/root/.hermes/{MEMORY,USER}.md`（Layer-1，与 memories/ 不同源，两份都要改）、`/root/.hermes/skills`（**排除 `.archive/`**，归档记录按原样保留）。
+3. **按行替换，跳过"旧路径已不存在"的说明行**：路径迁移的教训常常被写成"旧路径 X 已不存在，现为 Y"——整串 sed 会把这类说明也改掉，让记录自相矛盾。用脚本逐行判断，含否定说明的行跳过。
+4. **替换后逐条校验目标真实存在**（`os.path.exists`）：把旧路径换成另一个同样不存在的路径比留着旧路径更糟——看起来对、实际指向空，下次不会再有人去查。指向**已下线服务**的路径（如 honcho 的 `Workspace/honcho-local/`）不要改成新前缀假装有效，在该文档头部加一条历史注（日期 + 已拆除 + 目录不存在），正文保留原样。
+5. **语义错位比路径错更难发现**：批量替换后必读改过的句子——例如"仓库必须与活侧(<路径列表>)一致"这类句子，替换会把它变成"仓库与仓库一致"。改完 grep 一遍关键行，逐条读语义。
+6. **收口**：`rsync -a --delete` 记忆目录 + `cp -f` 顶层 `MEMORY.md`/`USER.md` 到 `hermes-vps/` + rsync skills 树 → 双向 diff 为空 → D3 扫描 → verify 全 ✓ → commit/push。
+
 ## 全量一致性（哥哥总纲：仓库内容始终 = 家里活侧）
 
-哥哥一句话：`/root/Hermes-Agent-Memory`（git）必须始终与活侧（`/root/Hermes-Agent-Memory`、`memories/`、`skills/`、`SOUL`）高度一致。上面 `hermes-vps/` 只是灾难恢复子集；全量对齐是独立一类活，步骤固定：
+哥哥一句话：`/root/Hermes-Agent-Memory`（git）必须始终与活侧（`/root/.hermes/memories`、`/root/.hermes/skills`、`/root/.hermes/SOUL.md`）高度一致。上面 `hermes-vps/` 只是灾难恢复子集；全量对齐是独立一类活，步骤固定：
 
 1. **盘点分叉**：`diff -rq <活侧> <仓库> --exclude=.git --exclude=<嵌套仓...>`。三分类：仅活侧有（须同步进仓库）、仅仓库有（定性：权威件/镜像件=预期存在，不算分叉）、内容不同（须单向 活侧→仓库 补）。活侧是仓库子集时，"仅活侧有"应为 0。
-2. **嵌套 git 仓挡出（关键）**：活侧里含 `.git` 的目录（如 `Workspace/kpanel-source`、`argon-theme-source`）是独立仓，git 无法把它们的 `.git` 提交进外层仓——会变 gitlink 指向本地 commit，换机 restore 即断。处理：`.gitignore` 锚定路径排除（`/Workspace/kpanel-source/` 前导斜杠）+ 在 `Workspace/MANIFEST.md` 登记 re-clone 坐标（remote url + branch + head short sha，`git -C <dir> remote get-url origin` 取），内容照 MANIFEST 纪律"不入 git、登记精确版本即对称"。`git check-ignore -v <仓内路径>` 验证排除生效。
+2. **嵌套 git 仓挡出（关键）**：先**全仓**扫一遍 `find <仓库> -maxdepth 4 -name .git -type d`，别只看 `Workspace/`——`hermes-vps/plugins/` 下第三方插件的安装方式同样是独立 git 仓（如 superpowers）。活侧里含 `.git` 的目录（如 `Workspace/kpanel-source`、`argon-theme-source`）是独立仓，git 无法把它们的 `.git` 提交进外层仓——会变 gitlink 指向本地 commit，换机 restore 即断。处理：`.gitignore` 锚定路径排除（`/Workspace/kpanel-source/` 前导斜杠）+ 在 `Workspace/MANIFEST.md` 登记 re-clone 坐标（remote url + branch + head short sha，`git -C <dir> remote get-url origin` 取），内容照 MANIFEST 纪律"不入 git、登记精确版本即对称"。`git check-ignore -v <仓内路径>` 验证排除生效。若 gitlink 已经被 `git add` 暂存，必须 `git rm -r --cached -f <路径>` 才移得掉——不加 `-f` 会因暂存内容与 HEAD、工作树都不同而拒绝删除；删完 `git ls-files -s | awk '$1=="160000"'` 应为空。
 3. **单向同步**（`--delete` 只用于活侧自有子树，不碰仓库权威件）：嵌套仓外的活侧内容 rsync 进仓库；运行时镜像 `hermes-vps/memory/USER.md`、`hermes-vps/runtime/config.yaml` 用 `cp -f` 补到与活侧一致（对称收口纪律）。
-4. **敏感串 + 软链核验**：`git grep -lE <D3 PAT> --cached` 扫暂存区（非工作树，扫的是真 blob）；`.env` 全应为软链（`git ls-files -s | awk '$1=="120000"'` 计数 = 跟踪 .env 总数）。嵌套仓的 test fixture 假 key 属已知，排除嵌套仓后应 clean。
+4. **敏感串 + 软链核验**：`git grep --cached -lE "<D3 PAT>" -- <路径>` 扫暂存区（非工作树，扫的是真 blob）。**`--cached` 必须写在表达式之前**，写成 `git grep -lE <PAT> --cached` 会报 `fatal: unable to resolve revision: --cached`（git 把尾部的它当成了 revision），看起来像“没命中”；失败时先看 exit code，别把报错当 clean。`.env` 全应为软链（`git ls-files -s | awk '$1=="120000"'` 计数 = 跟踪 .env 总数）。嵌套仓的 test fixture 假 key 属已知，排除嵌套仓后应 clean。
 5. **收口 = 双向 diff 到零实质分叉**：`diff -rq <活侧> <仓库> --exclude=.git --exclude=<嵌套仓...> | grep -E '^Only in <活侧>|^Files'` 应为空；"仅仓库有"的权威件（`SOUL.master.md`/`AGENTS.md`/`hermes-vps/` 等）预期存在、不算违规。工作树 `git status --short` 应为 0（无残留未提交）。全绿才 commit + `pull --rebase` + `push`。
 6. **同名记忆文件可能有多份副本，覆盖前先枚举**：仓库里常同时存在顶层 `MEMORY.md`/`USER.md`/`SOUL.md` 与 `hermes-vps/memory/MEMORY.md`、`hermes-vps/SOUL.core.md`。只覆盖其中一份等于把分叉藏进仓库——下次从另一份恢复会拿到旧版，而且因为 diff 只看你动过的那份，lint/verify 都不会报。先枚举再对齐：
    ```bash

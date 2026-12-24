@@ -1,6 +1,6 @@
-description: |
-  Writing documents for agents (Matt Pocock). Use when creating or editing skills,
-  or modifying AGENTS.md / CLAUDE.md / any doc agents consume.
+---
+name: writing-for-agents
+description: "Writing docs agents consume: skills, AGENTS.md/CLAUDE.md, references. New skill, edit, library audit, or image-gen pipeline."
 metadata:
   author: "Matt Pocock"
   source_repo: "https://github.com/mattpocock/skills"

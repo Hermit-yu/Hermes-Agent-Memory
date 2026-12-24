@@ -258,6 +258,8 @@ hides.
 - **Profile-safe paths** — `get_hermes_home()` in code, `$HERMES_HOME` when resolving paths in a session.
 - **Never hand-edit `config.yaml` for the user** — use `hermes config set KEY VAL`; a stray indent can corrupt the file and break the live gateway. Parameter names live in `references/configuration.md` (e.g. `agent.max_turns` = max agent steps; not `max_steps`); verify with `hermes config get` after setting. `patch`/`write_file` 对 `~/.hermes/config.yaml` 会被**硬拒**（返回 "Refusing to write to Hermes config file"）——这是护栏不是工具故障，直接改走 `hermes config set`；改完逐项 `hermes config get` 读回并与基线比对，确认只动了目标键（升级/迁移后尤其要查 `model.default`、`updates.*` 这类会被顺带改掉的键）。
 
+  **嵌套键必须用点号全路径。** `hermes config set memory_char_limit 25000` 会在 config.yaml 末尾追加一个**顶层** `memory_char_limit:`，而真键在 `memory:` 段下——命令回显成功，`config get memory.memory_char_limit` 仍是旧值。正确写法 `hermes config set memory.memory_char_limit 25000`；已写错的用 `hermes config unset memory_char_limit` 清掉，再 `grep -n` 确认文件里只剩嵌套那一行。`hermes config get` 一次只收一个键（传两个 = argparse usage error）。记忆上限键名：`memory.memory_char_limit` / `memory.user_char_limit`（同时记得 `max_summary_chars` 类阈值是另一回事）。改这类上限还要同步 `hermes_cli/config_defaults.py` 的内置默认值，否则新装/新 profile 会静默退回旧默认。
+
 - **Some config is read once at process start, so "applied" ≠ "in effect".** The
   kanban dispatcher resolves `dispatch_interval_seconds` into a local variable
   when its watcher boots and never re-reads it — `hermes config get` returning

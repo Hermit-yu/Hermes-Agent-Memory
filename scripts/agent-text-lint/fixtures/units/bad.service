@@ -1,0 +1,9 @@
+[Unit]
+Description=bad
+Documentation=file:///nonexistent/DOC.md
+After=network-online.target
+[Service]
+ExecStart=/bin/true
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

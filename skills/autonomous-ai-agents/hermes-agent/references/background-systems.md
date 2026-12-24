@@ -82,6 +82,17 @@ the `cronjob` tool, the `hermes cron` CLI (`list`, `add`, `edit`,
   failure — re-trigger detached and poll, instead of reporting it failed.
   After `cron edit`, reload `jobs.json` and confirm the new prompt persisted,
   jargon-free, with schedule/deliver unchanged.
+- **Reschedule by full round-trip, not partial update.** List the jobs first and
+  carry the original `prompt` / `skills` / `workdir` / `monitor` back in the update
+  payload, changing only `schedule`; a partial payload is a whole-record write, so
+  an omitted field is a cleared field. Then re-list and read `next_run_at` for each
+  job — the schedule string echoing back is not proof the next run moved.
+- **Stagger same-hour jobs; the user wants 9–11 点 each 10 minutes apart.** Multiple
+  LLM-backed cron jobs firing on the same minute collide on the model quota and
+  rate-limit each other. Keep the slot map (09:00 / 09:10 / … / 10:10) when adding
+  or moving a job, and when the user asks to "错开", move every job in the window,
+  not just the new one. Jobs outside the window (early-morning compiles, weekly
+  archive, cert renewal) stay put — don't sweep them into the stagger.
 
 ### Monitor mode (change-gated cron)
 

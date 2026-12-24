@@ -1,3 +1,8 @@
+---
+name: notes
+description: "Tencent IMA 笔记 OpenAPI：搜索/列表/读取/新建/追加/插图（openapi/note/v1），写前必须校验 UTF-8 合法。"
+---
+
 # Notes (笔记)
 
 > ⛔ Before ANY write (`import_doc`/`append_doc`): validate ALL string fields (`content`, `title`) are legal UTF-8.

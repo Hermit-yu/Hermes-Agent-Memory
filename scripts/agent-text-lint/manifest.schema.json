@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-text-lint/manifest.schema.json",
+  "title": "Agent text asset manifest",
+  "type": "object",
+  "required": ["version", "repo_root", "live_side", "assets", "cron_grid"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "repo_root": {"type": "string"},
+    "live_side": {
+      "type": "object",
+      "required": ["memories_dir", "skills_dir", "soul"],
+      "properties": {
+        "memories_dir": {"type": "string"},
+        "skills_dir": {"type": "string"},
+        "soul": {"type": "string"}
+      }
+    },
+    "d3": {
+      "type": "object",
+      "properties": {
+        "scan_git_tracked": {"type": "boolean"},
+        "symlinks_are_safe": {"type": "boolean"},
+        "extra_patterns": {"type": "array", "items": {"type": "string"}},
+        "allowlist": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "class"],
+        "properties": {
+          "path": {"type": "string"},
+          "class": {
+            "enum": ["repo-doc", "repo-tooling", "live-mirror", "live-memory", "live-soul", "archive"]
+          },
+          "active": {"type": "boolean", "default": true},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "cron_grid": {
+      "type": "object",
+      "required": ["window", "min_gap_min", "hermes_jobs", "system_participants"],
+      "properties": {
+        "window": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {"type": "string", "pattern": "^([01]?\\d|2[0-3]):[0-5]\\d$"}
+        },
+        "min_gap_min": {"type": "integer", "minimum": 1},
+        "hermes_jobs": {"type": "string"},
+        "system_participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "cron"],
+            "properties": {
+              "name": {"type": "string"},
+              "cron": {"type": "string"},
+              "is_agent_task": {"type": "boolean", "default": true}
+            }
+          }
+        }
+      }
+    },
+    "service_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unit", "rule"],
+        "properties": {
+          "unit": {"type": "string"},
+          "rule": {"enum": ["restart_always", "oneshot", "any"]},
+          "bridge_bound": {"type": "boolean"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "stale_path_whitelist": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "absolute path prefixes allowed to be mentioned in memory even if currently absent on disk"
+    }
+  }
+}

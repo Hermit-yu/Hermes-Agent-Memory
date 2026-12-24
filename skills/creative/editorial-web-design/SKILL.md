@@ -1,6 +1,6 @@
 ---
 name: editorial-web-design
-description: Reusable design and implementation methodology for content-curation, editorial, knowledge-library and best-practice websites. This skill should be used when planning, designing, refactoring or reviewing a site whose core job is moving a reader from a question to a trustworthy, traceable practice. Covers information architecture, page structure, visual tokens, component specs, interaction patterns, content standards, responsive behavior, maintainability, decision principles, parameterization and a reuse checklist. Abstracted from the GuanFu site and expressed as transferable method; apply to other projects by substituting the parameters in references/07.
+description: "Design methodology for content-curation/editorial/knowledge-library sites: IA, page structure, visual tokens, component specs, content standards, reuse checklist."
 agent_created: true
 ---
 

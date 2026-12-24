@@ -1,4 +1,4 @@
-﻿---
+---
 name: git-sync-guard
 description: Safely run bilateral workspace sync (status, stage, commit, pull --rebase, push) with guardrails that exclude local/private transient paths and avoid noisy or accidental commits.
 ---

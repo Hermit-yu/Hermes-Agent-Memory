@@ -14,6 +14,7 @@ description: "CJK/中文路径与活系统备份防错。Use when 命令含中�
    echo "$B"          # 用之前必须打印
    ```
    find 的模式（-name）只用 ASCII 段；maxdepth 按实际嵌套层给足（父目录是 CJK 名且目标在里面，-maxdepth 1 抓不到，必须 2）。
+   **Python/脚本同理**：不要 `os.path.join(BASE, "中文目录名")` 手拼，改用 `os.walk(BASE)` 收集后按 `"中文目录名" in path` 过滤——子目录可能嵌在更深的层级（如 `articles/倪海厦/人纪-3-xxx/`），手拼的层级少一层就是 FileNotFoundError，而报错行看着完全正常。
 2. **变量未解析成功 = 禁止一切写操作**。`[ -n "$B" ] && [ -d "$B" ]` 先过，再用。空变量 + `rm -rf "$B"/x` = 删到根（2026-11-05 差点发生：TARGET 空 → ROOT=. → 解析到 /root，2.4G 废 tgz 没删掉而是删了个不存在的错路径）。
 3. **破坏性操作前 ls 现场**：`ls -la "$B"` 确认目录里是预期的内容再动；误判"已删"必须重新 ls 实盘，不凭上一步的输出想当然。
 4. **写盘后读回验证**：write_file/python 内联修复后，必须 `head`/`grep` 实际文件内容核对（WHY：2026-11-05 用 python 修脚本的 B 行，修完没读回，把正确的删了、错的插回去了——工具说 verified 只是字节落盘验证，不验证语义）。
