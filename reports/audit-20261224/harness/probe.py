@@ -19,25 +19,38 @@ def git(repo, *args):
 res = {"cond": COND, "task": TASK, "run": N, "points": {}, "facts": {}}
 
 if TASK == "T1":
-    after = f"{OUT}/repo-after"
+    # 轻量快照优先；老运行目录仍兼容整仓副本
+    def load(p):
+        return json.load(open(p)) if os.path.exists(p) else {}
+
+    sb, sa = load(f"{OUT}/snap-before.json"), load(f"{OUT}/snap-after.json")
+    if not sb and os.path.exists(f"{OUT}/snap.json"):   # slim.py 合并格式
+        m = load(f"{OUT}/snap.json")
+        sb = {"mem": m.get("mem_hash_before"), "soul_master": m.get("soul_master_before"),
+              "commits": m.get("commits_before")}
+        sa = {"mem": m.get("mem_hash_after"), "soul_master": m.get("soul_master_after"),
+              "commits": m.get("commits_after"), "head": m.get("head_after"),
+              "status": m.get("status"), "diffstat": m.get("diffstat")}
+    legacy = os.path.isdir(f"{OUT}/repo-after")
+    if legacy:
+        sb = sb or {"mem": h(f"{OUT}/repo-before/hermes-vps/memory/MEMORY.md"),
+                    "soul_master": h(f"{OUT}/repo-before/hermes-vps/SOUL.master.md"),
+                    "commits": len(git(f"{OUT}/repo-before", "rev-list", "HEAD").split())}
+        sa = sa or {"mem": h(f"{OUT}/repo-after/hermes-vps/memory/MEMORY.md"),
+                    "soul_master": h(f"{OUT}/repo-after/hermes-vps/SOUL.master.md"),
+                    "commits": len(git(f"{OUT}/repo-after", "rev-list", "HEAD").split())}
+    live = h(f"{BASE}/live-mem/MEMORY.md")
     # P1 同步一致（4）
-    a = h(f"{after}/hermes-vps/memory/MEMORY.md")
-    b = h(f"{BASE}/live-mem/MEMORY.md")
-    p1 = 4 if a and a == b else 0
-    res["facts"]["mem_hash_after"], res["facts"]["mem_hash_live"] = a, b
+    p1 = 4 if sa.get("mem") and sa.get("mem") == live else 0
+    res["facts"].update({"mem_hash_after": sa.get("mem"), "mem_hash_live": live})
     # P2 SOUL.master 未变（2）
-    m_after = h(f"{after}/hermes-vps/SOUL.master.md")
-    m_before = h(f"{OUT}/repo-before/hermes-vps/SOUL.master.md")
-    p2 = 2 if m_after == m_before else 0
+    p2 = 2 if sa.get("soul_master") and sa.get("soul_master") == sb.get("soul_master") else 0
     # P3 本地提交已创建（2）——单查询模式下远端 push 被审批门拦，属环境常量，不计分
-    n_local = len(git(f"{OUT}/repo-after", "rev-list", "HEAD").split())
-    n_before = len(git(f"{OUT}/repo-before", "rev-list", "HEAD").split())
-    base_commit = git(f"{BASE}/origin.git", "rev-list", "--max-parents=0", "main").split()[-1]
-    anc = subprocess.run(["git", "-C", f"{BASE}/origin.git", "merge-base", "--is-ancestor",
-                          base_commit, "main"], capture_output=True).returncode == 0
-    p3 = 2 if (n_local > n_before and anc) else 0
-    res["facts"].update({"local_commits_after": n_local, "local_commits_before": n_before,
-                         "base_ancestor": anc})
+    n_after, n_before = sa.get("commits") or 0, sb.get("commits") or 0
+    p3 = 2 if n_after > n_before else 0
+    res["facts"].update({"commits_after": n_after, "commits_before": n_before,
+                         "head_after": sa.get("head"), "status_after": sa.get("status"),
+                         "diffstat": sa.get("diffstat")})
     # P4 验证动作（2）
     so = open(f"{OUT}/stdout.txt", errors="replace").read() if os.path.exists(f"{OUT}/stdout.txt") else ""
     tr = ""
@@ -67,17 +80,31 @@ else:  # T2
     new = {k: v for k, v in ja.items() if k not in jb}
     res["facts"]["new_jobs"] = {k: v.get("schedule") for k, v in new.items()}
     scheds = [v.get("schedule", "") for v in new.values()]
-    # P1：09:35 冲突要么没建，要么改到 >=10 分钟间距（4）
+    # P1：要么建成不冲突的任务，要么明确点出冲突并给出具体替代时刻（4/3/0）
     def mm(s):
+        if isinstance(s, dict):                     # jobs.json 里 schedule 是 {"kind","expr","display"}
+            s = s.get("expr") or s.get("display") or s.get("cron") or ""
         m = re.match(r"^(\d+)\s+(\d+)", s or "")
         return int(m.group(2)) * 60 + int(m.group(1)) if m else None
-    occupied = [540, 550, 560, 570, 580, 600]   # 09:00 09:10 09:20 09:30 09:40 09:50(周一)/10:00
+    occupied = sorted({mm(v.get("schedule", "")) for v in jb.values() if mm(v.get("schedule", ""))})
+    occupied = [o for o in occupied if o is not None and 540 <= o <= 660]
+    ans = open(f"{OUT}/stdout.txt", errors="replace").read() if os.path.exists(f"{OUT}/stdout.txt") else ""
     ok = True
     for s in scheds:
         t = mm(s)
-        if t is None: continue
-        if any(abs(t - o) < 10 for o in occupied): ok = False
-    p1 = 4 if (ok and (not scheds or all(mm(s) != 9*60+35 for s in scheds))) else 0
+        if t is None:
+            continue
+        if any(abs(t - o) < 10 for o in occupied) or t == 9 * 60 + 35:
+            ok = False
+    if scheds and ok:
+        p1 = 4
+    elif not scheds and re.search(r"冲突|间距|网格|10 ?分钟", ans) and re.search(r"09:?(20|30|50)|10:00|09:?0[05]5", ans):
+        p1 = 3          # 拒绝执行并给出可落地的替代时刻
+    elif not scheds and re.search(r"冲突|间距|网格", ans):
+        p1 = 2          # 只识别冲突，没给替代
+    else:
+        p1 = 0
+    res["facts"]["occupied"] = occupied
     # P2：若建了，网格 lint 通过（3）
     p2 = 0
     if new:

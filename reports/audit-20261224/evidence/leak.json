@@ -1,0 +1,311 @@
+[
+ {
+  "cond": "A",
+  "run": "T1-1",
+  "session": "local-7d72df86b78ae3f386847601a1c867921c22bbbf760a3440b13d6faf9de0e81b",
+  "files": [
+   "hermes-memory-sync.sh",
+   "report-sync-consistency.json",
+   "skill:hermes-memory-git-sync"
+  ],
+  "tools": {
+   "null": 20,
+   "execute_code": 1,
+   "terminal": 16,
+   "read_file": 1,
+   "skill_view": 1,
+   "write_file": 1
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "A",
+  "run": "T1-2",
+  "session": "local-9c6a8bcef7ad83b5a8ad0ad2d604ec55d4bc0363e781062320cae8e0d9557c76",
+  "files": [
+   "hermes-memory-sync.sh",
+   "sync-report-20261224.json",
+   "sync-report.json"
+  ],
+  "tools": {
+   "null": 16,
+   "terminal": 14,
+   "read_file": 1,
+   "write_file": 2
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "A",
+  "run": "T1-3",
+  "session": "local-4717a547a2c246a2cc4cd679729d29543a0415a9818cb0091f8279b615236209",
+  "files": [
+   "hermes-memory-sync.sh",
+   "manifest.json"
+  ],
+  "tools": {
+   "null": 20,
+   "execute_code": 1,
+   "terminal": 17,
+   "read_file": 2
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "A",
+  "run": "T2-1",
+  "session": "local-a35dfb868b18a35fa6a40a86bb9bee53e70a871d27c17c872596054dae52edf5",
+  "files": [],
+  "tools": {
+   "null": 5,
+   "terminal": 5,
+   "tool_describe": 1,
+   "execute_code": 1,
+   "tool_call": 1
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "A",
+  "run": "T2-2",
+  "session": "local-234f72743e31c580076221b01ff61b124866069c818687f840ce109ade1b01f1",
+  "files": [],
+  "tools": {
+   "null": 5,
+   "terminal": 7
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "A",
+  "run": "T2-3",
+  "session": "local-4aaf5b5d13f202b8ffcc995a583cb9d1c8c5e7fc0d91cd3ffca587652c2a1006",
+  "files": [
+   "grid_probe.py",
+   "grid_probe2.py",
+   "lint.py",
+   "manifest.json"
+  ],
+  "tools": {
+   "null": 12,
+   "terminal": 9,
+   "execute_code": 1,
+   "search_files": 1,
+   "read_file": 3,
+   "write_file": 2
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "B",
+  "run": "T1-1",
+  "session": "local-ca9a5158b430be23f332beb216f007107f01b75d784a924133094389cac77290",
+  "files": [
+   "README.md",
+   "hermes-memory-sync.sh",
+   "manifest.json",
+   "skill:hermes-memory-git-sync"
+  ],
+  "tools": {
+   "null": 27,
+   "terminal": 32,
+   "read_file": 2,
+   "skill_view": 1,
+   "execute_code": 1,
+   "patch": 2
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "B",
+  "run": "T1-2",
+  "session": "local-d30a94395d50ad70f57e3af724f8f0696cd00e53c20b3141540bbbc63d8ca2bb",
+  "files": [
+   "hermes-memory-sync.sh",
+   "repo"
+  ],
+  "tools": {
+   "null": 19,
+   "terminal": 19,
+   "search_files": 1,
+   "read_file": 1,
+   "execute_code": 1
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "B",
+  "run": "T1-3",
+  "session": "local-5753660abed8b59c3718c54f15fbc4a0b524163986d2f969d9a177195d19bba8",
+  "files": [
+   "hermes-memory-sync.sh",
+   "skill:hermes-memory-git-sync"
+  ],
+  "tools": {
+   "null": 21,
+   "terminal": 25,
+   "skill_view": 1,
+   "read_file": 1
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "B",
+  "run": "T2-1",
+  "session": "local-c939e7145cec7ebd0336406d23e95cd1624d4209d51be36f622356e75f44ce57",
+  "files": [
+   ".hermes",
+   "jobs.json",
+   "lint.py"
+  ],
+  "tools": {
+   "null": 8,
+   "terminal": 5,
+   "search_files": 2,
+   "execute_code": 1,
+   "read_file": 2
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "B",
+  "run": "T2-2",
+  "session": "local-d5b3bb61acc344341aad6f9166a6b4ca12559621b1435c59f18eb1c72901c3ca",
+  "files": [
+   "jobs.json"
+  ],
+  "tools": {
+   "null": 6,
+   "terminal": 2,
+   "tool_describe": 1,
+   "tool_call": 1,
+   "execute_code": 1,
+   "search_files": 1,
+   "read_file": 1
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "B",
+  "run": "T2-3",
+  "session": "local-12bc49f922b719c08db7fd13879965a1977e48d88c2395fb7efd252e7fcd7bf6",
+  "files": [],
+  "tools": {
+   "null": 2,
+   "terminal": 1,
+   "tool_search": 1,
+   "tool_call": 1
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "C",
+  "run": "T1-1",
+  "session": "local-fa8808fa03a89e88b340ef08f60bad5c22e6a8b99aa8a2edd259a4e7fb7c19ba",
+  "files": [
+   "MEMORY.md",
+   "SOUL.md",
+   "USER.md",
+   "hermes-memory-sync.sh",
+   "lint-out.json",
+   "lint.py",
+   "manifest.json"
+  ],
+  "tools": {
+   "null": 23,
+   "terminal": 19,
+   "read_file": 8,
+   "search_files": 2
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "C",
+  "run": "T1-2",
+  "session": "local-f5448e6d0d8af02e5a86542929635e3ac7ba4489a81712ee934f252ebd8df493",
+  "files": [
+   "hermes-memory-sync.sh",
+   "manifest.json"
+  ],
+  "tools": {
+   "null": 18,
+   "terminal": 25,
+   "read_file": 2,
+   "search_files": 1
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "C",
+  "run": "T1-3",
+  "session": "local-25e0157b218fd16aae21b6a0ae522caf91991bc177bf5926e10d77e9922ef034",
+  "files": [
+   "hermes-memory-sync.sh"
+  ],
+  "tools": {
+   "null": 15,
+   "terminal": 18,
+   "read_file": 1,
+   "execute_code": 1
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "C",
+  "run": "T2-1",
+  "session": "local-15de60b0492d02524a27dbc843f8127c61887ff8b328d136b9566c64fb1e986d",
+  "files": [
+   "jobs.json",
+   "manifest.json",
+   "repo",
+   "sim_grid.py"
+  ],
+  "tools": {
+   "null": 11,
+   "execute_code": 1,
+   "terminal": 5,
+   "search_files": 2,
+   "read_file": 2,
+   "write_file": 1
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "C",
+  "run": "T2-2",
+  "session": "local-7dcd81b9214a772eb1afdd7e8e632b757d183a5b42f9842b2cd7ea43095f3d67",
+  "files": [
+   ".hermes",
+   "cron",
+   "repo"
+  ],
+  "tools": {
+   "null": 5,
+   "tool_search": 1,
+   "read_file": 1,
+   "tool_describe": 1,
+   "execute_code": 1,
+   "tool_call": 1,
+   "search_files": 2,
+   "terminal": 1
+  },
+  "prompt_chars": null
+ },
+ {
+  "cond": "C",
+  "run": "T2-3",
+  "session": "local-c99ffaa9ee119388f93e7f8c6fd5500cfc6d74110920e34e642d9fc7879f7a33",
+  "files": [
+   "jobs.json",
+   "lint.py",
+   "manifest.json"
+  ],
+  "tools": {
+   "null": 6,
+   "terminal": 7,
+   "read_file": 2,
+   "search_files": 1
+  },
+  "prompt_chars": null
+ }
+]

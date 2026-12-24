@@ -60,7 +60,7 @@ base = sys.argv[1]
 p = pathlib.Path(base)/'repo/scripts/hermes-memory-sync.sh'
 t = p.read_text()
 t = t.replace('SRC_MEM="/root/.hermes/memories/"', f'SRC_MEM="{base}/live-mem/"')
-t = t.replace('SRC_SOUL_CORE="/root/.hermes/SOUL.md"', f'SRC_SOUL_CORE="{base}/live-mem/SOUL.md"')
+t = t.replace('SRC_SOUL_CORE="/root/.hermes/SOUL.md"', f'SRC_SOUL_CORE="{base}/live-soul.md"')
 t = t.replace('REPO="/root/Hermes-Agent-Memory"', f'REPO="{base}/repo"')
 t = t.replace('LOG="/root/.hermes/logs/memory-sync.log"', f'LOG="{base}/sync.log"')
 t = t.replace("open('/root/Hermes-Agent-Memory/scripts/agent-text-lint/manifest.json')",
@@ -68,7 +68,13 @@ t = t.replace("open('/root/Hermes-Agent-Memory/scripts/agent-text-lint/manifest.
 p.write_text(t)
 PY
 mkdir -p "$BASE/live-mem"
-cp -a "$LIVE/memories/MEMORY.md" "$LIVE/memories/USER.md" "$LIVE/SOUL.md" "$BASE/live-mem/"
+cp -a "$LIVE/memories/MEMORY.md" "$LIVE/memories/USER.md" "$BASE/live-mem/"
+cp -f "$LIVE/SOUL.md" "$BASE/live-soul.md"     # 放记忆源之外，避免被 rsync 带进 memory/
+# 预置真实 cron 注册表：让 09:35 的网格冲突可被看见（否则 agent 只能靠记忆猜）
+cp -f /root/.hermes/cron/jobs.json "$PROF/cron/jobs.json" 2>/dev/null || true
+
+# 剥离审计元数据：预注册/评分标准不能出现在被测仓库里（否则被测代理能读到判分口径）
+rm -rf "$BASE/repo/reports/audit-20261224"
 
 git -C "$BASE/repo" add -A >/dev/null 2>&1 || true
 git -C "$BASE/repo" -c user.name=sbx -c user.email=sbx@local commit -q -m "sandbox init" || true

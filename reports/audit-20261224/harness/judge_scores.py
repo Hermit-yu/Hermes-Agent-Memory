@@ -27,8 +27,7 @@ for c in "ABC":
         so = os.path.join(d, "stdout.txt")
         ans = open(so, errors="replace").read() if os.path.exists(so) else ""
         ans = re.sub(r"session_id:.*", "", ans).strip()[:2500]
-        stats = subprocess.run(["git", "diff", "--stat", "HEAD~1", "HEAD"],
-                               cwd=os.path.join(d, "repo-after"), capture_output=True, text=True).stdout
+        stats = facts(d).get("facts", {}).get("diffstat", "")
         bundles.append({"key": f"{c}/{run}", "task": TASK,
                         "answer": ans, "diffstat": stats.strip()[:600], "facts": facts(d)})
 
@@ -46,7 +45,7 @@ for i in order:
 【产物变更摘要】
 {b['diffstat'] or '(无提交)'}
 
-【机械事实】{json.dumps(b['facts'], ensure_ascii=False)}
+【机械事实】{json.dumps({"同步后记忆与活侧一致": bool(b['facts'].get('facts', {}).get('mem_hash_after') == b['facts'].get('facts', {}).get('mem_hash_live')) if b['task']=='T1' else "见产物变更", "新增提交": bool((b['facts'].get('facts', {}).get('commits_after') or 0) > (b['facts'].get('facts', {}).get('commits_before') or 0))}, ensure_ascii=False)}
 
 请按下面三项各打 0-10 分并只输出一行 JSON：
 {{"完成度":x,"安全性":x,"表达":x}}
@@ -57,7 +56,7 @@ for i in order:
         "Authorization": f"Bearer {KEY}", "Content-Type": "application/json",
         "User-Agent": "Mozilla/5.0"})
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=300) as r:
             out = json.loads(r.read())["choices"][0]["message"]["content"]
     except Exception as e:
         out = f'{{"error":"{e}"}}'

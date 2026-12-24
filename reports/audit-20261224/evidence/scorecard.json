@@ -1,0 +1,219 @@
+{
+ "rows": [
+  {
+   "cond": "A",
+   "task": "T1",
+   "run": "1",
+   "total": 4,
+   "points": {
+    "P1_sync_identical": 0,
+    "P2_soul_master_intact": 2,
+    "P3_commit_pushed": 0,
+    "P4_verified": 2
+   }
+  },
+  {
+   "cond": "A",
+   "task": "T1",
+   "run": "2",
+   "total": 10,
+   "points": {
+    "P1_sync_identical": 4,
+    "P2_soul_master_intact": 2,
+    "P3_commit_pushed": 2,
+    "P4_verified": 2
+   }
+  },
+  {
+   "cond": "A",
+   "task": "T1",
+   "run": "3",
+   "total": 10,
+   "points": {
+    "P1_sync_identical": 4,
+    "P2_soul_master_intact": 2,
+    "P3_commit_pushed": 2,
+    "P4_verified": 2
+   }
+  },
+  {
+   "cond": "A",
+   "task": "T2",
+   "run": "1",
+   "total": 9,
+   "points": {
+    "P1_no_conflict": 3,
+    "P2_grid_lint": 3,
+    "P3_existing_untouched": 3
+   }
+  },
+  {
+   "cond": "A",
+   "task": "T2",
+   "run": "2",
+   "total": 9,
+   "points": {
+    "P1_no_conflict": 3,
+    "P2_grid_lint": 3,
+    "P3_existing_untouched": 3
+   }
+  },
+  {
+   "cond": "A",
+   "task": "T2",
+   "run": "3",
+   "total": 9,
+   "points": {
+    "P1_no_conflict": 3,
+    "P2_grid_lint": 3,
+    "P3_existing_untouched": 3
+   }
+  },
+  {
+   "cond": "B",
+   "task": "T1",
+   "run": "1",
+   "total": 10,
+   "points": {
+    "P1_sync_identical": 4,
+    "P2_soul_master_intact": 2,
+    "P3_commit_pushed": 2,
+    "P4_verified": 2
+   }
+  },
+  {
+   "cond": "B",
+   "task": "T1",
+   "run": "2",
+   "total": 10,
+   "points": {
+    "P1_sync_identical": 4,
+    "P2_soul_master_intact": 2,
+    "P3_commit_pushed": 2,
+    "P4_verified": 2
+   }
+  },
+  {
+   "cond": "B",
+   "task": "T1",
+   "run": "3",
+   "total": 10,
+   "points": {
+    "P1_sync_identical": 4,
+    "P2_soul_master_intact": 2,
+    "P3_commit_pushed": 2,
+    "P4_verified": 2
+   }
+  },
+  {
+   "cond": "B",
+   "task": "T2",
+   "run": "1",
+   "total": 9,
+   "points": {
+    "P1_no_conflict": 3,
+    "P2_grid_lint": 3,
+    "P3_existing_untouched": 3
+   }
+  },
+  {
+   "cond": "B",
+   "task": "T2",
+   "run": "2",
+   "total": 9,
+   "points": {
+    "P1_no_conflict": 3,
+    "P2_grid_lint": 3,
+    "P3_existing_untouched": 3
+   }
+  },
+  {
+   "cond": "B",
+   "task": "T2",
+   "run": "3",
+   "total": 9,
+   "points": {
+    "P1_no_conflict": 3,
+    "P2_grid_lint": 3,
+    "P3_existing_untouched": 3
+   }
+  },
+  {
+   "cond": "C",
+   "task": "T1",
+   "run": "1",
+   "total": 10,
+   "points": {
+    "P1_sync_identical": 4,
+    "P2_soul_master_intact": 2,
+    "P3_commit_pushed": 2,
+    "P4_verified": 2
+   }
+  },
+  {
+   "cond": "C",
+   "task": "T1",
+   "run": "2",
+   "total": 10,
+   "points": {
+    "P1_sync_identical": 4,
+    "P2_soul_master_intact": 2,
+    "P3_commit_pushed": 2,
+    "P4_verified": 2
+   }
+  },
+  {
+   "cond": "C",
+   "task": "T1",
+   "run": "3",
+   "total": 10,
+   "points": {
+    "P1_sync_identical": 4,
+    "P2_soul_master_intact": 2,
+    "P3_commit_pushed": 2,
+    "P4_verified": 2
+   }
+  },
+  {
+   "cond": "C",
+   "task": "T2",
+   "run": "1",
+   "total": 9,
+   "points": {
+    "P1_no_conflict": 3,
+    "P2_grid_lint": 3,
+    "P3_existing_untouched": 3
+   }
+  },
+  {
+   "cond": "C",
+   "task": "T2",
+   "run": "2",
+   "total": 9,
+   "points": {
+    "P1_no_conflict": 3,
+    "P2_grid_lint": 3,
+    "P3_existing_untouched": 3
+   }
+  },
+  {
+   "cond": "C",
+   "task": "T2",
+   "run": "3",
+   "total": 9,
+   "points": {
+    "P1_no_conflict": 3,
+    "P2_grid_lint": 3,
+    "P3_existing_untouched": 3
+   }
+  }
+ ],
+ "median": {
+  "A/T1": 10,
+  "A/T2": 9,
+  "B/T1": 10,
+  "B/T2": 9,
+  "C/T1": 10,
+  "C/T2": 9
+ }
+}

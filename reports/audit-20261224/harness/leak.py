@@ -33,6 +33,8 @@ for C in CONDS:
                     continue
                 for c in (calls if isinstance(calls, list) else [calls]):
                     fn = (c or {}).get("function", {}) if isinstance(c, dict) else {}
+                    nm = fn.get("name") or name
+                    rec["tools"][nm] = rec["tools"].get(nm, 0) + 1
                     args = fn.get("arguments")
                     if isinstance(args, str):
                         try: args = json.loads(args)
