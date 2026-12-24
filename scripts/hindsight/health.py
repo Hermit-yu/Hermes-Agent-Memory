@@ -54,6 +54,14 @@ if os.path.exists(STATE):
 else:
     problems.append("无增量状态文件（从没自动入库过）")
 
+# 失败留存不能静默变绿：pending 有内容 = 上一轮有条目没进去
+try:
+    n_pending = sum(1 for _ in open("/root/.hermes/hindsight/pending.jsonl") if _.strip())
+    if n_pending:
+        problems.append(f"上轮有 {n_pending} 条入库失败仍留存（pending.jsonl，多为 400/429）")
+except FileNotFoundError:
+    pass
+
 if problems:
     print("⚠️ Hindsight 异常：")
     for p in problems:

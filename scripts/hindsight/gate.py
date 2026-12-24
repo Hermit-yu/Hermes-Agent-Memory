@@ -23,7 +23,9 @@ import sys
 
 SOURCES = {"memory", "user", "ledger", "skill", "wiki-query", "doc-verified"}
 
-TRANSIENT = re.compile(r"(刚刚|今天|今晚|现在|临时|进行中|待办|TODO|稍后|马上|进度\s*\d+%|\d{1,2}:\d{2})")
+# 临时状态：会过期的内容。注意不能把「每日 03:30 / 周一 09:10」这类常驻排程当临时（那是长期规则）
+TRANSIENT = re.compile(r"(刚刚|今天|今晚|现在|临时|进行中|待办|TODO|稍后|马上|进度\s*\d+%|"
+                       r"(正在|现在)\s*\d{1,2}[:：]\d{2})")
 SECRET = re.compile(r"(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{16,}|BEGIN [A-Z ]*PRIVATE KEY|password\s*=\s*\S+|AKIA[0-9A-Z]{16})")
 ACTIONABLE = re.compile(
     r"(```|`[^`]+`|/[\w.-]+/|\.(sh|py|json|md|yaml|yml|conf)\b|必须|禁止|不要|规则|坑|教训|步骤|为什么|根因|"
@@ -74,6 +76,7 @@ FIXTURES = [
     ({"text": "还行吧", "source": "memory", "ref": "MEMORY.md#4"}, "G2"),
     ({"text": "聊了聊最近的一些想法和感受，总体感觉挺顺畅的，也没有遇到什么特别麻烦的事情，继续保持就好啦，反正日子还长着呢，慢慢来不着急，顺其自然吧。", "source": "memory", "ref": "MEMORY.md#5"}, "G6"),
     ({"text": "规则：改 cron 必须用 `crontab -l` 合并式，禁整表替换。", "source": "doc-verified", "ref": "AGENTS.md#L43"}, "ACCEPT"),
+    ({"text": "规则：9-11 点定时任务按 10 分钟网格排（09:00 看板巡检、09:10 wiki-Lint、09:20 独立审计），改 cron 必须用 `crontab -l` 合并式。", "source": "memory", "ref": "MEMORY.md#cron-grid"}, "ACCEPT"),
     ({"text": "规则：改 cron 必须用 `crontab -l` 合并式，禁整表替换。", "source": "chat", "ref": "x"}, "G1"),
     ({"text": "规则：改 cron 必须用 `crontab -l` 合并式，禁整表替换。", "source": "memory", "ref": ""}, "G1"),
 ]
