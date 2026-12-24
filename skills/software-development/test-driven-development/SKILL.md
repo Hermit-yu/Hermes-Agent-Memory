@@ -106,6 +106,8 @@ Confirm:
 - Failure message is expected
 - Fails because the feature is missing
 
+**Implementation already exists before the test?** Move the implementation file out of the module temporarily (e.g. `mv impl.go /tmp/impl.go.hold`) instead of deleting it, so the package compiles and the test genuinely fails on the missing symbol (undefined handler / missing type), not on a typo. RED must show the expected "feature missing" failure; then move the file back for GREEN. Do not read or adapt the moved-aside code while writing the test — moving it is a sequencing device, not a license to test-after. In multi-module projects prefer this over hand-stubbing symbols, because a stub compiling to zero risks fake-green.
+
 **Test passes immediately?** You're testing existing behavior. Fix the test.
 
 **Test errors?** Fix the error, re-run until it fails correctly.

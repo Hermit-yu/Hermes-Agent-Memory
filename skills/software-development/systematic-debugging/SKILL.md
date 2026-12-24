@@ -155,6 +155,19 @@ Run once to gather evidence showing WHERE it breaks.
 THEN analyze evidence to identify the failing component.
 THEN investigate that specific component.
 
+### 4. Verify You Are Debugging the Running Artifact
+
+- Confirm the process under test actually loads the file you just edited and rebuilt. A service unit can launch from a different path than your build target, so editing source + restarting the service does nothing if the binary was never installed there. Compare before trusting "it still fails":
+  ```bash
+  systemctl cat <svc> | grep ExecStart   # the path systemd actually launches
+  ls -la <that path>                     # its mtime vs your source edits
+  pgrep -af <name>                       # the running PID's start time
+  readlink /proc/<pid>/exe               # the exact file in memory
+  ```
+- Edit → rebuild → restart, in that order, every time. `go build ./...` only type-checks; it writes nothing you can run. Rebuild to the path the unit launches (`go build -o <execstart-path> ./cmd/<name>`) and then restart. A rebuild that leaves the ExecStart path's mtime untouched did not ship.
+- Isolate a collector/pure function from its wiring when the data comes back wrong or empty. Drop a throwaway `main` under the package that calls the function directly and prints its output, run it, then delete the directory. If the function returns correct data standalone but the API returns nothing, the bug is in the integration layer (service not rebuilt, field not propagated, response nested one level deeper than the caller reads) — not in the function.
+- Read the running service's own logs (`journalctl -u <svc>`) for the real error before hypothesizing — a decode/parse error there points at the protocol or payload shape, not the field you assumed was missing.
+
 ### 5. Trace Data Flow
 
 **WHEN error is deep in the call stack:**

@@ -58,8 +58,15 @@ the `cronjob` tool, the `hermes cron` CLI (`list`, `add`, `edit`,
   caller being reaped. Trigger detached, then poll:
   `subprocess.Popen(["hermes","cron","run",id], start_new_session=True)`, then
   `SELECT status, delivery_outcome, started_at, finished_at FROM executions WHERE
-  job_id=? ORDER BY rowid DESC LIMIT 1` on `~/.hermes/cron/executions.db` every
+  `job_id=? ORDER BY rowid DESC LIMIT 1` on `~/.hermes/cron/executions.db` every
   ~2 min until status leaves `running`.
+- **Two different reasons a direct trigger lands `status=unknown` — tell them apart.**
+  If `executions.error` says `Gateway connection failed; no local fallback`, the direct
+  trigger needed the gateway and the gateway was busy running the very turn that fired
+  it — a caller-side limitation, not a broken job; scheduled ticks run inside the
+  gateway and are unaffected. If it was your own foreground wait that timed out, that is
+  the reaping case above. Either way, verify the job's real work by running its core
+  command by hand, not by concluding the job is broken.
 - **"Triggered / succeeded" from the CLI is not evidence the job did work.**
   Verify three things: `executions.db` shows `status=completed` and
   `delivery_outcome=delivered`; the run's answer is readable in
@@ -158,6 +165,30 @@ sessions still have zero `kanban_*` schema footprint unless configured.
   all at once. Confirm the run is real: `hermes kanban runs <id>` shows a new
   `(running)` attempt and `ps` shows a `kanban task <id>` worker — `status: running`
   on the board alone is not proof.
+- **Dispatcher cadence is read once, at watcher start.** `dispatch_interval_seconds`
+  is resolved into `settings.interval` when the embedded dispatcher boots and the
+  loop reuses it, so a config edit does nothing until the gateway restarts
+  (contrast with the concurrency caps, which are re-read each tick). Read the live
+  cadence from `grep 'embedded in gateway (interval=' ~/.hermes/logs/gateway.log |
+  tail -1`, not from `hermes config get`. Tick lines appear only when a tick
+  actually acted (`spawned=` / `reaped=` / `reclaimed=`), so a quiet log is not
+  evidence the dispatcher stopped.
+- **`managed_worker_hello_timeout` is a boot budget, not a task failure.** A
+  spawned worker must send its hello within `HELLO_SECONDS` (60, hardcoded in
+  `gateway/session_managed_worker.py`) or the gateway declares it lost. On a host
+  whose profile takes longer than that to load (large skill set, heavy memory),
+  every run dies at handshake and the card cycles crashed → blocked no matter how
+  small the task. Count it before blaming the card or the prompt:
+  `grep -c 'managed_worker_hello_timeout\|managed_worker_failed' ~/.hermes/profiles/<p>/logs/gateway.log`.
+  When the work is "run this one command and report the result", skip worker
+  dispatch entirely: have cron execute the command itself (an internal `flock`
+  already serialises it, which IS the concurrency gate) and then create the card
+  and `complete` it immediately as an audit record — a card that exists for
+  seconds is never claimed by the dispatcher.
+- **A lost worker leaves its child process running.** When the worker is reaped
+  mid-run, the spawned bash keeps going as an orphan and still holds the script's
+  `flock`, so the retry exits at the lock and looks like a brand-new bug. Find it
+  by pid and elapsed time (`ps -eo pid,ppid,etime,args`) and kill that PID.
 - **Before unblocking anything, check whether the task is still worth running.**
   Repeated identical-title cards (one per day, each timing out) mean the same work is
   being re-created and re-failed; look at whether a later card already delivered the
@@ -165,3 +196,22 @@ sessions still have zero `kanban_*` schema footprint unless configured.
   nothing — archive it instead and say why.
 
 User docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban
+
+## Shell scripts behind cron / kanban cards — two traps that fake "nothing to do"
+
+- **`VAR=$(timeout N cmd) || VAR=""` erases the difference between "failed" and
+  "empty".** A DB timeout or any non-zero exit lands as an empty value, and the
+  caller then reports "queue empty / no candidates" indefinitely while the rows
+  sit in the table. Capture the status separately and branch on it:
+  ```bash
+  OUT=$(timeout 180 cmd); RC=$?
+  if [ $RC -ne 0 ]; then log "query failed rc=$RC"; sleep 30; continue; fi
+  ```
+  Give DB-backed lookups a generous timeout — a 60s budget under a concurrent bulk
+  write is the usual trigger. When a long-running job suddenly "has no work",
+  check the raw table counts before concluding the source dried up.
+- **`pkill -f '<script>.sh'` also matches the shell that launched it.** The
+  caller's own command line contains the pattern, so it SIGTERMs itself and the
+  rest of the script never runs. Kill the pid you found via
+  `ps -eo pid,ppid,etime,args`, or anchor the pattern to interpreter + absolute
+  path and exclude `$$`.

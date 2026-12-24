@@ -141,6 +141,12 @@ verify 证的是仓侧自洽，restore 侧每一步都要有对应动作；缺�
 3. **单向同步**（`--delete` 只用于活侧自有子树，不碰仓库权威件）：嵌套仓外的活侧内容 rsync 进仓库；运行时镜像 `hermes-vps/memory/USER.md`、`hermes-vps/runtime/config.yaml` 用 `cp -f` 补到与活侧一致（对称收口纪律）。
 4. **敏感串 + 软链核验**：`git grep -lE <D3 PAT> --cached` 扫暂存区（非工作树，扫的是真 blob）；`.env` 全应为软链（`git ls-files -s | awk '$1=="120000"'` 计数 = 跟踪 .env 总数）。嵌套仓的 test fixture 假 key 属已知，排除嵌套仓后应 clean。
 5. **收口 = 双向 diff 到零实质分叉**：`diff -rq <活侧> <仓库> --exclude=.git --exclude=<嵌套仓...> | grep -E '^Only in <活侧>|^Files'` 应为空；"仅仓库有"的权威件（`SOUL.master.md`/`AGENTS.md`/`hermes-vps/` 等）预期存在、不算违规。工作树 `git status --short` 应为 0（无残留未提交）。全绿才 commit + `pull --rebase` + `push`。
+6. **同名记忆文件可能有多份副本，覆盖前先枚举**：仓库里常同时存在顶层 `MEMORY.md`/`USER.md`/`SOUL.md` 与 `hermes-vps/memory/MEMORY.md`、`hermes-vps/SOUL.core.md`。只覆盖其中一份等于把分叉藏进仓库——下次从另一份恢复会拿到旧版，而且因为 diff 只看你动过的那份，lint/verify 都不会报。先枚举再对齐：
+   ```bash
+   find <仓库> -maxdepth 3 \( -name 'MEMORY.md' -o -name 'USER.md' -o -name 'SOUL*.md' \) -not -path '*/.git/*'
+   ```
+   逐份 `diff` 活侧，全部同步后再 commit；本 skill 正文描述的是 `hermes-vps/` 那套，实际仓库布局变了要按枚举结果走，别信单一描述。
+7. **覆盖前先看差异规模，别盲覆盖**：`diff` 行数上百（例如仓库 `SOUL.md` 还停在几个月前的导入版、格式都不同）说明同步断链已久。先把旧版扫一遍，确认没有"只存在于仓库"的段落再覆盖；纯落后就直接覆盖（git 历史里留得住），混合内容要人工合并。差异大不等于仓库里有宝贝，但也可能是活侧从未收录的内容，不能省略这一步。
 
 ## 失败处理
 

@@ -113,7 +113,7 @@ Profiles use `~/.hermes/profiles/<name>/` with the same layout. When a profile i
 | Connecting a messaging platform (Telegram, Discord, Slack, WhatsApp, …) | docs: `/user-guide/messaging` |
 || Cross-distro Linux deploy (install bundle, systemd, cookie session, audit framework) | `references/cross-distro-deploy.md` |
 | Memory import from external repo (Markdown + skills) | `references/memory-import.md` |
-|| 3-layer memory build (Layer 1 Atlas / Layer 2 Honcho / Layer 3 ready) | `references/memory-layer-build.md` |
+|| 3-layer memory build; deploying a self-hosted memory server (docker compose, LLM/embedding env, REST shapes); or "is this memory provider actually doing anything?" (four-layer health check); or tearing one out | `references/memory-layer-build.md` |
 | Secure API key / MCP endpoint verification | `references/secure-api-key-and-mcp-check.md` |
 | Updating Hermes itself to a new version (assessment, backup, verify, rollback) | `references/self-upgrade-safety.md` |
 
@@ -193,6 +193,30 @@ terminal(command="tmux new-session -d -s resumed 'hermes --continue'", timeout=1
 terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_143052_a1b2c3'", timeout=10)
 ```
 
+### Fresh Session Per Profile
+
+To give each profile a clean context ("open a new session for every team member"):
+
+```
+terminal(command="hermes --profile <name> chat -q 'Reply with your role in one line.' --oneshot -Q", timeout=200)
+```
+
+`--oneshot -Q` answers once and exits on a non-TTY. The call returns a `local-<hash>` session id and
+the row is stored with `source=oneshot`. Loop the profiles serially with a per-profile timeout —
+fanning them out in parallel just collides on the model quota.
+
+**`hermes --profile <name> sessions list` will report "No sessions found" even when sessions exist** —
+the lister hides non-interactive sources. Read the real store instead:
+
+```bash
+sqlite3 ~/.hermes/profiles/<name>/state.db \
+  "SELECT id, source, message_count FROM sessions ORDER BY rowid DESC LIMIT 5;"
+```
+
+Check counts per profile there before telling the user a profile has no history: profiles that have
+only ever been dispatched as Kanban workers carry dozens of `source=kanban` rows the lister also
+hides.
+
 ### Tips
 
 - **Prefer `delegate_task` for quick subtasks** — less overhead than spawning a full process
@@ -232,4 +256,19 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 
 - **Edit `.env` secrets in Python, never sed/awk; byte-compare after any rewrite.** Secrets containing special chars (quotes, backslashes) silently corrupt sed patterns and truncate the line; only a line-by-line Python read/rewrite preserves the value. After any rewrite, confirm each secret's sha256 against the source file — length-only cross-check misses a mangled value that looks intact.
 - **Profile-safe paths** — `get_hermes_home()` in code, `$HERMES_HOME` when resolving paths in a session.
-- **Never hand-edit `config.yaml` for the user** — use `hermes config set KEY VAL`; a stray indent can corrupt the file and break the live gateway. Parameter names live in `references/configuration.md` (e.g. `agent.max_turns` = max agent steps; not `max_steps`); verify with `hermes config get` after setting.
+- **Never hand-edit `config.yaml` for the user** — use `hermes config set KEY VAL`; a stray indent can corrupt the file and break the live gateway. Parameter names live in `references/configuration.md` (e.g. `agent.max_turns` = max agent steps; not `max_steps`); verify with `hermes config get` after setting. `patch`/`write_file` 对 `~/.hermes/config.yaml` 会被**硬拒**（返回 "Refusing to write to Hermes config file"）——这是护栏不是工具故障，直接改走 `hermes config set`；改完逐项 `hermes config get` 读回并与基线比对，确认只动了目标键（升级/迁移后尤其要查 `model.default`、`updates.*` 这类会被顺带改掉的键）。
+
+- **Some config is read once at process start, so "applied" ≠ "in effect".** The
+  kanban dispatcher resolves `dispatch_interval_seconds` into a local variable
+  when its watcher boots and never re-reads it — `hermes config get` returning
+  the new number only proves the FILE changed, not the running process. Verify
+  the live value from the log
+  (`grep 'embedded in gateway (interval=' ~/.hermes/logs/gateway.log | tail -1`)
+  and expect the new number only after a restart. Know in advance that **you
+  cannot restart the gateway from inside it**: the pre-tool guard refuses
+  `hermes gateway restart`, `systemctl --user restart hermes-gateway`,
+  `systemd-run` wrappers and `pkill -f 'hermes gateway run'` alike (SIGTERM
+  would reach the command before it finished), and `--yes` does not force it
+  either — it waits for idle and deadlocks against the very turn that asked for
+  the restart. Hand the one-line command to the user and verify afterwards with
+  the log grep; do not spend turns trying alternative restart paths.

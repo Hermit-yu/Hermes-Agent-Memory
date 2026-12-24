@@ -92,13 +92,44 @@ is a silent dispatcher failure); rate-limit headroom allows the parallelism
 Back up first: copy `config.yaml` plus each profile's `SOUL.md` and
 `profile.yaml` into `/root/backups/<change>-<TS>/` and write that path into a
 `<change>-LATEST.txt` — a later session needs the anchor path, not a timestamp
-it has to reconstruct. Kanban concurrency caps are re-read every dispatcher
-tick, so apply them and canary with `hermes kanban list` / `hermes kanban
-diagnostics` rather than restarting the gateway (a restart kills every
-in-flight worker). After each write, read back (`yaml.safe_load` + print the
-changed keys) and assert the keys you promised not to touch are unchanged —
-e.g. main model `default` / `provider` / `base_url` and an `api_key` still of
-the form `${ENV_VAR}`.
+it has to reconstruct. Apply the change and canary with `hermes kanban list` /
+`hermes kanban diagnostics` rather than restarting the gateway (a restart kills
+every in-flight worker). **But do not assume every kanban knob hot-reloads:** the
+concurrency caps (`max_in_progress`, `max_spawn`, `failure_limit`) are re-read each
+dispatcher tick, while `dispatch_interval_seconds` is captured once when the
+watcher boots and needs a gateway restart to take effect — see
+`references/background-systems.md`. After each write, read back (`yaml.safe_load`
++ print the changed keys) and assert the keys you promised not to touch are
+unchanged — e.g. main model `default` / `provider` / `base_url` and an `api_key`
+still of the form `${ENV_VAR}`.
+
+## Waking each profile for the first time
+
+A freshly created profile has **zero sessions** — the board may already hold
+cards for it, but nothing has ever run inside it. To give every role a live,
+independent session without disturbing the main agent's own conversation:
+
+```bash
+hermes --profile <role-id> chat -q "用一句话确认你的身份和当前状态，不要调用任何工具。" --oneshot -Q
+```
+
+`--oneshot -Q` answers and exits on a non-TTY, so it is safe to loop. Run the
+profiles **serially** with a short sleep between them — a parallel burst collides
+with provider rate limits. Each run prints `session_id: local-<hash>`.
+
+**Do not verify with `hermes --profile X sessions list`** — it answers
+"No sessions found" for these, because it lists interactive/gateway sessions and
+filters out `source=oneshot`. The sessions are real and persisted per profile;
+query the profile's own store:
+
+```bash
+sqlite3 ~/.hermes/profiles/<role-id>/state.db \
+  "SELECT substr(id,1,34), source, message_count FROM sessions \
+   WHERE source='oneshot' ORDER BY rowid DESC LIMIT 1;"
+```
+
+`message_count=2` (one question, one answer) is the proof the model actually ran
+— a row with 0 messages means the process died before its first completion.
 
 ## Check config key names against the official table first
 

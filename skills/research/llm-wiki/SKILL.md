@@ -57,6 +57,7 @@ wiki/
 │   ├── articles/       # Web articles, clippings
 │   ├── papers/         # PDFs, arxiv papers
 │   ├── transcripts/    # Meeting notes, interviews
+│   ├── docs/           # Bulk-ingested documentation sites (one file per page)
 │   └── assets/         # Images, diagrams referenced by sources
 ├── entities/           # Layer 2: Entity pages (people, orgs, products, models)
 ├── concepts/           # Layer 2: Concept/topic pages
@@ -94,6 +95,28 @@ Only after orientation should you ingest, query, or lint. This prevents:
 For large wikis (100+ pages), also run a quick `search_files` for the topic
 at hand before creating anything new.
 
+## Wire the Entry Point — a wiki nobody consults is dead weight
+
+A wiki only earns its keep if the agent reaches for it unprompted. That takes one line in the
+agent's **always-loaded memory** (the memory file, not the wiki itself): where it lives, what
+question shape should send you there first, and how to search it.
+
+Write that line when the wiki is initialized, and re-check it whenever the wiki grows a new
+Layer-2 section:
+
+- **Path** — the absolute `$WIKI` directory, so no future session has to hunt for it.
+- **Trigger** — the phrasing that should route you there first: "how did we configure X before",
+  "how was Y fixed", "why was Z decided this way". Without it the agent greps the source tree and
+  session history every single time, and the wiki is never read.
+- **Fast path** — read `index.md` to locate the page; `grep -ri <term> raw/docs/` when the answer
+  lives in bulk-ingested source text.
+- **Filing habit** — "when you work something out, file it in `queries/`" belongs in the same
+  line, otherwise conclusions stay trapped in the session that produced them.
+
+Symptom of a missing entry point: the wiki has pages, cron jobs and a clean lint, yet months of
+sessions never queried it. `grep -in 'wiki\|knowledge' <memory files>` coming back empty proves the
+entry point was never written — fix that before adding more pages.
+
 ## Initializing a New Wiki
 
 When the user asks to create or start a wiki:
@@ -104,7 +127,8 @@ When the user asks to create or start a wiki:
 4. Write `SCHEMA.md` customized to the domain (see template below)
 5. Write initial `index.md` with sectioned header
 6. Write initial `log.md` with creation entry
-7. Confirm the wiki is ready and suggest first sources to ingest
+7. If you seed pages during initialization, run the lint checker (see Lint, `scripts/lint_wiki.py`) and fix every issue it reports *before* telling the user the wiki is ready — seed pages routinely ship with orphans, <2 outbound links, a wrong index total, or taxonomy-external tags
+8. Confirm the wiki is ready and suggest first sources to ingest
 
 ### SCHEMA.md Template
 
@@ -162,7 +186,10 @@ sha256: <hex digest of the raw content below the frontmatter>
 
 The `sha256:` lets a future re-ingest of the same URL skip processing when content is unchanged,
 and flag drift when it has changed. Compute over the body only (everything after the closing
-`---`), not the frontmatter itself.
+`---`), not the frontmatter itself. Canonical form: the text after the closing `---` line with
+leading blank lines stripped — write the file as frontmatter + blank line + body, hash the body
+string exactly as authored, and have the lint checker recompute with the same rule, otherwise
+trivial newline differences produce false drift alarms.
 
 ## Tag Taxonomy
 [Define 10-20 top-level tags for the domain. Add new tags here BEFORE using them.]
@@ -237,6 +264,10 @@ The index is sectioned by type. Each entry is one line: wikilink + summary.
 by first letter or sub-domain. When the index exceeds 200 entries total, create
 a `_meta/topic-map.md` that groups pages by theme for faster navigation.
 
+**Total pages** in the header counts Layer-2 pages only (`entities/` + `concepts/` +
+`comparisons/` + `queries/`) — never SCHEMA.md, index.md, log.md, or raw/ files. The lint
+checker flags a mismatch.
+
 ### log.md Template
 
 ```markdown
@@ -259,6 +290,9 @@ a `_meta/topic-map.md` that groups pages by theme for faster navigation.
 When the user provides a source (URL, file, paste), integrate it into the wiki:
 
 ① **Capture the raw source:**
+   - **A whole documentation site** → route by size first: see `references/bulk-ingest-docs-site.md`
+     (check for `llms-full.txt` / `llms.txt` before fetching pages one at a time; split on the
+     site's source marker; land full text in `raw/docs/`, section indexes in `entities/`).
    - URL → use `web_extract` to get markdown, save to `raw/articles/`
    - PDF → use `web_extract` (handles PDFs), save to `raw/papers/`
    - Pasted text → save to appropriate `raw/` subdirectory
@@ -313,11 +347,34 @@ When the user asks a question about the wiki's domain:
 ⑤ **File valuable answers back** — if the answer is a substantial comparison,
    deep dive, or novel synthesis, create a page in `queries/` or `comparisons/`.
    Don't file trivial lookups — only answers that would be painful to re-derive.
+   Write it in the four-part shape below — not as a pasted transcript.
 ⑥ **Update log.md** with the query and whether it was filed.
+
+**Query page shape — conclusion first, evidence attached:**
+
+1. **Question** — what was being asked, in the asker's framing
+2. **Conclusion** — the one-sentence answer at the very top; a reader who stops after this
+   paragraph still gets it
+3. **Evidence** — the commands actually run and their key output lines; a conclusion backed
+   by no command output may not claim `confidence: high`
+4. **Links** — `[[wikilinks]]` to the pages this answer relates to
+
+Pasting the session transcript is not filing — that is a backup. Distil it to answer + evidence,
+and add a "generalizable lesson" line only when the rule outlives the specific case.
 
 ### 3. Lint
 
 When the user asks to lint, health-check, or audit the wiki:
+
+Run the bundled checker first — it covers orphans, broken links, outbound-link minimums,
+index completeness + total-count mismatch, frontmatter presence, taxonomy-external tags,
+page size, and raw sha256 drift:
+
+```bash
+python3 scripts/lint_wiki.py "$WIKI"   # path to this skill's scripts/lint_wiki.py
+```
+
+Fix what it finds, then do the judgement checks below (stale content, contradictions).
 
 ① **Orphan pages:** Find pages with no inbound `[[wikilinks]]` from other pages.
 ```python
@@ -364,6 +421,15 @@ wiki = "<WIKI_PATH>"
    severity (broken links > orphans > source drift > contested pages > stale content > style issues).
 
 ⑬ **Append to log.md:** `## [YYYY-MM-DD] lint | N issues found`
+
+### 4. Automated Maintenance (cron)
+
+When the user wants the wiki kept up on a schedule (daily compile, weekly lint / synthesis / archive / backup), follow `references/automation-maintenance.md`. Standing rules:
+
+- **Resolve real paths before writing prompts** — take `WIKI_PATH` from the env file; template placeholders like `~/wiki/_lint/` must become `$WIKI/_lint/`. A prompt pointing at the wrong tree silently maintains nothing.
+- **`hermes cron create` takes the schedule positionally** (`hermes cron create '0 7 * * *' --name ... "prompt"`); there is no `--schedule` flag.
+- **Created ≠ verified** — trigger the safest job once with `hermes cron run`, then prove the effect via `hermes cron runs`, a source-vs-mirror `diff -rq`, and git log/ls-remote. Report untested jobs as pending their first natural run, never as proven.
+- **Backup jobs scan for secrets before pushing** — live credentials never enter git; commit redacted `.example` templates instead.
 
 ## Working with the Wiki
 
@@ -496,6 +562,22 @@ vault in Obsidian on your laptop/phone — changes appear within seconds.
   The agent should check log size during lint.
 - **Handle contradictions explicitly** — don't silently overwrite. Note both claims with dates,
   mark in frontmatter, flag for user review.
+- **Append to `log.md` with a targeted patch on the tail entry, never a full-file rewrite** —
+  `write_file` on log.md silently destroys history when your in-context copy is stale; the log is
+  append-only by definition, so anchor the edit on the last existing line.
+- **A taxonomy category label is not itself a tag** — in a line like `- **governance**: alpha, beta`,
+  `governance` is the heading; a page may only use it as a tag if it is also listed after the colon.
+  The lint checker parses only the after-colon list, so keep SCHEMA and pages consistent with that.
+- **Volatile runtime facts need a `verified: YYYY-MM-DD` frontmatter date** (optional field, alongside
+  `confidence`) — config/model/service facts expire silently; without the date, a later session cannot
+  tell a checked fact from a remembered one, and `confidence: high` becomes indefensible.
+- **Run lint before reporting initialization/ingest complete, not only when asked** — the checker is
+  seconds of work and catches the orphan/total-count/tag defects that otherwise harden into the wiki.
+- **Reusable templates belong in `_meta/`, never in a Layer-2 directory.** The checker treats every
+  `.md` under `entities/`, `concepts/`, `comparisons/`, `queries/` as a real page, so a
+  `queries/_TEMPLATE.md` reports its placeholder tag and `[[example-link]]` as taxonomy and
+  broken-link errors, counts as an orphan, and inflates the index total. Keep the skeleton at
+  `_meta/query-template.md` and let `queries/` hold only filed answers.
 
 ## Related Tools
 

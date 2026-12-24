@@ -20,6 +20,28 @@
 - **Tools/skills:** `/reset` starts a new session with updated toolset
 - **Config changes:** In gateway: `/restart`. In CLI: exit and relaunch.
 - **Code changes:** Restart the CLI or gateway process
+- **Settings a long-lived watcher reads once never hot-reload.** The kanban
+  dispatcher resolves `dispatch_interval_seconds` (and its sibling knobs) into a
+  local `settings` object when the watcher starts, then loops on that value, so
+  editing `config.yaml` changes nothing in the running process. The signature of
+  this trap: `hermes config get kanban.dispatch_interval_seconds` returns the new
+  value while the gateway log still says the old one. Confirm the LIVE value:
+  ```bash
+  grep 'embedded in gateway (interval=' ~/.hermes/logs/gateway.log | tail -1
+  ```
+  Only after a restart should that line show the new number.
+- **You cannot restart the gateway from inside the gateway.** `hermes gateway
+  restart`, `systemctl --user restart hermes-gateway`, `systemd-run` wrappers and
+  `pkill -f 'hermes gateway run'` are all refused by the pre-tool guard, because
+  SIGTERM would reach the command before it could finish. `--yes` does not force
+  it either — it waits for idle ("still waiting for idle … N s left") and
+  deadlocks against the turn that requested the restart, since any tool call
+  counts as live work. Hand the user one line to run from an outside shell:
+  `systemctl --user restart hermes-gateway.service`. Verify afterwards with the
+  log grep above rather than trusting the restart's own output.
+- **`systemctl --user is-active` + `ActiveEnterTimestamp` is the cheapest proof
+  a restart actually happened** — a new PID alone can also come from a crash-restart
+  (`Restart=always`).
 
 ### web_extract shows a stale page (result caching)
 `web_search`/`web_extract` cache results for 20 minutes (PR #94618) — a

@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [fullstack, typescript, vibestart, viteplus, hono, orpc, drizzle, coding-workflow]
-    related_skills: [engineering-framework, test-driven-development, service-e2e-shell]
+    related_skills: [engineering-framework, ziyan-governance, test-driven-development, service-e2e-shell]
 ---
 
 # Skill: Vibestart Full-Stack Coding (专为我编码而生)

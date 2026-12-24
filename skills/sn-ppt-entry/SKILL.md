@@ -138,7 +138,7 @@ Markdown 直接用文件工具写入，不要用 `execute_code` 内嵌一个重�
 ```
 
 当 `choices.output` 是 `static_html` 时，`ppt_mode` 必须是 `standard`，`static_postprocess`
-默认必须是 `["pptx"]`。只有用户明确说“只要 HTML”或“不要 PPTX”时才写 `[]`。
+默认必须是 `["pptx"]`。只有用户明确说“只要 HTML”或“不要 PPTX”时才写 `[]`。外部图片生成服务真实不可用时（已执行真实 API 调用并记录 401/402），不得伪造图片文件：保留真实 HTML 交付，参考 `references/image-api-fallback.md`。
 
 其他输出出口的后处理字段写 `[]`，不触发 Static 后处理。
 
@@ -209,6 +209,8 @@ PPT_TOOLS_DIR = <skills root>/sn-ppt-tools
 需要用户处理配置时只提示运行 `sn-ppt-doctor`；不要在 Entry 重复变量清单。Doctor 会显示
 Hermes/OpenClaw 实际读取的用户级 `.env`、缺失项和配置模板。
 
+外部图片生成服务（SenseNova / OpenRouter / 其他）实际不可用时的真实交付规则：执行真实 API 调用并记录真实 401/402 错误（参考 `references/image-api-fallback.md`），不得伪造 `.png` 路径；保留真实 HTML 替代交付（`present.html` / `design/course-cover.html`），并在 `task_pack.state.last_error` 记录真实失败原因。
+
 ## 新任务流程
 
 1. **进入和识别**：回显已经进入 Entry。提取角色、受众、场景、页数、语言、附件、
@@ -270,7 +272,7 @@ Hermes/OpenClaw 实际读取的用户级 `.env`、缺失项和配置模板。
    `<deck_dir>/outline.md`。
 11. **大纲交互**：Draft 默认继续生产，同时告知大纲路径；Standard / Deep 展示一行整体
     叙事和路径，等待用户修改或确认。继续前重新读取磁盘上的 `outline.md`，不能使用聊天
-    中的旧副本。
+    中的旧副本。用户指定标题格式（如 `《AI时代的基础知识-数据清洗》`）或修改大纲时，必须同步更新 `outline.md`、`present.html` 和 `task_pack.request.query`，并将阶段置为 `story`。未经用户确认的 `outline.md` 不得直接进入出口。
 12. **出口分发**：Story 已完成且当前磁盘 `outline.md` 已按本档位确认后，按
     `choices.output` 调用唯一对应 Skill：`static_html` 调用 `sn-ppt-standard`，
     `dynamic_html` 调用 `sn-ppt-dazzle`，`creative` 调用 `sn-ppt-creative`。始终传绝对
