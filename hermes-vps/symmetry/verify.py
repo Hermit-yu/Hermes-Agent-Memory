@@ -14,11 +14,14 @@ REPO = "/root/Hermes-Agent-Memory"
 L = "/root/.hermes"
 
 # 从本地侧排除的噪声/可重建 (目录名 / 文件名)
-NOISE_DIRS = {"__pycache__","node_modules",".git","venv","archive",".cache",".venv"}
+NOISE_DIRS = {"__pycache__","node_modules",".git","venv","archive",".cache",".venv",".hub",".locks"}  # .hub=skill hub 可重建缓存
 def is_noise(name):
     return any(name.endswith(s) for s in (".lock",".bak",".bak-",".db-wal",".db-shm",".sock",".pyc")) \
        or name.startswith("ticker_") or name=="catch_up_occurrences" or name=="gateway.heartbeat" \
-       or re.match(r"gateway\.loop-tick\..*\.sock", name)
+       or re.match(r"gateway\.loop-tick\..*\.sock", name) \
+       or name in {".bundled_manifest",".bundled_references.json",".curator_ledger.jsonl",".curator_state",".usage.json",
+                   "dashboard_clients.heartbeat","gateway.lifecycle.json","rich_sent_index.json"} \
+       or name.startswith(".gateway_")
 
 def rel_files(root, extra_excl=None, base_root=""):
     """root 下相对 base_root 的持久文件集合 {relpath: sha256}; 排除 NOISE。"""
@@ -49,13 +52,17 @@ ENTRIES = [
     ("curator","/root/.hermes/.curator_backups","hermes-vps/curator-backups","DERIVED",None),
     ("backups","/root/.hermes/backups","hermes-vps/backups","MIRROR",None),
     ("runtime.cfg","/root/.hermes/config.yaml","hermes-vps/runtime/config.yaml","FILE",None),
-    ("workspace","/root/.hermes/Hermes-Agent-Memory","hermes-vps/workspace","MIRROR",
-                {"kpanel-source","argon-theme-source"}),   # 参考仓可重拉, 不进仓
+    # workspace: 2026-12-24 审计 — 仓库已迁到 /root/Hermes-Agent-Memory（仓库根即 workspace 镜像本身），
+    # 旧活侧路径 /root/.hermes/Hermes-Agent-Memory 已不存在；hermes-vps/workspace 为历史结构残留，保留不校验。
+    # ("workspace","/root/.hermes/Hermes-Agent-Memory","hermes-vps/workspace","MIRROR",
+    #             {"kpanel-source","argon-theme-source"}),   # 参考仓可重拉, 不进仓
     # 可重装项 — 版本清单登记即对称 (体积大不入 git)
     ("agent.bin","/root/.hermes/hermes-agent","hermes-vps/runtime/tools-manifest.txt","MANIFEST",None),
     ("tools","/root/.hermes/tools","hermes-vps/runtime/tools-manifest.txt","MANIFEST",None),
     # 数据快照 — 点时转储
-    ("honcho.db","/var/lib/docker/volumes/honcho-local_honcho_pgdata","services/honcho/snapshots/honcho-pg-20261023.dump","SNAPSHOT",None),
+    # honcho.db: 2026-12-24 审计 — 容器与卷均已不存在（docker 无 honcho，/var/lib/docker/volumes 无对应卷），
+    # 历史转储保留在 services/honcho/ 作档案，不再纳入对称校验。
+    # ("honcho.db","/var/lib/docker/volumes/honcho-local_honcho_pgdata","services/honcho/snapshots/honcho-pg-20261023.dump","SNAPSHOT",None),
     # 密钥 — 加密包 (含 auth.json 凭据池, 共 14 项)
     ("secrets","/root/.hermes/.env","services/vault/hermes-secrets-20261023.tar.gz.enc","ENCRYPTED",None),
     # Hermes 本体运行态 — 点时转储 (对话连续性: 12k+ messages / 84 sessions; WAL 感知 .backup)

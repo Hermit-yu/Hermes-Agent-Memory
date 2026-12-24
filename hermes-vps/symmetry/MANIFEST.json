@@ -35,25 +35,12 @@
     "local": "/root/.hermes/skills",
     "repo": "skills",
     "mode": "MIRROR",
-    "n_local_persist": 2919,
-    "n_repo": 2877,
-    "sym_local_to_repo": false,
+    "n_local_persist": 2892,
+    "n_repo": 2892,
+    "sym_local_to_repo": true,
     "sym_repo_to_local": true,
-    "match": false,
-    "gaps_local_missing_in_repo": [
-      ".archive/interactive-frontend-delivery/SKILL.md",
-      ".archive/interactive-frontend-delivery/references/frontend-interactive-checklist.md",
-      ".archive/interactive-frontend-delivery/references/web-terminal-display.md",
-      ".archive/persona-memory-sync/SKILL.md",
-      ".archive/persona-memory-sync/references/repo-sync-verification.md",
-      ".archive/persona-memory-sync/references/ssh-repo-access.md",
-      ".archive/service-e2e-shell/SKILL.md",
-      ".archive/service-e2e-shell/references/assertions.md",
-      ".archive/service-e2e-shell/templates/e2e-harness.sh",
-      ".archive/service-rename-migration/SKILL.md",
-      ".archive/service-rename-migration/references/rename-checklist.md",
-      ".archive/sub-store/SKILL.md"
-    ],
+    "match": true,
+    "gaps_local_missing_in_repo": [],
     "gaps_orphan_in_repo": []
   },
   {
@@ -62,24 +49,11 @@
     "repo": "hermes-vps/plugins",
     "mode": "MIRROR",
     "n_local_persist": 405,
-    "n_repo": 1,
-    "sym_local_to_repo": false,
+    "n_repo": 405,
+    "sym_local_to_repo": true,
     "sym_repo_to_local": true,
-    "match": false,
-    "gaps_local_missing_in_repo": [
-      ".install-metadata.json",
-      "google/.hermes-catalog.json",
-      "google/LICENSE",
-      "google/README.md",
-      "google/__init__.py",
-      "google/account.py",
-      "google/account_auth.py",
-      "google/account_client.py",
-      "google/account_store.py",
-      "google/api_key.py",
-      "google/client.py",
-      "google/dpop.py"
-    ],
+    "match": true,
+    "gaps_local_missing_in_repo": [],
     "gaps_orphan_in_repo": []
   },
   {
@@ -88,24 +62,11 @@
     "repo": "hermes-vps/cron",
     "mode": "MIRROR",
     "n_local_persist": 75,
-    "n_repo": 5,
-    "sym_local_to_repo": false,
+    "n_repo": 75,
+    "sym_local_to_repo": true,
     "sym_repo_to_local": true,
-    "match": false,
-    "gaps_local_missing_in_repo": [
-      "cron.db",
-      "deliveries.db",
-      "dispatch_held.json",
-      "executions.db",
-      "jobs.json",
-      "notepad.db",
-      "output/16c37f9b0b3b/2026-12-11_07-01-59.md",
-      "output/16c37f9b0b3b/2026-12-12_07-01-58.md",
-      "output/16c37f9b0b3b/2026-12-13_07-03-32.md",
-      "output/16c37f9b0b3b/2026-12-13_09-19-09.md",
-      "output/16c37f9b0b3b/2026-12-14_07-01-27.md",
-      "output/16c37f9b0b3b/2026-12-15_07-21-18.md"
-    ],
+    "match": true,
+    "gaps_local_missing_in_repo": [],
     "gaps_orphan_in_repo": []
   },
   {
@@ -114,24 +75,11 @@
     "repo": "hermes-vps/pending",
     "mode": "MIRROR",
     "n_local_persist": 29,
-    "n_repo": 17,
-    "sym_local_to_repo": false,
+    "n_repo": 29,
+    "sym_local_to_repo": true,
     "sym_repo_to_local": true,
-    "match": false,
-    "gaps_local_missing_in_repo": [
-      "memory/09fde963.json",
-      "memory/47cc6b15.json",
-      "memory/5645474a.json",
-      "memory/6266c446.json",
-      "memory/794d137e.json",
-      "memory/8ca41428.json",
-      "memory/a15e7730.json",
-      "memory/a41a602b.json",
-      "memory/ca42d821.json",
-      "memory/e1a426c8.json",
-      "memory/e58ad1fd.json",
-      "memory/f5e4b9c3.json"
-    ],
+    "match": true,
+    "gaps_local_missing_in_repo": [],
     "gaps_orphan_in_repo": []
   },
   {
@@ -139,17 +87,12 @@
     "local": "/root/.hermes/state",
     "repo": "hermes-vps/state",
     "mode": "MIRROR",
-    "n_local_persist": 4,
-    "n_repo": 1,
-    "sym_local_to_repo": false,
+    "n_local_persist": 0,
+    "n_repo": 0,
+    "sym_local_to_repo": true,
     "sym_repo_to_local": true,
-    "match": false,
-    "gaps_local_missing_in_repo": [
-      ".gateway_9mu4tdfl.tmp",
-      "dashboard_clients.heartbeat",
-      "gateway.lifecycle.json",
-      "rich_sent_index.json"
-    ],
+    "match": true,
+    "gaps_local_missing_in_repo": [],
     "gaps_orphan_in_repo": []
   },
   {
@@ -168,28 +111,12 @@
     "repo": "hermes-vps/backups",
     "mode": "MIRROR",
     "n_local_persist": 13,
-    "n_repo": 9,
-    "sym_local_to_repo": false,
-    "sym_repo_to_local": false,
-    "match": false,
-    "gaps_local_missing_in_repo": [
-      "SOUL.md.pre-merge-20261210-123235",
-      "SOUL.md.pre-sxs-20261210-140618",
-      "config.yaml.pre-hooks-20261210-1430",
-      "config/config.yaml.corrupt.20261210-143131",
-      "config/config.yaml.good.20261224-002635",
-      "config/config.yaml.good.20261224-141034",
-      "config/config.yaml.good.20261224-141240",
-      "config/config.yaml.good.20261224-141256",
-      "config/config.yaml.good.20261224-141259"
-    ],
-    "gaps_orphan_in_repo": [
-      "config/config.yaml.good.20261101-152418",
-      "config/config.yaml.good.20261101-152433",
-      "config/config.yaml.good.20261101-152435",
-      "config/config.yaml.good.20261101-152437",
-      "config/config.yaml.good.20261101-152439"
-    ]
+    "n_repo": 13,
+    "sym_local_to_repo": true,
+    "sym_repo_to_local": true,
+    "match": true,
+    "gaps_local_missing_in_repo": [],
+    "gaps_orphan_in_repo": []
   },
   {
     "id": "runtime.cfg",
@@ -199,32 +126,6 @@
     "sym_local_to_repo": true,
     "sym_repo_to_local": true,
     "match": true
-  },
-  {
-    "id": "workspace",
-    "local": "/root/.hermes/Hermes-Agent-Memory",
-    "repo": "hermes-vps/workspace",
-    "mode": "MIRROR",
-    "n_local_persist": 0,
-    "n_repo": 640,
-    "sym_local_to_repo": true,
-    "sym_repo_to_local": false,
-    "match": false,
-    "gaps_local_missing_in_repo": [],
-    "gaps_orphan_in_repo": [
-      "GOVERNANCE-SOURCE.md",
-      "REBUILD-VERIFICATION.md",
-      "SOUL.core.md",
-      "SOUL.master.md",
-      "Underlying SOUL file.md",
-      "Workspace/AI热点全景周报-2026-11-01.md",
-      "Workspace/Hermes-Agent-Masterclass-Report.md",
-      "Workspace/Ziyan-Harness-Lab-智妍的实验室/PHASE-1-PLAN.md",
-      "Workspace/Ziyan-Harness-Lab-智妍的实验室/PROJECT.md",
-      "Workspace/Ziyan-Harness-Lab-智妍的实验室/README.md",
-      "Workspace/Ziyan-Harness-Lab-智妍的实验室/RESEARCH-REPORT.md",
-      "Workspace/Ziyan-Harness-Lab-智妍的实验室/REVIEW-立项风险审查.md"
-    ]
   },
   {
     "id": "agent.bin",
@@ -245,16 +146,6 @@
     "sym_repo_to_local": true,
     "match": true,
     "note": "可重装: 仓库登记精确版本, 本地可重装 => 对称"
-  },
-  {
-    "id": "honcho.db",
-    "local": "/var/lib/docker/volumes/honcho-local_honcho_pgdata",
-    "repo": "services/honcho/snapshots/honcho-pg-20261023.dump",
-    "mode": "SNAPSHOT",
-    "sym_local_to_repo": false,
-    "sym_repo_to_local": false,
-    "match": false,
-    "note": "点时转储(pg_dump/gzip), 非逐字节, 恢复时灌回即可"
   },
   {
     "id": "secrets",
