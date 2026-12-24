@@ -1,7 +1,25 @@
 # 换机复原手册 — Hermes-Agent 全量 (Full Restore Runbook)
 
-> 最后全量同步: **2026-11-05（全资产快照 v2，含基础设施）**；上一版 2026-10-23（Hermes 本体 v1）。
+> 最后全量同步: **2026-12-25（密钥包重打 + 就绪自检脚本）**；上一版 2026-11-05（全资产快照 v2）。
 > 目标: 本机整体损坏时，在干净 VPS (Debian/Ubuntu, root) 上**一次 `git clone` + 一份全量包** 复原全部资产。
+
+## 2026-12-25 就绪自检（新增，换机前 60 秒）
+
+```bash
+python3 scripts/recovery-check.py      # 逐项实测：密钥包能否解开 / 键是否齐 / 脚本路径是否活 / 工作件是否在
+```
+输出 `结论：可以换机 ✅` 才动手；任一 FAIL 先修。
+
+**三步复原**：`git clone` → `bash hermes-vps/restore.sh <密钥包密码>` → 再跑一次 `recovery-check.py` 验收。实测 RTO 25–40 分钟（大头是 hermes 安装与首次启动验证）。
+
+**密钥包**：`services/vault/hermes-secrets-<日期>.tar.gz.enc`（AES-256-CBC/PBKDF2 200000）。
+重打：`bash scripts/vault-build.sh`（收录 .env / config.yaml / auth.json / SSH / acme / sub-store / install_id）。
+密码：`/root/.hermes/vault-passwords/vault-current.txt` —— **这是唯一一份，必须离线另存**（纸质/密码管理器），本机报废时它跟着没。
+
+**已知短板（2026-12-25 实测）**
+1. 会话历史快照 `services/state-snapshot/state-20261024.db.gz` 已 62 天（87MB 压缩，未随同步更新）→ 换机后对话历史回退到 10-24，人格与记忆不受影响。
+2. 月度全量备份（11G）与本机在同一块盘 `/data`，整机报废时不可用；唯一离机冗余是 GitHub 上的仓库本体（含加密密钥包）。
+3. **仓库是 PUBLIC**：人格、记忆、审计报告公开可读；密钥包虽加密，仍建议改私有。
 
 ## 2026-11-05 全资产快照（v2，新增）
 - **大文件实体**（约 11G rsync 活目录块，不入 git）: 本机 /data 分区下中文目录(名含"的"字)的 `backup-20261224/`（最新版）

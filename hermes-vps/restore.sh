@@ -21,9 +21,11 @@ cp -a "$REPO/hermes-vps/memory/."  "$TGT/.hermes/memories/" 2>/dev/null || { mkd
 cp -a "$REPO/hermes-vps/SOUL.core.md" "$TGT/.hermes/SOUL.md"
 # CLI 历史
 [ -f "$REPO/hermes-vps/.hermes_history" ] && cp -a "$REPO/hermes-vps/.hermes_history" "$TGT/.hermes/.hermes_history"
-# 顶层 Layer-1 记忆 (粘贴进提示词顶部, 与 memories/ 不同源, 两份都要)
-cp -a "$REPO/hermes-vps/MEMORY.md" "$TGT/.hermes/MEMORY.md"
-cp -a "$REPO/hermes-vps/USER.md" "$TGT/.hermes/USER.md"
+# 顶层 Layer-1 记忆（粘贴进提示词顶部，与 memories/ 不同源，两份都要）
+# 2026-12-25：源文件已归档到 archive-legacy，改从归档取（内容与活侧逐字节一致）
+L1="$REPO/hermes-vps/archive-legacy/layer1-20261225"
+[ -f "$L1/MEMORY.md" ] && cp -a "$L1/MEMORY.md" "$TGT/.hermes/MEMORY.md"
+[ -f "$L1/USER.md" ]   && cp -a "$L1/USER.md"   "$TGT/.hermes/USER.md"
 cp -a "$REPO/hermes-vps/runtime/config.yaml" "$TGT/.hermes/config.yaml"
 cp -a "$REPO/skills/." "$TGT/.hermes/skills/"
 cp -a "$REPO/hermes-vps/plugins/." "$TGT/.hermes/plugins/"
@@ -40,13 +42,19 @@ echo "  持久目录还原完成 ($(du -sh "$TGT/.hermes" | cut -f1))"
 
 step "2) 解密密钥包 (sha256 校验)"
 STAGE=$(mktemp -d)
+# 2026-12-25：不再硬编码包名，取 services/vault 下最新的 hermes-secrets-*.enc
+VAULT=$(ls -1t "$REPO"/services/vault/hermes-secrets-*.enc 2>/dev/null | head -1)
+[ -n "$VAULT" ] || { echo "找不到密钥包 services/vault/hermes-secrets-*.enc"; exit 1; }
+echo "  使用 $(basename "$VAULT")"
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
-  -in "$REPO/services/vault/hermes-secrets-20261023.tar.gz.enc" \
+  -in "$VAULT" \
   -pass pass:"$PASS" | tar -xzf - -C "$STAGE"
 ( cd "$STAGE" && sha256sum -c MANIFEST.sha256 ) && echo "  密钥包 14 项校验 OK"
 # 回落到原路径
 mkdir -p "$TGT/.hermes" "$TGT/.ssh" /home/web/certs/accounts /opt/sub-store/data /opt/nezha/agent
 install -m 600 "$STAGE/.hermes/env" "$TGT/.hermes/.env"
+# config.yaml：密钥包内的版本比 hermes-vps/runtime 快照新，优先覆盖（步骤1 已放了快照兜底）
+[ -f "$STAGE/.hermes/config.yaml" ] && install -m 600 "$STAGE/.hermes/config.yaml" "$TGT/.hermes/config.yaml" && echo "  config.yaml 用密钥包内最新版覆盖 ✓"
 # honcho.json (本地 honcho 栈连接配置, 含 api_key; vault 内实名 hermes-honcho-REAL.json)
 [ -f "$STAGE/hermes-honcho-REAL.json" ] && install -m 600 "$STAGE/hermes-honcho-REAL.json" "$TGT/.hermes/honcho.json" && echo "  honcho.json 配置还原 ✓"
 # auth.json (openrouter/agnesai 凭据池, 新机 LLM 直连/池化凭据)
@@ -64,6 +72,9 @@ if [ -f "$STAGE/web-mysql-credentials.env" ]; then
 fi
 
 step "3) Honcho 栈复原"
+if [ ! -f "$REPO/services/honcho/docker-compose.yml" ]; then
+  echo "  [skip] Honcho 栈已下线（仓库无 services/honcho），跳过本步；若日后重启该栈，把配置放回 services/honcho/ 即自动恢复"
+else
 mkdir -p /opt/honcho-profile
 cp -a "$REPO/services/honcho/config.toml" "$REPO/services/honcho/docker-compose.yml" "$REPO/services/honcho/profile.json" /opt/honcho-profile/
 # 以脱敏 env.example 为底, 从密钥包的 hermes .env 取 LLM key / base_url 回填 (二者同源的 OpenRouter key)
@@ -82,6 +93,7 @@ chmod 600 /opt/honcho-profile/.env
 docker compose -f /opt/honcho-profile/docker-compose.yml up -d
 docker exec -i honcho-local-database-1 pg_restore -U postgres -d postgres -c < "$REPO/services/honcho/snapshots/honcho-pg-20261023.dump" || echo "  [info] 库非空可跳过 pg_restore"
 echo "  Honcho 就绪: curl 127.0.0.1:8000/health"
+fi
 
 step "4) Hermes 本体运行态复原 (state.db + sessions, 对话连续性)"
 mkdir -p "$TGT/.hermes"

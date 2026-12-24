@@ -35,8 +35,8 @@
     "local": "/root/.hermes/skills",
     "repo": "skills",
     "mode": "MIRROR",
-    "n_local_persist": 2892,
-    "n_repo": 2892,
+    "n_local_persist": 2902,
+    "n_repo": 2902,
     "sym_local_to_repo": true,
     "sym_repo_to_local": true,
     "match": true,
@@ -112,11 +112,21 @@
     "mode": "MIRROR",
     "n_local_persist": 13,
     "n_repo": 13,
-    "sym_local_to_repo": true,
-    "sym_repo_to_local": true,
-    "match": true,
-    "gaps_local_missing_in_repo": [],
-    "gaps_orphan_in_repo": []
+    "sym_local_to_repo": false,
+    "sym_repo_to_local": false,
+    "match": false,
+    "gaps_local_missing_in_repo": [
+      "config/config.yaml.good.20261224-173143",
+      "config/config.yaml.good.20261224-173145",
+      "config/config.yaml.good.20261224-211915",
+      "config/config.yaml.good.20261224-211916"
+    ],
+    "gaps_orphan_in_repo": [
+      "config/config.yaml.good.20261224-002635",
+      "config/config.yaml.good.20261224-141034",
+      "config/config.yaml.good.20261224-141240",
+      "config/config.yaml.good.20261224-141256"
+    ]
   },
   {
     "id": "runtime.cfg",
@@ -182,18 +192,18 @@
     "local": "/root/.hermes/MEMORY.md",
     "repo": "hermes-vps/MEMORY.md",
     "mode": "FILE",
-    "sym_local_to_repo": true,
+    "sym_local_to_repo": false,
     "sym_repo_to_local": true,
-    "match": true
+    "match": false
   },
   {
     "id": "user.md",
     "local": "/root/.hermes/USER.md",
     "repo": "hermes-vps/USER.md",
     "mode": "FILE",
-    "sym_local_to_repo": true,
+    "sym_local_to_repo": false,
     "sym_repo_to_local": true,
-    "match": true
+    "match": false
   },
   {
     "id": "history",
