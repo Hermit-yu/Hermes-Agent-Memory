@@ -150,10 +150,10 @@ metadata:
 ## 证据索引
 
 **索引层（先查这层）**
-- `references/kb/01-formula-index.md` 302 方原文索引（伤寒 110 + 金匮 192，带剂量行）
+- `references/kb/01-formula-index.md` 303 方原文索引（伤寒 110 + 金匮 193，91% 带剂量行）
 - `references/kb/02-shanghan-map.md` 伤寒论 14 篇导航（六经归属）
 - `references/kb/03-jingui-map.md` 金匮 23 篇 + 补录导航
-- `references/kb/04-bencao-index.md` 神农本草经 365 味（上经 143 / 中经 113 / 下经 103）
+- `references/kb/04-bencao-index.md` 神农本草经索引：**359 味有文件**（上经 143 / 中经 113 / 下经 103；本经共 365 味，材料缺 6 味）
 - `references/kb/05-dose-units.md` 度量衡换算（汉制/台制/唐代 + 药材实物重量）
 - `references/kb/06-case-map.md` 医案·专题·演讲 62 份索引（含 ★ 可信度标注）
 - `references/kb/07-search-guide.md` 检索决策树
