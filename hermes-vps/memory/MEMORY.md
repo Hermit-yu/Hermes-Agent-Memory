@@ -65,3 +65,9 @@ hermes.taoque.top 控制台(2026-11-11): hermes-dashboard.service(systemd enable
 视频下载(哥哥2026-12-21立): 一律下到 /data/Video/（独立数据盘，46G空闲），已写入 /root/.config/yt-dlp/config 的 -o 默认模板，无需每次指定。yt-dlp=/usr/local/bin/yt-dlp(2026.12.12 独立二进制)；YouTube 提取必须装 deno(已在 /usr/local/bin/deno 2.9.9)，否则报 bot 验证；config 内置 player_client 多client轮换+重试。注意 /root/.hermes/tools/node-26.7.0 被 sub-store 服务硬编码引用，不可删。
 §
 长期知识库（入口，2026-12-22 立）：/data/Hermes-Agent-KnowledgeBase/wiki，skill=llm-wiki。遇到「这东西以前怎么配的/怎么解决的/当时为什么这么定」先读 wiki/index.md 定位再查页；Hermes 官方文档 254 篇全文在 raw/docs/ 可 grep。查明白一件事就按 SCHEMA 模板写进 queries/ 沉淀，别让结论只活在会话里。5 个 cron 维护：每日编译/每周 Lint/每周自我进化/每周归档/每周备份同步。
+§
+每月全量备份（2026-12-24 建）：/root/.hermes/scripts/fullbackup-monthly.sh + cron `0 3 1 * *`（每月1号03:00），日志 /var/log/fullbackup-monthly.log。硬规则：新备份先落 .new-<TS>，rsync 校验（sha256 -c + 体积非零）全绿才 mv 成 backup-<TS> 并删其他 backup-*，任何时刻至少留一份完整；/data 空间预检 ≥12G 否则中止。覆盖 9 块（hermes-home/caches/memory-repo/home-web/opt/data-assets/etc/db+docker/清单签名）。当前主备份 /data/智妍的家/backup-20261224（11G，盘 49G 用 25%）。
+§
+9-11 点定时任务间隔 10 分钟（2026-12-24 哥哥立）：09:00 看板巡检(每日)、09:10 wiki-Lint(周一,9387e3f25dc8)、09:20 独立审计(周一,b6d74b841745)、09:30 wiki 自我进化(周一)、09:40 scout_pipeline(每日,系统cron)、09:50 vaultwarden 版本检查(周一,9c59439c2411)、10:00 health_covers(每日,系统cron)、10:10 hermes 版本检查(每月1号,1722e4088637)。区间外不动：wiki 每日编译 07:00、热点周报 08:30、wiki 归档/备份同步 周日 02:00/02:30、acme.sh 11:20。改 cron 用 crontab -l 合并式，禁整表替换。
+§
+记忆字符上限（2026-12-24）：MEMORY.md 与 USER.md 均 25000 字符（原 12000/4000）。两处落点：/root/.hermes/config.yaml 的 memory.memory_char_limit / memory.user_char_limit（必须用嵌套键 `hermes config set memory.memory_char_limit 25000`，写顶层键会在文件尾生成重复条目，需 `hermes config unset <顶层键>` 清掉）；代码默认值 hermes_cli/config_defaults.py 同步 2200/1375 → 25000/25000。超限拒写/批量合并/原子写/读取逻辑不变，只抬阈值。
