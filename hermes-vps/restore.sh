@@ -112,7 +112,18 @@ echo "  sessions/ 还原: $(ls "$TGT/.hermes/sessions" | wc -l) 项"
 [ -f "$TGT/.hermes/install_id" ] || echo "2312366e707848a4b702de9a2a7fc4e8" > "$TGT/.hermes/install_id"
 
 step "5) 系统 crontab (acme.sh 每日续证 — 新机默认没有, 不重建证书会静默过期)"
-[ -f "$REPO/ops/system-crontab.txt" ] && crontab "$REPO/ops/system-crontab.txt" && echo "  系统 crontab 已装 (acme --cron)" || echo "  [warn] ops/system-crontab.txt 缺失"
+if [ -f "$REPO/ops/system-crontab.txt" ]; then
+  CRON_TMP=$(mktemp); crontab -l > "$CRON_TMP" 2>/dev/null || : > "$CRON_TMP"
+  CRON_BAK="$REPO/ops/system-crontab.pre-$(date +%Y%m%d-%H%M%S).bak"; cp -f "$CRON_TMP" "$CRON_BAK"
+  # 合并式：保留现有条目，仅追加尚不存在的（禁整表替换，2026-12-25 教训）
+  while IFS= read -r l; do
+    [ -z "$l" ] && continue; case "$l" in \#*) continue;; esac
+    grep -qxF "$l" "$CRON_TMP" 2>/dev/null || echo "$l" >> "$CRON_TMP"
+  done < "$REPO/ops/system-crontab.txt"
+  crontab "$CRON_TMP" && echo "  系统 crontab 合并完成 (共 $(grep -cvE '^\s*(#|$)' "$CRON_TMP") 条, 备份 $CRON_BAK)"
+else
+  echo "  [warn] ops/system-crontab.txt 缺失"
+fi
 
 step "6) 可重装项 (按版本清单)"
 cat "$REPO/hermes-vps/runtime/tools-manifest.txt"
