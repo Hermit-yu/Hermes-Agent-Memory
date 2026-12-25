@@ -28,7 +28,9 @@ metadata:
 
 **G7 判定**：`DEAD_PROJ`（云瞳|yuntong|橘猫|orangecat|KPanel|PanelLite|167）命中 且 无 `TOMB_MARK`（全拆/已过期/仅遗留/另改 DNS/只蒸馏/坑及解法/教训/复犯…）→ REJECT。墓碑和跨项目教训（如 ufw canary 教训、AGPL 只蒸馏思想、ANSI/OSC 三坑）必须放行。
 
-**存量清理**：已入库的旧死项目细节用 `prune_dead.py` 一次性清（`--dry-run` 先看清单，真删自动备份到 `prune-dead.jsonl`），2026-12-25 已清 99 条（云瞳 AI/面板拓扑、橘猫面板 46 条模块细节、KPanel 重构日志、167 面板 UI 等）。**注意**：库是派生存储，源头在 MEMORY.md；若源头仍有死项目条目，gate G7 会在下次 ingest 拦下，不会重进。
+**关键词规则的英文误命中（踩过）**：中文文本里的技术术语会吃进裸英文子串——`UI` 命中 `QUIC`（曾误伤 139 隧道条目），`167` 靠**文档级**匹配误伤「139 hysteria2 UDP 57689」条目（其所属文档含「167 enable」教训）。写法：①英文 token 带词界或上下文（`\b167\b`、`UI[ \t]*对齐`），别用裸短英文词（UI/IO/IP）；②关键字匹配尽量落在**单元文本**上，别用文档级兜底——文档含关键词不代表每个单元都该判死，宁可漏不可误删（漏了下次 dry-run 还能抓，误删要回滚）。
+
+**存量清理**：已入库的旧死项目细节用 `prune_dead.py` 一次性清（`--dry-run` 先看清单，真删自动备份到 `prune-dead.jsonl`），2026-12-25 已清 99 条（云瞳 AI/面板拓扑、橘猫面板 46 条模块细节、KPanel 重构日志、167 面板 UI 等）。**删 `memory_units` 前必须先删子表**——`unit_entities.unit_id` 和 `memory_links.from_unit_id/to_unit_id` 有 FK，直接删主表会报错。另：脚本里若用「先判断再打印」的双次调用（如 `q(sql) if q(sql)`），DELETE 会被跑两遍、第二次返回 0 行，输出看着像「什么都没删」——判断数量要看库计数，别看 DELETE 行数。**注意**：库是派生存储，源头在 MEMORY.md；若源头仍有死项目条目，gate G7 会在下次 ingest 拦下，不会重进。
 
 来源白名单：`memory / user / ledger / skill / wiki-query / doc-verified`。自测必须 `gate.py --selftest` 17/17 通过（每条规则都能在坏样本上开火）。
 
@@ -118,7 +120,7 @@ curl -s -X POST "$API/banks/zhiyan-mem/memories/recall" \
 
 | 脚本 | 用途 |
 |---|---|
-| `~/.hermes/scripts/hindsight/gate.py` | 质量门（G1–G6，`--selftest` 9/9） |
+| `~/.hermes/scripts/hindsight/gate.py` | 质量门（G1–G7，`--selftest` 17/17） |
 | `~/.hermes/scripts/hindsight/ingest.py` | 增量入库（`--dry-run` 预演） |
 | `~/.hermes/scripts/hindsight/health.py` | 健康门（API+节点+verify+增量时效） |
 | `~/.hermes/scripts/hindsight/recall.py` | 召回入口（semantic ≥0.45） |

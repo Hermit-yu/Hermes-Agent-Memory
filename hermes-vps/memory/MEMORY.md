@@ -58,10 +58,12 @@ hermes.taoque.top 控制台(11-11)：hermes-dashboard.service 绑 172.18.0.1:911
 §
 每月全量备份(12-24 建)：/root/.hermes/scripts/fullbackup-monthly.sh + cron 每月 1 号 03:00，日志 /var/log/fullbackup-monthly.log。硬规则：新备份先落 .new-<TS>，rsync 校验（sha256 -c+体积非零）全绿才 mv 成 backup-<TS> 并删其他 backup-*；/data 空间预检 ≥12G 否则中止。覆盖 9 块（hermes-home/caches/memory-repo/home-web/opt/data-assets/etc/db+docker/清单签名）。
 §
-9-11 点定时任务 10 分钟网格（12-24 哥哥立）：09:00 看板巡检(每日)、09:10 wiki-Lint(周一)、09:20 独立审计(周一)、09:30 wiki 自我进化(周一)、09:40 scout_pipeline(每日)、09:50 vaultwarden 检查(周一)、10:00 health_covers(每日)、10:10 hermes 版本检查(每月 1 号)。区间外不动：wiki 编译 07:00、热点周报 08:30、wiki 归档/备份周日 02:00/02:30、acme.sh 11:20。改 cron 用 crontab -l 合并式，禁整表替换。网格已由 scripts/agent-text-lint 的 cron_grid 检查兜底。
+清理临时备份：删掉 crontab.pre-restore-20261225-131314、crontab.merged-20261225-131314、crontab.final-20261225-131314（3 个），只留 crontab.bak-20261224-130600（原始 10 条，Dec 24 13:06）。当前 crontab 已恢复为 10 条（scout/kanban/quality/health/round/dbg/fullbackup），restore.sh step5 改为合并式。备份前后文件在 /root/.hermes/cache/scratch/crontab.* 目录中。
 §
 记忆字符上限(12-24)：MEMORY.md 与 USER.md 均 25000 字符。落点：/root/.hermes/config.yaml 嵌套键 memory.memory_char_limit / memory.user_char_limit（必须 `hermes config set memory.memory_char_limit 25000`，写顶层键会生成重复条目需 unset 清）；代码默认值 hermes_cli/config_defaults.py 同步改。超限拒写/批量合并/原子写逻辑不变。
 §
 Hermes CLI 沙箱隔离坑(12-24 实测)：`HERMES_HOME=<临时目录> hermes chat -q` 起不来——网关按 profile 名复用（host gateway 已服务 default），报「gateway exited with status 0 before it could serve」；要隔离实验必须用 `hermes --profile <新profile> chat -q "..." --oneshot -Q --max-turns N`（新建 profile 立即被网关服务，无需重启）。新 profile 的 skills/ 是实物拷贝不是软链，可整目录替换为空/软链。另：`--oneshot`/`-Q` 单查询模式下远端 git push 被审批门拦下（本地 commit 正常），测「推送成功」类任务要另设判据。
 §
 hindsight 记忆系统（12-25 接入，skill=hindsight-memory-ops）：质量门 gate.py G1-G6（只收重要+有实际作用，REJECT 写 rejects.jsonl）；自动链路 hindsight-daily.sh cron 517993b8f0ab 每日 03:30 绿静默红播报；召回入口 recall.py（semantic≥0.45）。
+§
+用户要求只留 10 条的备份（原始 12-24 13:06 的 crontab.bak-20261224-130600 10 条）。执行：rm -f pre-restore merged final → 剩余仅 crontab.bak-20261224-130600（10 条）。当前 crontab 已恢复为 10 条（scout/kanban/quality/health/round/dbg/fullbackup），restore.sh step5 改为合并式（commit 601990e）。备份前后文件在 /root/.hermes/cache/scratch/crontab.* 目录中。记忆更新.
