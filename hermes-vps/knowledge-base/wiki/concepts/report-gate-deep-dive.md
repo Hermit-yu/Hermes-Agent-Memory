@@ -1,7 +1,7 @@
 ---
 title: 汇报门 report_gate（三层 fail-closed）
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-21
 type: concept
 tags: [report-gate, governance, approval, sansheng-liubu]
 sources: [/root/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/report_gate.py, /root/.hermes/hooks-gates/sansheng_gate.py, /root/.hermes/mistake-ledger/{LEDGER.md,tally.py}]
@@ -43,7 +43,7 @@ report.json 结构：`{title, phase: 过程|最终, landed: bool, claims: [{clai
 1. [[dual-model-review]] 先跑——裁判模型挑错，管"做得对不对"；
 2. 修完后走本页的门——机械证据 + landed 检查，管"能不能说"。
 
-两者都挂在 [[sansheng-liubu]] 骨架上；证据命令的坑（嵌套引号在 gate 执行环境被转义破坏，把应 PASS 的打成 REJECT）记在 `software-development/dual-model-review` skill 里。运行时侧的钩子入口见 [[hermes-runtime]]。
+两者都挂在 [[sansheng-liubu]] 骨架上，四道门（路由/复核/汇报门/手账本）的完整分工见 [[governance-review-layers]]；证据命令的坑（嵌套引号在 gate 执行环境被转义破坏，把应 PASS 的打成 REJECT）记在 `software-development/dual-model-review` skill 里。运行时侧的钩子入口见 [[hermes-runtime]]。
 
 ## 实测锚点（2026-12-15）
 

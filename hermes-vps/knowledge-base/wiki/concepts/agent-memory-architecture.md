@@ -1,7 +1,7 @@
 ---
 title: Agent 长期记忆架构
 created: 2026-12-10
-updated: 2026-12-15
+updated: 2026-12-21
 type: concept
 tags: [memory-architecture, rag, graphrag, temporal, comparison]
 sources: [raw/articles/agent-memory-architecture-2026.md]
@@ -47,7 +47,7 @@ verified: 2026-12-15
 
 ## 对本库的启示
 
-本 wiki 走的是 **Letta/MemFS 思路**（git 跟踪 Markdown，agent 自管）——与智妍的 Hermes 运行时天然契合。同时借鉴 **Zep 的时序思想**：事实页带 verified 时间，过期即降级（见 [[hermes-runtime]] 里主模型曾记错的教训）。相关：[[zhiyan-identity]]；逐项数字与 arXiv 回查在 [[memory-architecture-comparison]]。
+本 wiki 走的是 **Letta/MemFS 思路**（git 跟踪 Markdown，agent 自管）——与智妍的 Hermes 运行时天然契合，具体维护闭环（5 个 cron + lint 纪律）见 [[wiki-maintenance-loop]]。同时借鉴 **Zep 的时序思想**：事实页带 verified 时间，过期即降级（见 [[hermes-runtime]] 里主模型曾记错的教训）。相关：[[zhiyan-identity]]；逐项数字与 arXiv 回查在 [[memory-architecture-comparison]]。
 
 ## 开放问题
 - 嵌入通道用哪家（sensenova/agnes 是否支持 embedding 端点，待实测）
