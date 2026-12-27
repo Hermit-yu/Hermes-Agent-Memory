@@ -111,6 +111,26 @@ look for:
   you did recover)
 - A sitemap (`/sitemap.xml`) revealing canonical URLs that may not be gated
 
+### 5. Login-walled social posts (X / Twitter status & article URLs)
+
+`x.com/…/status/<id>` serves anonymous clients a JS shell, and a headless
+browser gets a 403 login wall — changing UA does not get you in, and the
+anonymous syndication / oembed endpoints usually return 403 or an empty body.
+Don't burn retries on the URL itself. **The numeric status ID is the key:**
+
+1. `web_search` the status ID **in quotes**, with the author handle if you have
+   it: `"2069824386283319343"` / `"<handle> <id> article"`. Community archives,
+   thread readers, and GitHub copies surface in the first results.
+2. Fetch the mirror's **raw markdown**, not its HTML page: many mirrors publish
+   a canonical `.md` (`site/en/articles/<slug>.md`), and source-archive repos
+   carry `docs/<slug>.md` reachable via `raw.githubusercontent.com`. Those are
+   the full text; a `summary` page is not.
+3. Read the whole file before summarizing, then cite the original status URL
+   and state which archive you read (provenance rule above).
+
+Search the status ID **before** trying Wayback/Jina on a login-walled social
+post — the mirrors are indexed and usually carry more than the snapshot.
+
 ## Fake successes — routes that LIE
 
 These return HTTP 200 with a plausible body that is NOT the page. The script

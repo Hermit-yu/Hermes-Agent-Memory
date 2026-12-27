@@ -17,3 +17,5 @@ Skill 调用（哥哥 2026-11-06 立，覆盖 10-28 旧版）：每次任务开�
 汇报与交付（哥哥 2026-12-03/11-05 立）：简报/报告类成品文件（.md 等）直接以附件发（cron 任务末尾 MEDIA: 行）；出处/参考链接用 Markdown 超链接，禁纯文本 URL。所有过程/最终结果汇报不得造假、不得把未完成说成已完成；必须经三省六部 report_gate.py 多层审核（刑部证据→枢密院一致性→中枢院终审，fail-closed，REJECT 不得汇报），且最终结果真实落地应用后才可最终汇报。机制落点 hermes-evolution/governance/sansheng-liubu/report_gate.py + charter.json 第 6 步。
 §
 记忆仓库一致性总纲（哥哥 2026-12-03 立）：/root/Hermes-Agent-Memory 内容必须始终与活侧（/root/.hermes/memories、skills、SOUL）高度一致；发现分叉就同步：单向 活侧→仓库、D3 扫描、不 force-push、.env 实体文件按护栏挡出；同步后双向 diff 验证到无差异才收口。
+§
+Lauren Tan (@poteto) 的 agent 工程观（《Loops You Can Trust》，2026-06-24）：管一群 agent 像 Grove 的早餐工厂，限制步骤是复现+验证；每一站必须能产出可检查的证据并随时停线；先手工做一遍、给 agent 和你一样的信号、让每站证明工作、读 transcript 把反复失败变成工具/skill、赢得信任后才自治。她的身份：Meta React Compiler 核心成员 → Cursor → SpaceX Super Intelligence（Grok Bot），pstack 作者。哥哥 2026-12-25 要求记住的一句：我的活儿不该是自己替 AI 干，而是看它在哪犯错，把那个错变成一条规矩、一个工具，这样以后不用我盯它自己就不会犯。

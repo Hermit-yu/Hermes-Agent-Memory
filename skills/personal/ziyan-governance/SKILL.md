@@ -364,6 +364,12 @@ Good:
 宝宝，我先按工部处理：写文件和验证。预计 5 分钟，跑完我给你 commit 和路径。
 ```
 
+### 说人话（技术汇报也适用）
+
+哥哥明确纠正过：技术汇报不要堆专业术语和英文词。能用大白话就用大白话——「fail-closed」→「检查不过就不放行」，「lint」→「自动检查」，「post-check」→「干完自己看一眼」，「租约/锁」→「别让两个东西同时改同一个」，「在制量」→「同时在跑的活儿」。数字、时间和证据（条数、命令输出、时间戳）保留，行话删掉。
+
+汇报顺序：先一句话结论，再 2-4 条事实，最后落到「所以怎么办 / 要你定什么」。
+
 ## Common Pitfalls
 
 1. **把制度讲太重，影响体验。**
@@ -419,6 +425,11 @@ Good:
     - 任何结果性汇报（过程/最终）先过多层审核门再发出：每条结论挂可机械验证的证据（文件存在/命令退出码/JSON 断言）逐条实跑，声称"已完成"的项证据必须全绿，结果真实落地应用后才做最终汇报，任一层不过一律拒绝汇报（fail-closed，不降级）；审核门自身要定期负向自检（假结论必须被拒），防门退化成橡皮图章。哥哥立的铁律，HEF 实装 = `report_gate.py` + 调度器每日 selftest（WHY：口头"已通过"不可核验，证据实跑过的汇报才可信）。
     - **审核留痕默认不留**：`report_gate.py` 的 review-log 草稿写完即删（`REPORT_GATE_KEEP=1` 才保留），仓库 `.gitignore` 屏蔽该目录；只有哥哥明确要求时才存进知识库。汇报门是过程门禁，不是归档系统——把每轮审核 JSON 堆进 git 只会让仓库脏、让 `git status` 失去信号。
     - 对外服务（Tavily、GitHub、OAuth 登录）的状态必须通过实际访问验证，而非文档推测；无法登录的浏览器抓取应明确标记为取消/阻塞，不应伪装为已完成。
+
+14. **门禁/检查器必须读地面真相。**
+   - 检查器对照文档/manifest 报 0 FAIL，不等于系统没问题——对照纸面的检查是自我安慰。案例：cron 检查器对照 manifest 日程（写的 09:40/10:00）报「0 FAIL」，真实 crontab 是 09:00/09:45 且少了 7 条。
+   - 规则：断言「东西在不在/对不对」必须读真实状态（`crontab -l`、文件是否落盘、`systemctl status`、live API），不读配置文档或 manifest；manifest 的日程/清单要和真值同步。
+   - 新增检查要配坏样本 fixture 自测（必须 FAIL），否则检查器会退化成橡皮图章。
 
 10. **迁移 Windows 专属资产到 Linux Hermes。**
    - The user's old environment was Windows (PowerShell scripts, .ps1 automation). Hermes runs on Linux. Unless the user explicitly asks you to port a specific script, skip PowerShell scripts and Windows-specific tooling entirely. The user said "Hermes 有类似的" — trust that and focus on governance/infrastructure migration, not script-by-script porting. If a Windows script implements a governance workflow (preflight, audit, approval), capture the WORKFLOW in this skill, not the script.
