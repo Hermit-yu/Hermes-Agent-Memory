@@ -17,6 +17,8 @@ Checks (id -> failure it prevents):
   memory_hygiene     bloated/duplicated/stale resident memory   (10-28 audit; 25000-char budget)
   skill_catalog      overlong descriptions & shadowed skills    (10-28 audit: cangjie 511->147)
   cron_grid          schedule collisions in the 09:00-11:59 window (12-24 十分钟网格 rule)
+  cron_live          expected jobs missing from the REAL crontab (12-25 整表替换事故)
+  crontab_writers    scripts doing `crontab <file>` without `crontab -l` (12-25 事故源头)
   service_persistence restart-policy / dead Documentation= in units
                      (11-23 ocp-sampler + 11-26 orangecat silent-death incidents)
 """
@@ -318,6 +320,58 @@ def check_cron_grid(hermes_jobs_path, system_participants, window=("09:00", "11:
                                  "why": "agent tasks inside 09:00-11:59 closer than the 10-min grid (12-24 rule)"})
     return findings, sorted({n for _, _, n in events})
 
+
+def check_cron_live(expected_scripts, live_text=None):
+    """Read the REAL crontab (ground truth) and assert expected jobs still exist.
+
+    2026-12-25 incident: restore.sh step5 did `crontab <file>` (full replace) at
+    02:01:52 and wiped 7 jobs; cron_grid reported 0 FAIL because it compared the
+    manifest's prose, not `crontab -l`. This check reads the live table.
+    """
+    findings = []
+    if live_text is None:
+        try:
+            r = subprocess.run(["crontab", "-l"], capture_output=True, text=True, timeout=15)
+            live_text = r.stdout if r.returncode == 0 else ""
+        except Exception as e:
+            return [{"sev": "FAIL", "why": f"crontab -l failed: {e}"}]
+    lines = [l for l in live_text.splitlines() if l.strip() and not l.strip().startswith("#")]
+    for name in expected_scripts:
+        if not any(name in l for l in lines):
+            findings.append({"sev": "FAIL", "job": name,
+                             "why": f"missing from live crontab (crontab -l has {len(lines)} entries)"})
+    return findings
+
+
+def check_crontab_writers(repo_root, skip_fixtures=True):
+    """Any script that calls `crontab <file>` (full replace) without first reading
+    the current table (`crontab -l`) is a landmine — it wipes every other entry.
+
+    2026-12-25: restore.sh step5 was exactly that. Block it at lint time so the
+    rule is structural, not a reminder.
+    """
+    findings = []
+    write_re = re.compile(r'crontab\s+(?!-l\b)(?!-r\b)(?!-i\b)[^\s|;&)]+')
+    for path in glob.glob(os.path.join(repo_root, "**", "*.sh"), recursive=True):
+        if skip_fixtures and os.sep + "fixtures" + os.sep in path:
+            continue                      # 自测夹具不算真脚本
+        try:
+            txt = open(path, encoding="utf-8", errors="replace").read()
+        except Exception:
+            continue
+        hits = []
+        for ln in txt.splitlines():
+            s = ln.strip()
+            if s.startswith("#"):
+                continue
+            if write_re.search(ln):
+                hits.append(s[:120])
+        if hits and "crontab -l" not in txt:
+            findings.append({"sev": "FAIL", "file": os.path.relpath(path, repo_root),
+                             "why": "crontab <file> full-replace without reading current table (crontab -l)",
+                             "lines": hits[:3]})
+    return findings
+
 # ---------------------------------------------------------------- service_persistence
 def check_service_units(unit_names_rules, units_dir="/etc/systemd/system"):
     findings = []
@@ -415,6 +469,16 @@ def run_selftest():
     rec("cron_grid", any(x["gap_min"] == 5 for x in f),
         "(5-min gap flagged)")
 
+    # cron_live: live crontab missing an expected job
+    f = check_cron_live(["scout_pipeline.sh"], live_text="0 4 * * * bash /x/sync.sh\n")
+    rec("cron_live", any(x.get("job") == "scout_pipeline.sh" for x in f),
+        "(missing job in live crontab flagged)")
+
+    # crontab_writers: full-replace without reading current table
+    f = check_crontab_writers(os.path.join(fx, "bad-crontab-writer"), skip_fixtures=False)
+    rec("crontab_writers", any("crontab <file>" in x.get("why", "") for x in f),
+        "(full-replace writer flagged)")
+
     # service persistence
     f = check_service_units([("bad.service", "restart_always", True),
                              ("badlink.service", "any", False)],
@@ -473,6 +537,9 @@ def main():
                             tuple(manifest["cron_grid"]["window"]),
                             manifest["cron_grid"].get("min_gap_min", 10))[0],
             None),
+        "cron_live": lambda: check_cron_live(
+            manifest.get("cron_live", {}).get("expected_scripts", [])),
+        "crontab_writers": lambda: check_crontab_writers(repo),
         "service_persistence": lambda: check_service_units(
             [(u["unit"], u["rule"], u.get("bridge_bound", False))
              for u in manifest.get("service_units", [])]),

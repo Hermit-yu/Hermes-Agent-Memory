@@ -121,6 +121,17 @@ if [ -f "$REPO/ops/system-crontab.txt" ]; then
     grep -qxF "$l" "$CRON_TMP" 2>/dev/null || echo "$l" >> "$CRON_TMP"
   done < "$REPO/ops/system-crontab.txt"
   crontab "$CRON_TMP" && echo "  系统 crontab 合并完成 (共 $(grep -cvE '^\s*(#|$)' "$CRON_TMP") 条, 备份 $CRON_BAK)"
+  # 事后自查（2026-12-25 教训：写 crontab 的那一步自己没检查自己）：
+  # ① 条数不许比装之前少 ② system-crontab.txt 每条都必须在 crontab -l 里
+  BEFORE_N=$(grep -cvE '^\s*(#|$)' "$CRON_BAK" 2>/dev/null || echo 0)
+  AFTER_N=$(crontab -l 2>/dev/null | grep -cvE '^\s*(#|$)' || echo 0)
+  if [ "$AFTER_N" -lt "$BEFORE_N" ]; then
+    echo "  [FAIL] crontab 条数变少: $BEFORE_N -> $AFTER_N，回滚 $CRON_BAK"; crontab "$CRON_BAK"; exit 1
+  fi
+  MISSING=$(crontab -l 2>/dev/null | grep -vE '^\s*(#|$)' > /tmp/_cron_live.txt; \
+            grep -vE '^\s*(#|$)' "$REPO/ops/system-crontab.txt" | grep -vxFf /tmp/_cron_live.txt || true; rm -f /tmp/_cron_live.txt)
+  if [ -n "$MISSING" ]; then echo "  [FAIL] 以下条目未进 crontab: $MISSING"; exit 1; fi
+  echo "  自查通过: $BEFORE_N -> $AFTER_N 条，system-crontab.txt 条目齐全"
 else
   echo "  [warn] ops/system-crontab.txt 缺失"
 fi
