@@ -143,12 +143,12 @@
   "system_participants": [
    {
     "name": "scout_pipeline",
-    "cron": "0 9 * * *",
+    "cron": "40 9 * * *",
     "is_agent_task": true
    },
    {
     "name": "health_covers",
-    "cron": "45 9 * * *",
+    "cron": "0 10 * * *",
     "is_agent_task": true
    }
   ]
