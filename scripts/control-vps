@@ -88,6 +88,22 @@ def cmd_doctor():
     # 仓库
     rc, out = run(["git", "-C", REPO, "status", "--short"])
     rec("仓库可读", rc == 0, out.strip()[:80] or "clean")
+    # 驻留对账：容器没重启策略、又没 systemd 单元托管 → 停了不会自己起（hindsight-app 12-28 事故）
+    rc, out = run(["docker", "ps", "--format", "{{.Names}}"])
+    cnames = [l.strip() for l in out.splitlines() if l.strip()]
+    orphan = []
+    for n in cnames:
+        rc2, pol = run(["docker", "inspect", "-f", "{{.HostConfig.RestartPolicy.Name}}", n], timeout=30)
+        pol = pol.strip() or "unknown"
+        if pol in ("always", "unless-stopped", "on-failure"):
+            continue
+        rc3, unit = run(["bash", "-lc", f"grep -rl -- '{n}' /etc/systemd/system/*.service 2>/dev/null | head -1"], timeout=30)
+        if not unit.strip():
+            orphan.append(f"{n}(restart={pol})")
+    rec("驻留 容器重启策略", not orphan,
+        "全部有重启策略" if not orphan else "无重启策略且无 systemd 托管: " + ", ".join(orphan))
+    rc, out = run(["systemctl", "is-active", "hermes-dashboard.service"])
+    rec("驻留 hermes-dashboard.service", rc == 0, out.strip() or "未找到 unit")
 
 
 def cmd_health():

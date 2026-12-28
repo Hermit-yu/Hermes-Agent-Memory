@@ -13,14 +13,19 @@
 退出码：0 总是（只读报告）。
 """
 import argparse
+import datetime
 import json
 import os
 import re
+import sqlite3
 import subprocess
 import sys
 
 LEDGER = "/root/.hermes/mistake-ledger/LEDGER.md"
 LINT = "/root/Hermes-Agent-Memory/scripts/agent-text-lint/lint.py"
+CRON_EXEC = "/root/.hermes/cron/executions.db"
+CRON_DELIV = "/root/.hermes/cron/deliveries.db"
+CRON_JOBS = "/root/.hermes/cron/jobs.json"
 ROW = re.compile(r"^\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*([^|]+?)\s*\|[^|]*\|\s*([+-]\d+)\s*\|")
 
 
@@ -65,6 +70,39 @@ def lint_warns():
         return []
 
 
+def cron_failures(days=7):
+    """近 N 天定时任务失败：executions.db 的 status=failed + deliveries.db 的 status=failed。"""
+    since = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    names = {}
+    try:
+        d = json.load(open(CRON_JOBS, encoding="utf-8"))
+        jobs = d if isinstance(d, list) else d.get("jobs", [])
+        names = {j.get("id"): j.get("name") for j in jobs}
+    except Exception:
+        pass
+    out = {"since": since, "failed_executions": [], "failed_deliveries": []}
+    try:
+        con = sqlite3.connect(f"file:{CRON_EXEC}?mode=ro", uri=True)
+        for job_id, at, err in con.execute(
+                "SELECT job_id, claimed_at, coalesce(error,'') FROM executions "
+                "WHERE status='failed' AND claimed_at >= ? ORDER BY claimed_at DESC", (since,)):
+            out["failed_executions"].append({"job_id": job_id, "name": names.get(job_id, job_id),
+                                             "at": at[:16], "error": err[:80]})
+        con.close()
+    except Exception:
+        pass
+    try:
+        con = sqlite3.connect(f"file:{CRON_DELIV}?mode=ro", uri=True)
+        for ex_id, at, err in con.execute(
+                "SELECT execution_id, created_at, coalesce(error,'') FROM deliveries "
+                "WHERE status='failed' AND created_at >= ? ORDER BY created_at DESC", (since,)):
+            out["failed_deliveries"].append({"execution_id": ex_id, "at": at[:16], "error": err[:80]})
+        con.close()
+    except Exception:
+        pass
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
@@ -84,12 +122,14 @@ def main():
         fam.setdefault(norm_type(r["type"]), []).append(r)
     repeat = {k: v for k, v in fam.items() if len(v) >= 2}
     warns = lint_warns()
+    cf = cron_failures(7)
 
     if a.json:
         print(json.dumps({
             "ledger_rows": len(rows), "negative_rows": len(neg),
             "repeat_families": {k: {"count": len(v), "dates": [x["date"] for x in v]} for k, v in repeat.items()},
             "lint_warns": warns,
+            "cron_failures": cf,
         }, ensure_ascii=False, indent=1))
         return 0
 
@@ -106,6 +146,15 @@ def main():
             print(f"  · [{w['check']}] {w['why']}")
     else:
         print("\nlint 无 WARN。")
+    fe, fd = cf["failed_executions"], cf["failed_deliveries"]
+    if fe or fd:
+        print(f"\n近 7 天定时任务失败（{cf['since']} 起）：执行失败 {len(fe)} 条 / 投递失败 {len(fd)} 条")
+        for x in fe[:8]:
+            print(f"  · {x['name']} {x['at']} — {x['error']}")
+        for x in fd[:5]:
+            print(f"  · 投递 {x['at']} — {x['error']}")
+    else:
+        print("\n近 7 天定时任务无失败。")
     return 0
 
 
