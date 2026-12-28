@@ -1,7 +1,7 @@
 ---
 name: personal-agent-harness
 description: "Use when evolving a long-running personal agent framework."
-version: 1.2.0
+version: 1.5.0
 author: Hermes Agent
 license: MIT
 metadata:
@@ -249,6 +249,7 @@ Periodic audit: re-run the five-dimensional diagnosis on a fixed cadence — not
 
 ## Standing User Preferences
 
+- 上下文卫生（硬规则）：**换任务就开新会话**；**被纠正两次还错就开新会话**，先写一段 brief（试过什么 / 为什么不行 / 现在走哪条）；写记忆只写 `user` / `feedback` / `project` / `reference` 四类 + 自己验证过的规则（附「怎么知道它成立」），不写能现查的、会过期的、一次性的、密钥。细节与出处见 `references/context-and-memory-hygiene.md`。
 - Present the full assessment report first and wait for user review before integrating anything.
 - Preserve a warm, personal agent identity while making execution auditable and rollback-capable.
 - Ordinary reads, tests, and reversible changes require one confirmation per declared major task; destructive operations, credential operations, payments, public actions, irreversible production changes, or scope expansion require **re-confirmation**.
@@ -274,6 +275,8 @@ Periodic audit: re-run the five-dimensional diagnosis on a fixed cadence — not
 - `templates/harness-gap-matrix.md` — reusable template for the assessment report the user reviews (used before integration).
 - `references/honcho-db-sync.md` — DB sync procedure: 21-char public_id constraint, insert pattern, recallSync/per-directory settings, service verification (`honcho status`, `/docs`, auth/filter endpoints), troubleshooting (`initializing` -> restart with LLM key).
 - `references/agent-text-ablation.md` — how to prove whether a resident text rule is worth its context: three-condition design, task selection, objective probes, blind judging, token-cost measurement, leak audit, pre-registered deletion rules, and the failure modes that invalidate a run.
+- `references/poteto-agent-methodology.md` — @poteto（土豆姐）的 agent / agent 团队方法论（验证优先、四层强制力、九层流水线、worker brief、evals、记忆卫生、周度 prune）、映射到我们架构的 P0/P1/P2 改进清单，以及已落地的四件工具（control-vps / skill-eval / verify-ledger / cron-prune）与 P1 六件（kanban brief 九字段 / 记忆卫生 / 园丁例程 / 报告模板 / 事件驱动 monitor / profile 收敛）的用法与坑；评估或改造本框架前先读。
+- `references/context-and-memory-hygiene.md` — 上下文卫生三问（什么算会话污染 / 何时开新会话 / 写什么进记忆），来自 Anthropic、Cognition、Manus、Chroma、LangChain、Google、GitHub、OpenAI 的一手来源 + 落到本框架的四层分工；用户问这三问时先读它。
 
 ## Revision Log
 
@@ -284,6 +287,9 @@ Periodic audit: re-run the five-dimensional diagnosis on a fixed cadence — not
 | 1.2.0 | Diagnostic core | Modified | Hidden-assumption requirement (what does this rule assume / when does it fail), five diagnostic dimensions (time / concurrency / adversarial / meta / degradation), gap-matrix columns, explicit deferral discipline | Turns architecture review into decidable questions instead of an unordered idea list |
 | 1.2.0 | Gates and staging | Modified | Mechanized gates for critical text rules, two independent verification layers, staged integration with independent rollback handles, "no half-migrated state" verification, rollback rehearsed rather than documented | Single-checkpoint defence and monolithic rewrites were the main structural risks |
 | 1.2.0 | Meta-governance | Modified | Versioning rules, conflict handling without silent overwrite, periodic five-dimension audit, "validate with real work" pilot rule | The framework needed a safe way to modify itself |
+| 1.3.0 | Verification tooling | Added | `references/poteto-agent-methodology.md` 新增「已落地的四件工具」：control-vps / skill-eval / verify-ledger / cron-prune 的用法与坑（推理模型 max_tokens、裁判 JSON 围栏、rubric 歧义、账本不进 git、cron 脚本相对路径、restore.sh 的 $REPO 扫描） | 四件工具已实装并跑通；把坑写进参考页，下次直接照做 |
+| 1.4.0 | Verification tooling | Added | `references/poteto-agent-methodology.md` 新增「已落地的 P1 六件」表 + 坑（brief 校验、memory-hygiene 阈值常态、gardener 的 lint --json 形状、report-lint、monitor 脚本须稳定纯文本、cron 网格、profile 删除步骤、verify-ledger 短 sha 归一化） | P1 六件已实装并实测；坑写入参考页 |
+| 1.5.0 | Context hygiene | Added | `references/context-and-memory-hygiene.md`（污染定义与四种失败模式 / 开新会话决策表 / 记忆四类与不写清单 / 四层分工）+ Standing 区一条硬规则 | 大厂一手来源调研已落报告，常问三问沉淀为可复用参考 |
 
 > **Reconstruction note:** the exact 1.1.0 → 1.2.0 line-level diff could not be produced — no prior snapshot of this file existed on disk, in the repository, or in session history at the time of the bump. The rows above describe the capabilities this version carries, not a verified line-by-line delta. Because the file is now versioned in `Hermes-Agent-Memory/skills/personal/personal-agent-harness/`, every future change is diffable.
 

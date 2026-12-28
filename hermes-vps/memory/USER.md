@@ -18,4 +18,4 @@ Skill 调用（哥哥 2026-11-06 立，覆盖 10-28 旧版）：每次任务开�
 §
 记忆仓库一致性总纲（哥哥 2026-12-03 立）：/root/Hermes-Agent-Memory 内容必须始终与活侧（/root/.hermes/memories、skills、SOUL）高度一致；发现分叉就同步：单向 活侧→仓库、D3 扫描、不 force-push、.env 实体文件按护栏挡出；同步后双向 diff 验证到无差异才收口。
 §
-Lauren Tan (@poteto) 的 agent 工程观（《Loops You Can Trust》，2026-06-24）：管一群 agent 像 Grove 的早餐工厂，限制步骤是复现+验证；每一站必须能产出可检查的证据并随时停线；先手工做一遍、给 agent 和你一样的信号、让每站证明工作、读 transcript 把反复失败变成工具/skill、赢得信任后才自治。她的身份：Meta React Compiler 核心成员 → Cursor → SpaceX Super Intelligence（Grok Bot），pstack 作者。哥哥 2026-12-25 要求记住的一句：我的活儿不该是自己替 AI 干，而是看它在哪犯错，把那个错变成一条规矩、一个工具，这样以后不用我盯它自己就不会犯。
+土豆姐（Lauren Tan @poteto）的 agent 工程观：验证是唯一瓶颈；先手工做一遍、给 agent 和你一样的信号、让每站证明工作、读 transcript 把反复失败变成工具/skill，赢得信任后才自治。报告 reports/poteto-methodology-20261228/REPORT.md。哥哥 2026-12-25 要求记住的一句：我的活儿不该是自己替 AI 干，而是看它在哪犯错，把那个错变成一条规矩、一个工具，这样以后不用我盯它自己就不会犯。

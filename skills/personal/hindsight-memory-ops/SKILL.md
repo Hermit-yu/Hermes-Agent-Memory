@@ -30,7 +30,20 @@ metadata:
 
 **关键词规则的英文误命中（踩过）**：中文文本里的技术术语会吃进裸英文子串——`UI` 命中 `QUIC`（曾误伤 139 隧道条目），`167` 靠**文档级**匹配误伤「139 hysteria2 UDP 57689」条目（其所属文档含「167 enable」教训）。写法：①英文 token 带词界或上下文（`\b167\b`、`UI[ \t]*对齐`），别用裸短英文词（UI/IO/IP）；②关键字匹配尽量落在**单元文本**上，别用文档级兜底——文档含关键词不代表每个单元都该判死，宁可漏不可误删（漏了下次 dry-run 还能抓，误删要回滚）。
 
-**存量清理**：已入库的旧死项目细节用 `prune_dead.py` 一次性清（`--dry-run` 先看清单，真删自动备份到 `prune-dead.jsonl`），2026-12-25 已清 99 条（云瞳 AI/面板拓扑、橘猫面板 46 条模块细节、KPanel 重构日志、167 面板 UI 等）。**删 `memory_units` 前必须先删子表**——`unit_entities.unit_id` 和 `memory_links.from_unit_id/to_unit_id` 有 FK，直接删主表会报错。另：脚本里若用「先判断再打印」的双次调用（如 `q(sql) if q(sql)`），DELETE 会被跑两遍、第二次返回 0 行，输出看着像「什么都没删」——判断数量要看库计数，别看 DELETE 行数。**注意**：库是派生存储，源头在 MEMORY.md；若源头仍有死项目条目，gate G7 会在下次 ingest 拦下，不会重进。
+**存量清理**：已入库的旧死项目细节用 `prune_dead.py` 一次性清（`--dry-run` 先看清单，真删自动备份到 `prune-dead.jsonl`）。**外键是 `ON DELETE CASCADE`（实测）**：`DELETE FROM memory_units WHERE id IN (...)` 会级联删掉 `unit_entities` / `memory_links`，不必先删子表（若哪天级联被改掉再补）。另：脚本里若用「先判断再打印」的双次调用（如 `q(sql) if q(sql)`），DELETE 会被跑两遍、第二次返回 0 行，输出看着像「什么都没删」——判断数量要看库计数，别看 DELETE 行数。**注意**：库是派生存储，源头在 MEMORY.md；若源头仍有死项目条目，gate G7 会在下次 ingest 拦下，不会重进。
+
+## 删除错误 / 旧版本记忆（发现就删，不等确认）
+
+哥哥 2026-12-28 令：Hindsight 里发现**旧版本 / 不正确 / 与实际不符**的条目，直接删并修源头，不等确认。
+
+1. **定位**：`docker exec hindsight-db psql -U hindsight_user -d hindsight_db -t -A -F'|' -c "SELECT id, left(replace(text,E'\\n',' '),150) FROM memory_units WHERE text ILIKE '%关键词%' ORDER BY created_at;"`，再看 `documents.original_text`。
+2. **删除**：`DELETE FROM memory_units WHERE id IN ('...','...');` —— 外键 ON DELETE CASCADE，子表自动清。
+3. **修源头**（不修，下一轮 ingest 会把错内容再灌回来）：
+   - `MEMORY.md` / `USER.md` 原文改成正确表述（`memory` 工具 patch）；
+   - `documents.original_text` 同步改成新文本；
+   - `ingest-state.json` 的 `ingested` 键是 `sha1(空白归一化后的文本)`：删旧哈希、把新哈希指向同一 ref，否则新文本被当成新条目再入一份（改前备份 state 文件）。
+4. **验证**：错误短语计数为 0；`recall.py` 复测前几条是正确版本。更正语境里提到旧值的行（「此前记为…」「不是…」）可以留。
+5. **坑**：`hindsight_retain` 的更正有时会被**追加到原错条文本后面**（变成「错内容 + 更正」），所以更正后仍要删掉那条错条，保留独立的更正条。只删明确错误的；正确的同义重复（同事实不同表述）不算错误，不删。
 
 来源白名单：`memory / user / ledger / skill / wiki-query / doc-verified`。自测必须 `gate.py --selftest` 17/17 通过（每条规则都能在坏样本上开火）。
 
@@ -45,6 +58,7 @@ bash /root/.hermes/scripts/hindsight-daily.sh   # = ingest.py 全量增量 + hea
 - `ingest.py`：读 MEMORY/USER 条目、LEDGER 行、wiki queries → 过 gate → **逐条** retain（>250 字先拆块、429 退避 25s、其他 5s、3 次失败落 `pending.jsonl` 绝不静默丢）→ dedupe --near → verify。按整条哈希记账，超长才在入库时拆。
 - 状态文件只在**跑完那一刻**落盘：中途 kill 会丢掉本轮内存里的进度，重跑会重灌一遍已入库条目，靠 dedupe --near 清重影（可接受，别为此频繁中断）。
 - `health.py`：API 可达 + 节点数 ≥300 + verify 100% + 增量 ≤48h + `pending.jsonl` 为空；非 0 退出码 = 异常，cron 才播报。pending 非空必须算异常，否则失败留存会被「绿」掩盖。
+- **服务可用性**：`hindsight-app` 容器在 compose 里必须有 `restart: unless-stopped`（db 有 `restart: always`，app 默认没有 → 容器一停就永远躺着）；`hindsight-daily.sh` 跑之前先探活 `curl -sf .../banks/zhiyan-mem/stats`，不通就 `docker compose up -d` 等最多 60s 再跑 ingest。改 compose 前先备份 `.bak-<日期>`。
 
 **汇报口径（12-25 哥哥立）**：报入库结果时不能只给单元数/文档数这类聚合数字，**必须同时给出可指认的实物**——过质量门的源条目（带 `source`/`ref`）和库里实际存下的 fact 文本。只有数字等于没有交付。
 - cron `517993b8f0ab`（每日 03:30，no_agent）：stdout 空 = 静默，异常才发消息。
@@ -177,4 +191,4 @@ docker exec -i hindsight-db pg_restore -U hindsight_user -d hindsight_db --clean
 - **recall 排序乱/什么都相关**：相关度看 `scores.semantic`（`final` 被关键词加成后全 ≥1.0，没区分度）；embedding 必须是 bge-small-zh。
 - **recall 一次返回上百条**：服务端不认 `limit`，只能客户端截断。
 - **容器 OOM**：模型加载占约 700MB，机器需 ≥2GB 空闲。
-- **API 不可达 URLError（2026-12-28）**：hindsight-app 的 compose 里原本**没有 `restart:` 策略**（db 有 `restart: always`，app 没有），容器在 03:30 左右停掉后一直没起来，03:32 增量入库 5 块全部 `Connection refused` 落 pending。已补 `restart: unless-stopped`（12-28 09:45）+ 重建容器；`hindsight-daily.sh` 加了探活自愈：`curl .../stats` 不通 → `docker compose up -d` → 等最多 60s。判断法：`curl -sf localhost:8888/v1/default/banks/zhiyan-mem/stats` 返回 200 才算活。**改 compose 前先备份**（`.bak-<日期>`）。
+- **API 不可达 URLError / Connection refused**：先 `curl -sf http://localhost:8888/v1/default/banks/zhiyan-mem/stats` 确认是不是容器没起来（返回 200 才算活）；再查 compose 的 `restart:` 策略——app 默认没有，停了不会自己起来。修复：补 `restart: unless-stopped` + `docker compose up -d`；pending 里的条目下一轮 ingest 会自动补，不用手工重灌。

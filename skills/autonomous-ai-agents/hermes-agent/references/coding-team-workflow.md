@@ -14,7 +14,7 @@ Worktrees architecture. The two pitfalls at the end cost a real worker crash.
 2. **Create one profile per role** (one is the CTO/orchestrator, the rest are
    workers):
    ```
-   hermes profile create <role-id>       # e.g. architect-eunjung, qa-hyomin
+   hermes profile create <role-id>       # e.g. cto-zhiyan, fullstack-sunyeon, qa-hyomin
    ```
    Use a role+name id (not a bare name) so board routing and logs read clearly.
 
@@ -130,6 +130,26 @@ sqlite3 ~/.hermes/profiles/<role-id>/state.db \
 
 `message_count=2` (one question, one answer) is the proof the model actually ran
 — a row with 0 messages means the process died before its first completion.
+
+## Converging the team (merging roles / removing profiles)
+
+When the team is too large for the work (a few good bots beat a big team), fold
+roles into the survivors and delete the rest:
+
+1. **Back up every profile dir first**:
+   `tar czf /root/backup/profiles-<date>.tar.gz -C ~/.hermes/profiles <names>`.
+2. **Merge the retired role's duties into a survivor's `SOUL.md`** — append a
+   `## 合并职责（<date> 收敛：<old> → <new>）` section. Then replace every in-SOUL
+   mention of the old profile id with the survivor's id: SOUL files cross-reference
+   each other by name (`派给 architect-eunjung / qa-hyomin …`), and a dangling
+   name makes the survivor dispatch to a profile that no longer exists.
+3. **Update the shared team README** (roster table, pipeline line, governance
+   mapping) and any wiki/notes page that lists the roster.
+4. **`hermes profile delete -y <name>`** for each retired profile, plus any
+   leftover experiment profiles (e.g. ablation arms) that no longer have a job.
+5. **Verify**: `hermes profile list` shows only survivors. `hermes kanban
+   assignees` will still list retired names with `ON DISK = no` — historical cards
+   keep their assignee string; that is history, leave it alone.
 
 ## Check config key names against the official table first
 

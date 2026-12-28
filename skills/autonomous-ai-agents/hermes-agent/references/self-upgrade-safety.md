@@ -56,6 +56,23 @@ Rules that matter:
   will hard-stop rather than half-apply.
 - **A tool that "left Hermes" usually has a replacement, not a gap.** Read the `REMOVAL NOTE:`
   comment in `config_defaults.py` for that section; it names the surviving path.
+- **On the `stable` channel, read the release notes' `⚠️ Upgrade notes` block, not
+  `git log --grep`.** A stable tag is one squashed release: `git log <old-tag>..HEAD` returns
+  thousands of upstream commits whose titles carry incidental "breaking"/"removed" words.
+  Use `gh release view <tag> --json body -q .body | grep -nE 'Upgrade notes|Changed defaults|Removed|no longer'`
+  and read that section. A patch release (`x.y.z`, z>0) ships no curated notes — read the
+  umbrella `x.y.0` release that rolled up the window.
+- **Changed defaults are what bite silently.** After the update, check each new default against
+  this home with `hermes config get <key>` and report what is now on. `cron.proactive` (Hermes
+  offers to schedule jobs) and `display.prompt_suggestions` are on by default; `lsp.enabled`
+  is off by default. Ask before flipping any of them.
+- **Check the source for platform scope before recommending a flip.** The release note's cost
+  claim can be wrong for this home: `display.prompt_suggestions` only runs where a composer
+  exists — `agent/prompt_suggestion.py`'s `_COMPOSER_PLATFORMS = {"cli","tui","desktop"}` —
+  so a Telegram session is skipped outright and costs zero extra requests. One grep
+  (`grep -n _COMPOSER_PLATFORMS agent/prompt_suggestion.py`) settles it. If a recommendation
+  you already reported turns out wrong, correct the report file and commit the fix — do not
+  leave the wrong advice standing.
 
 ## 3. Backup plan (three independent rollback paths)
 
@@ -87,6 +104,39 @@ hermes update --backup --yes   # --yes accepts config-migration prompts; let it 
   the thing being verified. Let it restart itself.
 - Do not `--no-backup`. Do not `--force` unless the plan reported a blocker.
 
+### 预估耗时（先给数，再动手）
+
+Estimate from the previous receipt's stage timestamps, not from the version delta:
+
+```bash
+python3 - "$(ls -t "$HERMES_HOME/logs/update_receipts"/update_*.json | head -1)" <<'PY'
+import json,sys; d=json.load(open(sys.argv[1]))
+for s in d.get("stages", []): print(s["name"], s["outcome"], s["at"])
+PY
+```
+
+Stages run `plan → snapshot → apply → deps → build`; **`apply` (git fetch/pull) is the bulk** —
+on a `blob:none` partial clone a few thousand new commits ran ~38 of ~43 minutes, deps+build
+~5 min. Quote a window from that (e.g. "约 40–50 分钟"), and say the gateway restarts at the end
+so the chat drops about a minute. No receipt yet → use the `=== hermes update started` line at
+the top of `logs/update.log` against the file's mtime.
+
+### 从正在运行的聊天轮里升级会怎样
+
+`hermes update` started from a tool call inside a gateway session waits for idle
+(`hermes-gateway: draining (up to 1885s)`), then prints `Could not pause every gateway …
+restarting them`, restarts the gateway — and that restart kills the updater before its last
+steps (`Preparing pinned cua-driver`, post-update notices, lock cleanup). This is normal, not
+a failed update: judge by the **receipt stages all `success`** plus a `Starting Hermes Gateway`
+line in `gateway.log` later than the `build` stage, not by the log tail (it stops at the drain
+line).
+
+Leftovers after the cut are harmless and do not block the next update:
+- `.git/hermes-update.lock` — an flock kernel lock, released when the process exits; the file
+  staying on disk is expected.
+- `.git/hermes-update-recovery/<old-sha>/` — the pre-update recovery code.
+- `~/.hermes/.hermes-update-in-progress` should be gone once the gateway is back — check it.
+
 ## 5. Verify with real output, then report
 
 ```bash
@@ -99,6 +149,26 @@ ls "$HERMES_HOME/skills" | wc -l                  # >= pre-update count
 hermes kanban list | head -3                      # board readable
 hermes chat -q "回复：升级验证通过"                # model path alive
 ```
+
+On a home whose gateway is a plain process (`hermes … gateway run`), `systemctl is-active
+hermes-gateway` reports `inactive` / unit-not-found while the gateway is fine — check
+`pgrep -af 'gateway run'` and the last `Starting Hermes Gateway` line in `gateway.log`.
+
+Checks that caught real state after a mid-flight cut (all cheap):
+```bash
+python3 - "$(ls -t "$HERMES_HOME/logs/update_receipts"/update_*.json | head -1)" <<'PY'
+import json,sys; d=json.load(open(sys.argv[1])); print([(s["name"], s["outcome"]) for s in d["stages"]])
+PY
+grep "Starting Hermes Gateway" "$HERMES_HOME/logs/gateway.log" | tail -1   # must be later than the build stage
+hermes cron list | grep -cE '^[[:space:]]*[0-9a-f]{12}'                    # same job count as before
+ls -d "$HERMES_HOME/profiles"/*/ | wc -l                                    # profiles intact
+grep -n "config format updated" "$HERMES_HOME/logs/update.log"             # profile migrations applied
+hermes update --check                                                       # "Up to date with ..."
+```
+
+- **`hermes doctor` findings are not proof of a bad update** — read each line: the legacy
+  `custom_providers` list-format notice, npm audit warnings and sub-plugins disabled for an
+  invalid schema predate the update. Report only what the update introduced.
 
 Check the non-Hermes stack too, to prove nothing leaked: `docker ps` container count and
 status should be identical to the pre-update baseline. `hermes update` only touches the
@@ -128,7 +198,8 @@ Current version and target, install method, clean/dirty worktree, breaking-chang
 per-item impact on this home, every service that restarts with its expected downtime,
 services explicitly untouched, the three rollback paths, and the verification commands.
 Ask for a time window — the agent itself goes dark for the restart — and note any cron job
-whose next tick could be skipped.
+whose next tick could be skipped. Quote the duration from the last receipt's stage timings
+(see `预估耗时` in §4) instead of guessing; the chat drops for about a minute at the end.
 
 ## 8. Post-upgrade symptoms that are NOT the update failing
 

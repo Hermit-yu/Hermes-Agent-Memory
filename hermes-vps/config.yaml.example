@@ -1,4 +1,4 @@
-_config_version: 60
+_config_version: 61
 database:
   journal_mode: wal
 runtime:
@@ -95,8 +95,8 @@ prompt_caching:
 memory:
   memory_enabled: true
   user_profile_enabled: true
-  memory_char_limit: 25000
-  user_char_limit: 25000
+  memory_char_limit: 65535
+  user_char_limit: 65535
   nudge_interval: 10
   provider: hindsight
 max_concurrent_sessions:
@@ -247,6 +247,7 @@ display:
       interim_assistant_messages: true
       long_running_notifications: true
       busy_ack_detail: true
+  prompt_suggestions: false
 telemetry:
   shared_metrics:
     enabled: false

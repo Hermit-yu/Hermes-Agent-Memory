@@ -8,11 +8,7 @@
 §
 方法论/流程/架构类准则默认蒸馏成跨项目底层 skill（现=software-development/engineering-framework，KPanel 思想级蒸馏，AGPL 不抄码/字段名/JSON shape/文档措辞）；项目专属不变量才下沉项目内。新方法论照此两层分，别锁进单项目 skill。
 §
-云瞳面板伺服拓扑：yuntongd 用 http.FileServer 直接伺服 web/dist/（无构建链，改源码即时生效）；可交付 dist-bundle/*.tar.gz 是拷贝，改前端后必须 deploy/build-bundle.sh 重建否则 tarball 脱节。bundle 进 git（M5 先例）。
-§
-云瞳 AI 已接真模型 agnes（线上 .env AI_PROVIDER=agnes/AI_MODEL=agnes-3.0-flash，key=HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY，端点 apihub.agnes-ai.com/v1，须带浏览器 UA 绕 WAF）。M4 审批后端(plan/approve/retest，execute fail-closed)；M7 防火墙双层检测(commit e17127e)：firewall 探针 collect_all 多层聚合不短路，firewall_disabled v2.0.0（任一层在防护即通过，采不到不猜），/api/evidence/push（token 鉴权+类型白名单+5000 字截断+服务端脱敏+hash 去重+content_b64）。139 真数据 #193（ufw active+iptables -P INPUT DROP）喂 detector 正确不报。坑：判换行真假唯一可靠法=SQL LENGTH-LENGTH(REPLACE(content,CHAR(10),''))，别信肉眼 \n。
-§
-PHP RCE(CVE-2026-109618/19)已处置(10-22)：38 php 容器 8.3.31→8.5.12(kjlion，新版 listen 回退 TCP 9000，已挂 zz-socket.conf 钉回 socket)；139 ldnmp-php→8.5.12（compose 备份 /opt/ldnmp/docker-compose.yml.bak-20261022）。回滚锚点：本机 kjlion/php:8.3.31-rollback-20261022、139 php:8.4.27-rollback-20261022。php74 已 stop+restart=no；167 已过期不续费。
+PHP RCE(CVE-2026-109618/19)已处置(10-22)：38/139 php 已升 8.5.12，回滚锚点 kjlion/php:8.3.31-rollback-20261022 与 139 php:8.4.27-rollback-20261022；php74 已 stop+restart=no；167 已过期不续费。细节见 Hindsight。
 §
 换机恢复 kit(2026-12-25 重打)：ops/RECOVERY-RUNBOOK.md + scripts/recovery-check.py（就绪自检，exit0=可换机）+ scripts/vault-build.sh（重打密钥包）。密钥包 services/vault/hermes-secrets-<日期>.tar.gz.enc（AES-256-CBC/PBKDF2 iter 200000，解包必须带 -iter 200000，否则报错当损坏）；密码唯一副本 /root/.hermes/vault-passwords/vault-current.txt（600，不入 git，需离线另存）。复原：clone → bash hermes-vps/restore.sh <密码> → 再跑 recovery-check；演练实测 RTO 25-40 分钟。已知短板：state 快照陈旧(历史回退)、月备份同机、仓库 PUBLIC。纪律：明文密钥永不进 git，提交前 D3 全树扫；ufw 改完当场 canary。换机后：新 IP 写 ops/dns-notes.txt + 旧私钥 GitHub 撤权。
 §
@@ -20,15 +16,15 @@ PHP RCE(CVE-2026-109618/19)已处置(10-22)：38 php 容器 8.3.31→8.5.12(kjli
 §
 vp 工具链（Vite+，/root/.local/share/vite-plus/bin/vp）正式命名「全栈工具箱」：全栈编程核心工具链，任何时候不得删除（连同 ~/.cache/ms-playwright）。删过 580M 验证项目 vp-demo 但工具箱保留；相关 skill=software-development/vibestart-fullstack-coding。
 §
-仓颉(cangjie-skill)+女娲(huashu-nuwa) 两元 skill 在 /root/.hermes/skills/ 全局：仓颉=长内容蒸馏成可执行 skill（RIA-TV++，需 PyYAML+jsonschema+tiktoken 已装）；女娲=蒸馏人物思维框架（6-agent 调研）。两者互咬：仓颉产出 eval 符合 darwin 格式。
+仓颉(cangjie-skill)+女娲(huashu-nuwa) 两元 skill 在 /root/.hermes/skills/ 全局（仓颉=长内容蒸馏成可执行 skill，女娲=人物思维框架蒸馏）；仓颉产出 eval 符合 darwin 格式。
 §
-倪海厦蒸馏 skill(10-28)：/root/.hermes/skills/ni-haixia-perspective/（SKILL.md 6/6 过质量门 + 六维调研 + 514 份一手 md 5.7M）。源=gitee nihaixia/hantang-nihaixia。坑：质量脚本贪婪正则被正文重复出现的 section 名锁错位，正文避免复述 section 名。
+倪海厦视角 skill：/root/.hermes/skills/ni-haixia-perspective/（514 份一手 md，源 gitee nihaixia/hantang-nihaixia）。
 §
 Skill 表述精简杠杆（writing-for-agents）：description 是常驻指针每个词都花钱→触发词 1 分支 1 词、砍同义重复、否定式改正向；假阳性（hard guardrail/模板共用行）不剪。超 500 字与缺失 description 现已由 scripts/agent-text-lint 的 skill_catalog 检查兜底。
 §
 sn-* SenseNova 技能库（37 skill，源 OpenSenseNova/SenseNova-Skills）：共享 env 在 sn-env/.env 软链各目录（git 里存链接本体 mode 120000，密钥不进 git）；key 复用 HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY；pip 依赖全装（唯 deepxiv-sdk 失败）；sn-search-image 需 Serper 未配。长线任务（调研→报告→PPT→视频）优先 sn- 流水线。注意：sn- 目录是同步来的，本地改 description 会在下次 sn-update 时被覆盖。
 §
-Hermes 主模型=sensenova-6.9-flash（custom provider token.sensenova.cn/v1，key=HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY，别名 sensenova/-flash/-img 在 config.yaml）。updates.check 必须保持 false：开启时每次 CLI 调用后台 git fetch，42k 提交仓库拖垮整机（hermes --help 120s 超时先例）。每周一 11:00 cron 1722e4088637 只跑 update --check 不自动升级。可免确认直接调 sensenova 接口，出图先小测。
+Hermes 主模型=sensenova-6.9-flash（custom provider token.sensenova.cn/v1，key=HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY，别名 sensenova/-flash/-img 在 config.yaml）。updates.check 必须保持 false：开启时每次 CLI 调用后台 git fetch，42k 提交仓库拖垮整机（hermes --help 120s 超时先例）。每周一 10:10 cron 1722e4088637 只跑 update --check 不自动升级（monitor 脚本，版本变才唤醒）。可免确认直接调 sensenova 接口，出图先小测。
 §
 网络优化项目交付标准（Network-VNO-AI）：所有功能必须实际运行验证（菜单/CLI/JSON 有效/无机器文/备份回滚/执行报告）并记录真实结果，骨架/桩不算交付；测速真实记录（0 Mbps 也照实记）。文件命名固定 /opt/Network-VNO-AI/。
 §
@@ -58,10 +54,17 @@ hermes.taoque.top 控制台(11-11)：hermes-dashboard.service 绑 172.18.0.1:911
 §
 每月全量备份(12-24 建)：/root/.hermes/scripts/fullbackup-monthly.sh + cron 每月 1 号 03:00，日志 /var/log/fullbackup-monthly.log。硬规则：新备份先落 .new-<TS>，rsync 校验（sha256 -c+体积非零）全绿才 mv 成 backup-<TS> 并删其他 backup-*；/data 空间预检 ≥12G 否则中止。覆盖 9 块（hermes-home/caches/memory-repo/home-web/opt/data-assets/etc/db+docker/清单签名）。
 §
-定时任务 10 分钟网格（12-24 立，12-28 落地）：09:00 看板巡检(每日)、09:10 wiki-Lint(周一)、09:20 独立审计(周一)、09:30 wiki 自我进化(周一)、09:40 scout_pipeline(每日)、09:50 vaultwarden 检查(周一)、10:00 health_covers(每日)、10:10 hermes 版本检查(每月1号)、10:20 agent-text-lint 周检(周一)。区间外：02:00/02:30 wiki 归档/备份(周日)、03:00 全量备份(1号)、03:30 hindsight、04:00 memory-sync、04:30 backup_hindsight、07:00 wiki 编译、08:00 horizon、08:30 热点周报(周一)、11:20 acme。改 cron 必须 crontab -l 合并式，禁整表替换（12-25 02:01 restore.sh step5 整表替换丢 7 条已修 commit 601990e；lint 新增 cron_live 读真 crontab 断言 + crontab_writers 拦 crontab <file>）。12-28 调：quality_fill_loop TARGET 1000→3000；kanban_round_dispatch 5 * * * * → 5 0,3,6,12,15,18,21 * * *（3 小时一轮，避开 09:00 网格）；resource-monitor 不动。备份只留 crontab.bak-20261224-130600（10 条）。
+定时任务 10 分钟网格（12-24 立，12-28 落地）：09:00 看板巡检(每日)、09:10 wiki-Lint(周一)、09:20 独立审计(周一)、09:30 wiki 自我进化(周一)、09:40 scout_pipeline(每日)、09:50 vaultwarden 检查(周一)、10:00 health_covers(每日)、10:10 hermes 版本检查(周一)、10:20 agent-text-lint 周检(周一)、10:30 每周 prune(周一)、10:40 园丁例程(周一)。区间外：02:00/02:30 wiki 归档/备份(周日)、03:00 全量备份(1号)、03:30 hindsight、04:00 memory-sync、04:30 backup_hindsight、07:00 wiki 编译、08:00 horizon、08:30 热点周报(周一)、11:20 acme。改 cron 必须 crontab -l 合并式，禁整表替换（12-25 02:01 restore.sh step5 整表替换丢 7 条已修 commit 601990e；lint 新增 cron_live 读真 crontab 断言 + crontab_writers 拦 crontab <file>）。12-28 调：quality_fill_loop TARGET 1000→3000；kanban_round_dispatch 5 * * * * → 5 0,3,6,12,15,18,21 * * *（3 小时一轮，避开 09:00 网格）；resource-monitor 不动。备份只留 crontab.bak-20261224-130600（10 条）。
 §
-记忆字符上限(12-24)：MEMORY.md 与 USER.md 均 25000 字符。落点：/root/.hermes/config.yaml 嵌套键 memory.memory_char_limit / memory.user_char_limit（必须 `hermes config set memory.memory_char_limit 25000`，写顶层键会生成重复条目需 unset 清）；代码默认值 hermes_cli/config_defaults.py 同步改。超限拒写/批量合并/原子写逻辑不变。
+记忆字符上限：MEMORY.md 与 USER.md 均 65535 字符（12-24 立 25000，12-28 哥哥改 65535）。落点：/root/.hermes/config.yaml 嵌套键 memory.memory_char_limit / memory.user_char_limit（必须 `hermes config set memory.memory_char_limit 65535`，写顶层键会生成重复条目需 unset 清）；代码默认值 hermes_cli/config_defaults.py 同步改（改完是本地 dirty 文件，update 会 autostash 保留）。运行中 agent 的 MemoryStore 在 agent_init 建好，新值要等新 agent（网关空闲 TTL 回收或重启）才生效。超限拒写/批量合并/原子写逻辑不变。display.prompt_suggestions 已设 false（Telegram 本来就不触发，仅为桌面/TUI 省心）。
 §
 Hermes CLI 沙箱隔离坑(12-24 实测)：`HERMES_HOME=<临时目录> hermes chat -q` 起不来——网关按 profile 名复用（host gateway 已服务 default），报「gateway exited with status 0 before it could serve」；要隔离实验必须用 `hermes --profile <新profile> chat -q "..." --oneshot -Q --max-turns N`（新建 profile 立即被网关服务，无需重启）。新 profile 的 skills/ 是实物拷贝不是软链，可整目录替换为空/软链。另：`--oneshot`/`-Q` 单查询模式下远端 git push 被审批门拦下（本地 commit 正常），测「推送成功」类任务要另设判据。
 §
 hindsight 记忆系统（12-25 接入，skill=hindsight-memory-ops）：质量门 gate.py G1-G6（只收重要+有实际作用，REJECT 写 rejects.jsonl）；自动链路 hindsight-daily.sh cron 517993b8f0ab 每日 03:30 绿静默红播报；召回入口 recall.py（semantic≥0.45）。
+§
+智妍的工具箱（2026-12-28，按土豆姐方法论 P0 落地）：control-vps（scripts/control-vps，/usr/local/bin 软链）子命令 doctor/health/lint/cron/verify/backup/recovery/all，--json，只读；配套 skill-eval.py、verify-ledger.py（/root/.hermes/verify-ledger.tsv）、cron-prune.py（cron 858e8471c0f7 周一 10:30）、memory-hygiene.py、gardener.py（cron bdd597e238ac 周一 10:40）、kanban-brief*、report-template/lint、hermes-version-check.sh（monitor）；profile 6→3（cto-zhiyan/fullstack-sunyeon/qa-hyomin，备份 /root/backup/profiles-20261228.tar.gz）。完整地图见 wiki 页 entities/zhiyan-toolbox.md。坑：verify 的 cwd 要 /data/hindsight；recovery 不在 all 里；restore.sh pre-backup 已改 /tmp。
+§
+Hindsight 清理规则（2026-12-28 哥哥令）：发现旧版本/不正确/与事实不符的记忆条目直接删除（不等确认），同时修源头（MEMORY.md / 文档原文 / ingest-state 哈希），否则下次入库会再进来。已删 4 条 toolbox 错误记忆（归属写成土豆姐、路径写成 /root/.hermes/scripts/control-vps）。
+§
+Hermes v1.1.2 升级（2026-12-28，43 分钟，commit d8778557d325，stable 通道）：报告 reports/hermes-upgrade-20261228/（commit c8f9d59，更正 a3b4e3c）；网关等会话空闲才自重启，留 .git/hermes-update.lock（flock 无害）。v1.1.0 默认值：cron.proactive=true、lsp.enabled=false、终端命令不再看到 HERMES/插件密钥（需 terminal.env_passthrough）；prompt_suggestions 只对 cli/tui/desktop 生效，Telegram 跳过（已设 false）。§
+会话与记忆规矩（2026-12-28 调研立，报告 reports/context-memory-research-20261228/）：①换任务就开新会话；同一任务被纠正两次还错也重开，先写 brief。②下一步噪声大（批量抓取/长命令）派子任务，只要结论。③记忆只写「下次还会用、现在不写就丢」：user/feedback/project/reference 四类；不写代码能推出来的、已写过的、会过期的、一次性的。④写规则要带「怎么知道它成立」。⑤错的记忆会被每个新会话读到，发现就删并修源头。

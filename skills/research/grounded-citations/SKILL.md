@@ -51,7 +51,10 @@ its helpers live beside it: `scripts/citation_ledger.py` (ledger storage and
 verification), `scripts/citation_reports.py` (report scope and publishing) and
 `scripts/citation_provenance.py` (read state, origins, claims, redaction).
 Retrieval comes from whatever is configured: `web_search`, `web_extract`,
-`browser_exec`, or `terminal` (curl, CLIs).
+`browser_exec`, or `terminal` (curl, CLIs). When one route returns no body
+(e.g. `web_extract` configured search-only), switch to a local extraction recipe
+(scratch venv + trafilatura, browser `innerText`, `pdftotext`) instead of
+settling for snippets — see `references/source-extraction-recipes.md`.
 
 Ledger location: `$HERMES_HOME/cache/citations/ledger.json` (profile-aware).
 Override per task with `--ledger <path>` or `HERMES_CITATION_LEDGER`. A report

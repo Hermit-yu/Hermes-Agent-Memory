@@ -23,15 +23,15 @@
       "schedule_display": "30 8 * * 1",
       "repeat": {
         "times": null,
-        "completed": 9
+        "completed": 10
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-05T03:27:13.277052+08:00",
-      "next_run_at": "2026-12-28T08:30:00+08:00",
-      "last_run_at": "2026-12-21T08:47:28.051762+08:00",
+      "next_run_at": "2027-01-04T08:30:00+08:00",
+      "last_run_at": "2026-12-28T08:49:45.649166+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -53,15 +53,15 @@
       "enabled_toolsets": null,
       "workdir": "/opt/horizon",
       "last_dispatch": {
-        "scheduled_at": "2026-12-21T08:30:00+08:00",
-        "dispatched_at": "2026-12-21T08:30:34.918988+08:00",
-        "lateness_seconds": 34.9,
+        "scheduled_at": "2026-12-28T08:30:00+08:00",
+        "dispatched_at": "2026-12-28T08:30:59.407700+08:00",
+        "lateness_seconds": 59.4,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": false,
       "canonical_completions": [
-        "fc735f959b8d48b89f0c1015ea9bfa4a"
+        "9f3666fd65df493fa649a5258411cec0"
       ]
     },
     {
@@ -90,24 +90,24 @@
       "schedule_display": "20 9 * * 1",
       "repeat": {
         "times": null,
-        "completed": 7
+        "completed": 8
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-05T05:47:19.517758+08:00",
-      "next_run_at": "2026-12-28T09:20:00+08:00",
-      "last_run_at": "2026-12-21T09:06:12.418435+08:00",
-      "last_status": "error",
-      "last_error": "interrupted",
+      "next_run_at": "2027-01-04T09:20:00+08:00",
+      "last_run_at": "2026-12-28T09:33:51.419822+08:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
       "last_failure": {
         "at": "2026-12-21T09:06:12.418435+08:00",
         "detail": "interrupted"
       },
-      "failure_streak": 2,
+      "failure_streak": 0,
       "deliver": "origin",
       "origin": {
         "platform": "telegram",
@@ -124,15 +124,15 @@
       ],
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-21T09:00:00+08:00",
-        "dispatched_at": "2026-12-21T09:00:34.997171+08:00",
-        "lateness_seconds": 35.0,
+        "scheduled_at": "2026-12-28T09:20:00+08:00",
+        "dispatched_at": "2026-12-28T09:20:59.407814+08:00",
+        "lateness_seconds": 59.4,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": false,
       "canonical_completions": [
-        "f9aef32006d6415e84da3af83d48f882"
+        "f953bd6842364a67b96b76de41612f75"
       ]
     },
     {
@@ -149,8 +149,8 @@
       "monitor_script": "vaultwarden-version-check.sh",
       "monitor_url": null,
       "monitor_state": {
-        "last_output_hash": "9321079466c61f63bb4fa766152d692f77c3cffe7a4b5d44b4d69555e2e716c4",
-        "last_changed_at": "2026-12-21T10:00:17.856139+08:00"
+        "last_output_hash": "86d3685175ddd7a3df357e023a27bf44bb01b6848387b5a35fdc9a9c8d26346e",
+        "last_changed_at": "2026-12-28T09:51:05.599190+08:00"
       },
       "context_from": null,
       "schedule": {
@@ -161,15 +161,15 @@
       "schedule_display": "50 9 * * 1",
       "repeat": {
         "times": null,
-        "completed": 5
+        "completed": 6
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-23T16:00:01.722812+08:00",
-      "next_run_at": "2026-12-28T09:50:00+08:00",
-      "last_run_at": "2026-12-21T10:00:32.083544+08:00",
+      "next_run_at": "2027-01-04T09:50:00+08:00",
+      "last_run_at": "2026-12-28T09:53:01.719167+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -189,14 +189,14 @@
       "workdir": "/root/.hermes/scripts",
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-21T10:00:00+08:00",
-        "dispatched_at": "2026-12-21T10:00:11.960001+08:00",
-        "lateness_seconds": 12.0,
+        "scheduled_at": "2026-12-28T09:50:00+08:00",
+        "dispatched_at": "2026-12-28T09:50:59.413267+08:00",
+        "lateness_seconds": 59.4,
         "kind": "on_time"
       },
       "last_run_silent": false,
       "canonical_completions": [
-        "376152a456244c158f1c20bc98d590c7"
+        "16112b45cb304bfd80fd7a3a1494924f"
       ]
     },
     {
@@ -224,15 +224,15 @@
       "schedule_display": "0 7 * * *",
       "repeat": {
         "times": null,
-        "completed": 18
+        "completed": 19
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-10T16:37:39.648011+08:00",
-      "next_run_at": "2026-12-28T07:00:00+08:00",
-      "last_run_at": "2026-12-27T07:01:02.050915+08:00",
+      "next_run_at": "2026-12-29T07:00:00+08:00",
+      "last_run_at": "2026-12-28T07:02:49.090700+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -251,15 +251,15 @@
       "enabled_toolsets": null,
       "workdir": "/data/Hermes-Agent-KnowledgeBase",
       "last_dispatch": {
-        "scheduled_at": "2026-12-27T07:00:00+08:00",
-        "dispatched_at": "2026-12-27T07:00:27.511594+08:00",
-        "lateness_seconds": 27.5,
+        "scheduled_at": "2026-12-28T07:00:00+08:00",
+        "dispatched_at": "2026-12-28T07:00:59.407522+08:00",
+        "lateness_seconds": 59.4,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": false,
       "canonical_completions": [
-        "4443773fb54f40ebb63f97453ca70392"
+        "04e350fe7fdb47ab8beb441b1fb8bce9"
       ]
     },
     {
@@ -287,24 +287,24 @@
       "schedule_display": "10 9 * * 1",
       "repeat": {
         "times": null,
-        "completed": 2
+        "completed": 3
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-10T16:37:56.819237+08:00",
-      "next_run_at": "2026-12-28T09:10:00+08:00",
-      "last_run_at": "2026-12-21T09:06:12.113530+08:00",
-      "last_status": "error",
-      "last_error": "interrupted",
+      "next_run_at": "2027-01-04T09:10:00+08:00",
+      "last_run_at": "2026-12-28T09:17:30.434796+08:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
       "last_failure": {
         "at": "2026-12-21T09:06:12.113530+08:00",
         "detail": "interrupted"
       },
-      "failure_streak": 2,
+      "failure_streak": 0,
       "deliver": "origin",
       "origin": {
         "platform": "telegram",
@@ -317,15 +317,15 @@
       "enabled_toolsets": null,
       "workdir": "/data/Hermes-Agent-KnowledgeBase",
       "last_dispatch": {
-        "scheduled_at": "2026-12-21T09:00:00+08:00",
-        "dispatched_at": "2026-12-21T09:00:34.997171+08:00",
-        "lateness_seconds": 35.0,
+        "scheduled_at": "2026-12-28T09:10:00+08:00",
+        "dispatched_at": "2026-12-28T09:10:59.409707+08:00",
+        "lateness_seconds": 59.4,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": false,
       "canonical_completions": [
-        "24cb873505fa4255acc1a6218f2e45f5"
+        "f3fd3f32206b4d81a32094e845553e0c"
       ]
     },
     {
@@ -353,15 +353,15 @@
       "schedule_display": "30 9 * * 1",
       "repeat": {
         "times": null,
-        "completed": 2
+        "completed": 3
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-10T16:37:59.308173+08:00",
-      "next_run_at": "2026-12-28T09:30:00+08:00",
-      "last_run_at": "2026-12-21T09:48:35.386747+08:00",
+      "next_run_at": "2027-01-04T09:30:00+08:00",
+      "last_run_at": "2026-12-28T10:12:52.584758+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -383,15 +383,15 @@
       "enabled_toolsets": null,
       "workdir": "/data/Hermes-Agent-KnowledgeBase",
       "last_dispatch": {
-        "scheduled_at": "2026-12-21T09:30:00+08:00",
-        "dispatched_at": "2026-12-21T09:30:11.991524+08:00",
-        "lateness_seconds": 12.0,
+        "scheduled_at": "2026-12-28T09:30:00+08:00",
+        "dispatched_at": "2026-12-28T09:30:59.411699+08:00",
+        "lateness_seconds": 59.4,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": false,
       "canonical_completions": [
-        "66ea27f1a6724026a6f6d26bb04e3b2b"
+        "f35b84992f894340ba5131e849ea61e6"
       ]
     },
     {
@@ -542,44 +542,44 @@
       "schedule_display": "0 9 * * *",
       "repeat": {
         "times": null,
-        "completed": 18
+        "completed": 19
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-11T08:04:06.731376+08:00",
-      "next_run_at": "2026-12-28T09:00:00+08:00",
-      "last_run_at": "2026-12-27T09:11:00.751646+08:00",
-      "last_status": "error",
-      "last_error": "interrupted",
+      "next_run_at": "2026-12-29T09:00:00+08:00",
+      "last_run_at": "2026-12-28T09:14:28.989352+08:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
       "last_failure": {
         "at": "2026-12-27T09:11:00.751646+08:00",
         "detail": "interrupted"
       },
-      "failure_streak": 2,
+      "failure_streak": 0,
       "deliver": "origin",
       "origin": null,
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-27T09:00:00+08:00",
-        "dispatched_at": "2026-12-27T09:00:28.257903+08:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-28T09:00:00+08:00",
+        "dispatched_at": "2026-12-28T09:00:59.412790+08:00",
+        "lateness_seconds": 59.4,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": false,
       "canonical_completions": [
-        "60f44f7c972f46cba117a1d83b95babf"
+        "fe764b963ccc4eefa137d7b91cdf9e26"
       ]
     },
     {
       "id": "1722e4088637",
-      "name": "hermes-版本检查(每月1号)",
-      "prompt": "每月1号帮我看一次 Hermes Agent 有没有出新版本。只检查，绝对不要自己升级。\n\n做法：\n1. 运行 hermes update --check（前面加 timeout 300，防止拉取太慢卡住）。\n2. 如果发现有新版本，用中文告诉我三件事：现在是什么版本、最新是什么版本、落后多少个提交。再给一句建议：版本跨度小就随时可升；跨度大（比如跨大版本）就先看有没有破坏性变更再决定。\n3. 如果已经是最新的，回 [SILENT]，不要发消息打扰我。\n\n绝对不要执行 hermes update 本体，也不要改任何配置。只做检查和报告。",
+      "name": "hermes-版本检查(每周一·monitor)",
+      "prompt": "每周一探测 Hermes 有没有新版本（monitor 脚本已给出 local / latest）。若 local 与 latest 不同：用中文告诉哥哥三件事——现在是什么版本、最新是什么版本、落后多少个提交；再给一句建议：版本跨度小就随时可升，跨度大（跨大版本）就先看有没有破坏性变更再决定。若已是最新，回 [SILENT]。绝对不要执行 hermes update 本体，也不要改任何配置。",
       "skills": [],
       "skill": null,
       "model": null,
@@ -587,16 +587,16 @@
       "base_url": null,
       "script": null,
       "no_agent": false,
-      "monitor_script": null,
+      "monitor_script": "hermes-version-check.sh",
       "monitor_url": null,
       "monitor_state": null,
       "context_from": null,
       "schedule": {
         "kind": "cron",
-        "expr": "10 10 1 * *",
-        "display": "10 10 1 * *"
+        "expr": "10 10 * * 1",
+        "display": "10 10 * * 1"
       },
-      "schedule_display": "10 10 1 * *",
+      "schedule_display": "10 10 * * 1",
       "repeat": {
         "times": null,
         "completed": 0
@@ -606,7 +606,7 @@
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-20T20:29:24.287785+08:00",
-      "next_run_at": "2027-01-01T10:10:00+08:00",
+      "next_run_at": "2027-01-04T10:10:00+08:00",
       "last_run_at": "2026-12-20T20:31:51.376077+08:00",
       "last_status": "ok",
       "last_error": null,
@@ -648,16 +648,16 @@
       "schedule_display": "20 10 * * 1",
       "repeat": {
         "times": null,
-        "completed": 0
+        "completed": 1
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-24T20:34:22.849011+08:00",
-      "next_run_at": "2026-12-28T10:20:00+08:00",
-      "last_run_at": null,
-      "last_status": null,
+      "next_run_at": "2027-01-04T10:20:00+08:00",
+      "last_run_at": "2026-12-28T10:21:14.730147+08:00",
+      "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
@@ -673,7 +673,15 @@
         "scope_id": null
       },
       "enabled_toolsets": null,
-      "workdir": null
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-28T10:20:00+08:00",
+        "dispatched_at": "2026-12-28T10:20:59.425867+08:00",
+        "lateness_seconds": 59.4,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "last_run_silent": true
     },
     {
       "id": "517993b8f0ab",
@@ -732,7 +740,112 @@
       },
       "fire_claim": null,
       "last_run_silent": false
+    },
+    {
+      "id": "858e8471c0f7",
+      "name": "每周 prune 定时任务",
+      "prompt": "每周 prune：先跑 python3 /root/Hermes-Agent-Memory/scripts/cron-prune.py 读输出。按土豆姐的 weekly prune 四问逐个看每个定时任务：跑了多少次、产出什么、跳过什么、有没有从没回过的。给哥哥三张清单：建议杀掉 / 建议降频 / 建议保留，每条一句话理由。只提议，不执行（改 cron 需哥哥点头）。若全绿无建议，只回一句「本周定时任务健康，无 prune 建议」。",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 10 * * 1",
+        "display": "30 10 * * 1"
+      },
+      "schedule_display": "30 10 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-28T15:41:06.743149+08:00",
+      "next_run_at": "2027-01-04T10:30:00+08:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "thread_id": null,
+        "user_id": "8253910147",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "bdd597e238ac",
+      "name": "每周园丁例程",
+      "prompt": "每周园丁例程：先跑 python3 /root/Hermes-Agent-Memory/scripts/gardener.py 读输出。把出现 ≥2 次的失误家族逐条看：这个错是否已经变成 lint / 规则 / skill？没有的话提议固化成哪条检查或哪句话（写清改哪个文件）。再看 lint 的 WARN 清单挑该修的。给哥哥一份短清单：建议固化 / 建议观察 / 无。只提议不执行。若全绿只回一句「本周无新杂草」。",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "40 10 * * 1",
+        "display": "40 10 * * 1"
+      },
+      "schedule_display": "40 10 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-28T16:21:22.451389+08:00",
+      "next_run_at": "2027-01-04T10:40:00+08:00",
+      "last_run_at": "2026-12-28T16:47:59.446226+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8253910147",
+        "chat_name": "Hermit yu",
+        "thread_id": null,
+        "user_id": "8253910147",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "last_run_silent": false,
+      "canonical_completions": [
+        "8f68fb46c7c44067837ccf8cbda77faf"
+      ]
     }
   ],
-  "updated_at": "2026-12-28T03:32:34.506096+08:00"
+  "updated_at": "2026-12-28T16:48:00.924599+08:00"
 }

@@ -57,4 +57,8 @@ description: "双模型复核: 主模型执行, sensenova裁判模型验收。�
 - 交付前自验全绿且裁判 PASS → LEDGER +2
 - 裁判抓出 FAIL（=我差点交付不合格品）→ LEDGER -5，事件写清"裁判拦截于第 N 条"
 - 裁判抓出的新坑 → 补进对应 skill（如 cjk-path-safety）
-- 裁判无正文降级人工对账 → 交付 +2 照记，但在事件里注明"裁判未参与、人工对账 N 条全绿"，不把"裁判 PASS"当结论
+- 裁判无正文降级人工对账 → 交付 +2 照记，但在事件里写明"裁判未参与、人工对账 N 条全绿"，不把"裁判 PASS"当结论
+
+## 相关：技能评测（skill-eval）
+
+改 skill / 提示词前用它做消融：候选在脱敏目录（proj-alpha/beta）跑同一道题，标签随机 A/B，**另一个模型家族**做裁判、只看 A/B 不看模型名。实现在 `scripts/skill-eval.py`；用法与坑（推理模型 max_tokens 不够时 `message.content` 直接为空；裁判 JSON 带 ``` 围栏要剥；rubric 必须写清允许的写法）记在 personal-agent-harness 技能的《poteto-agent-methodology》参考页里。

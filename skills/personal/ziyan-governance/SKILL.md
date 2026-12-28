@@ -424,6 +424,7 @@ Good:
     - 把子脚本接进调度器前先核对 CLI 签名（usage 行/argparse 必填项）再写 args；接完必须跑全链路到 `failed=[]` 才算接入（WHY：缺必填参数会以 rc=2 静默失败，只看 failed 列表不核对 CLI 会反复踩同一坑）。
     - 任何结果性汇报（过程/最终）先过多层审核门再发出：每条结论挂可机械验证的证据（文件存在/命令退出码/JSON 断言）逐条实跑，声称"已完成"的项证据必须全绿，结果真实落地应用后才做最终汇报，任一层不过一律拒绝汇报（fail-closed，不降级）；审核门自身要定期负向自检（假结论必须被拒），防门退化成橡皮图章。哥哥立的铁律，HEF 实装 = `report_gate.py` + 调度器每日 selftest（WHY：口头"已通过"不可核验，证据实跑过的汇报才可信）。
     - **审核留痕默认不留**：`report_gate.py` 的 review-log 草稿写完即删（`REPORT_GATE_KEEP=1` 才保留），仓库 `.gitignore` 屏蔽该目录；只有哥哥明确要求时才存进知识库。汇报门是过程门禁，不是归档系统——把每轮审核 JSON 堆进 git 只会让仓库脏、让 `git status` 失去信号。
+    - **report_gate 实装路径与用法**：`/root/Hermes-Agent-Memory/hermes-evolution/governance/sansheng-liubu/report_gate.py`（不在 `~/.hermes` 下，找不到就 `find / -name report_gate.py`）。流程：写 `report.json` → `python3 report_gate.py review report.json` → 看输出里的 `verdict` 是不是 `RELEASE`。`report.json` 形状：`{"title":"…","phase":"过程|最终","landed":true,"claims":[{"claim":"…","evidence":[{"type":"file_exists","path":"…"}]}]}`。evidence 四种：`file_exists`(path)、`content_has`(path + must_contain)、`cmd_rc`(cmd + expect_rc)、`json_assert`(path + assert)。每条 claim 至少挂一条证据；汇报里每个数字/结论都要能对到一条证据（例如「报告已落盘」→ file_exists，「报告含 P0 清单」→ content_has）。
     - 对外服务（Tavily、GitHub、OAuth 登录）的状态必须通过实际访问验证，而非文档推测；无法登录的浏览器抓取应明确标记为取消/阻塞，不应伪装为已完成。
 
 14. **门禁/检查器必须读地面真相。**

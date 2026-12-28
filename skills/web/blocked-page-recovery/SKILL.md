@@ -116,7 +116,11 @@ look for:
 `x.com/…/status/<id>` serves anonymous clients a JS shell, and a headless
 browser gets a 403 login wall — changing UA does not get you in, and the
 anonymous syndication / oembed endpoints usually return 403 or an empty body.
-Don't burn retries on the URL itself. **The numeric status ID is the key:**
+Don't burn retries on the URL itself. Long-form X Articles
+(`x.com/<handle>/article/<id>`) behave the same way. **Nitter mirrors are a
+dead end** — `nitter.net` now serves a shutdown notice, `xcancel.com` returns
+451, and most clones sit behind Cloudflare; skip them and go straight to the
+search route below. **The numeric status ID is the key:**
 
 1. `web_search` the status ID **in quotes**, with the author handle if you have
    it: `"2069824386283319343"` / `"<handle> <id> article"`. Community archives,
@@ -125,6 +129,13 @@ Don't burn retries on the URL itself. **The numeric status ID is the key:**
    a canonical `.md` (`site/en/articles/<slug>.md`), and source-archive repos
    carry `docs/<slug>.md` reachable via `raw.githubusercontent.com`. Those are
    the full text; a `summary` page is not.
+2b. **Enumerate before fetching.** A mirror's index page (`/en/articles`,
+   `/prompts`) lists every piece with its canonical URL; a source-archive
+   repo's docs directory can be listed with the GitHub contents API
+   (`curl -s https://api.github.com/repos/<owner>/<repo>/contents/docs`) and
+   each raw path pulled. Pull one file at a time with a 1-3s sleep:
+   `raw.githubusercontent.com` starts returning **503** when you hammer a dozen
+   files in a tight loop — retry the 503 once or twice before giving up.
 3. Read the whole file before summarizing, then cite the original status URL
    and state which archive you read (provenance rule above).
 

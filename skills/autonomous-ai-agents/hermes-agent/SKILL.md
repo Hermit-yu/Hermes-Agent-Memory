@@ -275,3 +275,14 @@ hides.
   either — it waits for idle and deadlocks against the very turn that asked for
   the restart. Hand the one-line command to the user and verify afterwards with
   the log grep; do not spend turns trying alternative restart paths.
+
+  **Memory char limits are one of these too.** `tools/memory_tool.py` builds a
+  `MemoryStore` with the limits read at `agent_init`, so after
+  `hermes config set memory.memory_char_limit N` a running agent keeps the old cap
+  — the tell is the memory tool's own `usage` line still printing the old
+  denominator. New agents (gateway idle-TTL eviction or a restart) pick it up. Verify
+  from a fresh process, not the live tool: `python3 -c "import sys;
+  sys.path.insert(0,'/root/.hermes/hermes-agent'); from tools.memory_tool import
+  load_on_disk_store; s=load_on_disk_store(); print(s.memory_char_limit,
+  s.user_char_limit)"` — use the system `python3`; the bundled
+  `~/.hermes/tools/python-*` interpreter runs `-I` and lacks ruamel.yaml.

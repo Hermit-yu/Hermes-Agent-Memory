@@ -35,12 +35,15 @@
     "local": "/root/.hermes/skills",
     "repo": "skills",
     "mode": "MIRROR",
-    "n_local_persist": 2904,
-    "n_repo": 2904,
-    "sym_local_to_repo": true,
+    "n_local_persist": 2905,
+    "n_repo": 2905,
+    "sym_local_to_repo": false,
     "sym_repo_to_local": true,
-    "match": true,
-    "gaps_local_missing_in_repo": [],
+    "match": false,
+    "gaps_local_missing_in_repo": [
+      "research/llm-wiki/SKILL.md",
+      "software-development/zhiyan-shouzhangben/SKILL.md"
+    ],
     "gaps_orphan_in_repo": []
   },
   {
@@ -61,12 +64,25 @@
     "local": "/root/.hermes/cron",
     "repo": "hermes-vps/cron",
     "mode": "MIRROR",
-    "n_local_persist": 75,
+    "n_local_persist": 95,
     "n_repo": 75,
-    "sym_local_to_repo": true,
+    "sym_local_to_repo": false,
     "sym_repo_to_local": true,
-    "match": true,
-    "gaps_local_missing_in_repo": [],
+    "match": false,
+    "gaps_local_missing_in_repo": [
+      "admissions/000b69fc6052e83df3a838d6dba8886bfdf0f42af18ecbb1e8975433e134372b.json",
+      "deliveries.db",
+      "executions.db",
+      "external-workers/f35b84992f894340ba5131e849ea61e6.stderr",
+      "jobs.json",
+      "output/16c37f9b0b3b/2026-12-25_07-01-28.md",
+      "output/16c37f9b0b3b/2026-12-26_07-01-24.md",
+      "output/16c37f9b0b3b/2026-12-27_07-01-01.md",
+      "output/16c37f9b0b3b/2026-12-28_07-02-48.md",
+      "output/517993b8f0ab/2026-12-25_03-44-20.md",
+      "output/517993b8f0ab/2026-12-26_03-32-46.md",
+      "output/517993b8f0ab/2026-12-27_03-31-41.md"
+    ],
     "gaps_orphan_in_repo": []
   },
   {

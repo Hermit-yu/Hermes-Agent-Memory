@@ -571,6 +571,10 @@ vault in Obsidian on your laptop/phone — changes appear within seconds.
 - **Volatile runtime facts need a `verified: YYYY-MM-DD` frontmatter date** (optional field, alongside
   `confidence`) — config/model/service facts expire silently; without the date, a later session cannot
   tell a checked fact from a remembered one, and `confidence: high` becomes indefensible.
+- **`lint_wiki.py` globs only `raw/**/*.md`** — a vault with `.mdx` docs has an unchecked sha256 blind spot; verify those separately or extend the glob.
+- **Extra Layer-2-ish dirs (e.g. `hindsight-pages/`) are invisible to lint** — it scans only entities/concepts/comparisons/queries, so 0-outbound/0-inbound pages there pass silently. Either register the dir in SCHEMA + the checker, or review it by hand.
+- **Lint green ≠ content current** — the script never compares facts to live state. Pair every lint run with a live re-check of volatile pages (model, provider, cron times, scores) and flag `verified` older than ~30 days.
+- **Concurrent cron runs of the same job can write the same report file** — read the existing file and append a labelled section instead of overwriting; a `write_file` refusal means a sibling already landed a report.
 - **Run lint before reporting initialization/ingest complete, not only when asked** — the checker is
   seconds of work and catches the orphan/total-count/tag defects that otherwise harden into the wiki.
 - **Reusable templates belong in `_meta/`, never in a Layer-2 directory.** The checker treats every

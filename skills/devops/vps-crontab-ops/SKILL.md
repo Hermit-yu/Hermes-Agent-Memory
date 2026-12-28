@@ -1,7 +1,7 @@
 ---
 name: vps-crontab-ops
 description: "VPS system crontab: merge-safe edits, lost-job forensics."
-version: 1.0.0
+version: 1.1.0
 author: 智妍
 license: MIT
 metadata:
@@ -81,6 +81,9 @@ crontab "$TMP"
 - Hermes cron 是另一套：`hermes cron list` 看 `Last run` + 状态（ok/error/interrupted），`~/.hermes/cron/jobs.json` 的 last_run_at/last_status；错误任务去 `~/.hermes/cron/output/<id>/` 看输出（0 字节 = 没产出）和 `~/.hermes/logs/*.log` 找原因。改 Hermes 任务日程用 `hermes cron edit <job_id> --schedule '<expr>'`（别手改 jobs.json），改完 `hermes cron list` 看 `Next run` 确认。
 - 有些 Hermes 任务是 monitor-script 型（脚本输出不变就不唤醒 agent，如版本检查）——它们不每次都烧额度，审计时别按「每天跑」算成本。
 - 审计结果报给用户让他定去留，不擅自删任务。
+- 周度 prune 已脚本化：`scripts/cron-prune.py`（只读，输出「Hermes 任务表 + 系统 cron 表 + 关注列表」），配 Hermes cron 周一 10:30 读它后给用户三张清单（杀/降频/保留）。它查的：从未运行 / 上次失败 / 14 天无产出 / 上次产出为空 / 脚本不存在 / 产出很小。
+- 读 `jobs.json` 的坑：Hermes job 的 `script` 可能是**裸文件名**（如 `hindsight-daily.sh`）→ 按 `workdir` 解析，没 workdir 默认 `/root/.hermes/scripts`；系统 cron 里 `cd /path && python scripts/x.py` → 相对路径按 `cd` 的目录解析；命令里根本没有 `.sh`/`.py` 的（如 `docker compose run`）别报「找不到脚本路径」。
+- 「产出很小（<300B）」只是提醒：no_agent / monitor-script 型任务本来就输出小。
 
 ## 排查「定时任务丢了没」
 
