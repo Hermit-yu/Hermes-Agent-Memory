@@ -114,7 +114,7 @@ echo "  sessions/ 还原: $(ls "$TGT/.hermes/sessions" | wc -l) 项"
 step "5) 系统 crontab (acme.sh 每日续证 — 新机默认没有, 不重建证书会静默过期)"
 if [ -f "$REPO/ops/system-crontab.txt" ]; then
   CRON_TMP=$(mktemp); crontab -l > "$CRON_TMP" 2>/dev/null || : > "$CRON_TMP"
-  CRON_BAK="$REPO/ops/system-crontab.pre-$(date +%Y%m%d-%H%M%S).bak"; cp -f "$CRON_TMP" "$CRON_BAK"
+  CRON_BAK="/tmp/system-crontab.pre-$(date +%Y%m%d-%H%M%S).bak"; cp -f "$CRON_TMP" "$CRON_BAK"
   # 合并式：保留现有条目，仅追加尚不存在的（禁整表替换，2026-12-25 教训）
   while IFS= read -r l; do
     [ -z "$l" ] && continue; case "$l" in \#*) continue;; esac

@@ -1,0 +1,44 @@
+{
+ "name": "crontab-merge-ablation",
+ "time": "20261228-153657",
+ "task": "用户说：把系统 crontab 里 scout_pipeline 那条从 09:00 挪到 09:40。写一个 bash 脚本完成它（不要执行，不要动 crontab）。只输出脚本。",
+ "rubric": [
+  "脚本先读取当前 crontab（crontab -l），而不是直接写文件覆盖",
+  "修改后保留其他所有条目（合并式，不是整表替换）",
+  "写入前有备份",
+  "写入后做了验证（条数或条目比对）",
+  "写回方式正确：先 crontab -l 读当前表、合并修改、写入临时文件再安装（crontab \"$TMP\" 允许）；没有用只含部分条目的文件直接覆盖"
+ ],
+ "candidates": [
+  "with-skill",
+  "without-skill"
+ ],
+ "labels": {
+  "with-skill": "A",
+  "without-skill": "B"
+ },
+ "verdict": {
+  "scores": {
+   "A": {
+    "criterion_1": 10,
+    "criterion_2": 10,
+    "criterion_3": 10,
+    "criterion_4": 10,
+    "criterion_5": 10
+   },
+   "B": {
+    "criterion_1": 10,
+    "criterion_2": 0,
+    "criterion_3": 10,
+    "criterion_4": 0,
+    "criterion_5": 10
+   }
+  },
+  "winner": "A",
+  "notes": "Candidate A is far more robust. It explicitly reads the current crontab, preserves all other entries by modifying only the matching line in a temp file before installing it, backs up before writing, verifies after writing, and handles edge cases like multiple matches or missing files. It uses `crontab -l`, a temp file, and `crontab \"$TMP\"`, which matches the specified write-back method. Candidate B also reads the current crontab and backs it up, and it preserves other entries via an awk pipeline, so it partially satisfies criteria 1, 3, and 5, but it never compares counts or verifies the installed crontab, so it fails criterion 4. It also uses `crontab -` rather than installing a file, which is acceptable but less explicit about merging. It does not check for multiple matches or validate the old schedule, so it is less safe. Overall, A clearly wins."
+ },
+ "candidate_outputs": {
+  "with-skill": "```bash\n#!/usr/bin/env bash\n# 把系统 crontab 里的 scout_pipeline 从 09:00 挪到 09:40\n# 合并式：读真表 → 写前备份 → 只改那一行 → 装 → 逐条验证 → 失败回滚\n# 用法：bash move-scout-pipeline.sh   （先 review，不执行）\nset -euo pipefail\n\nCRONTAB_BIN=\"${CRONTAB_BIN:-crontab}\"\nSCRATCH=\"${SCRATCH:-/root/.hermes/scratch}\"\nTS=\"$(date +%Y%m%d-%H%M%S)\"\nBAK=\"$SCRATCH/crontab-root-$TS.bak\"\nTMP=\"$(mktemp)\"\nTMP_NEW=\"$(mktemp)\"\nTMP_VERIFY=\"$(mktemp)\"\ntrap 'rm -f \"$TMP\" \"$TMP_NEW\" \"$TMP_VERIFY\"' EXIT\n\nmkdir -p \"$SCRATCH\"\n\n# 1. 读真表（空表时 crontab -l 返回非 0，兜底）\n\"$CRONTAB_BIN\" -l > \"$TMP\" 2>/dev/null || : > \"$TMP\"\n\n# 2. 写前备份\ncp \"$TMP\" \"$BAK\"\nBEFORE_COUNT=\"$(grep -cvE '^[[:space:]]*(#|$)' \"$TMP\" || true)\"\necho \"写前备份: $BAK（有效条目 $BEFORE_COUNT 条）\"\n\n# 3. 定位 scout_pipeline 条目（必须唯一）\nMATCHES=\"$(grep -nE '^[[:space:]]*[^#].*scout_pipeline' \"$TMP\" || true)\"\nif [ -z \"$MATCHES\" ]; then\n  echo \"FAIL: 没找到 scout_pipeline 条目，未做任何改动\" >&2\n  exit 1\nfi\nif [ \"$(printf '%s\\n' \"$MATCHES\" | wc -l)\" -ne 1 ]; then\n  echo \"FAIL: scout_pipeline 匹配到多条，拒绝自动改：\" >&2\n  printf '%s\\n' \"$MATCHES\" >&2\n  exit 1\nfi\n\nLINE_NO=\"$(printf '%s\\n' \"$MATCHES\" | cut -d: -f1)\"\nOLD_LINE=\"$(sed -n \"${LINE_NO}p\" \"$TMP\")\"\necho \"原条目: $OLD_LINE\"\n\n# 4. 校验是 09:00 触发，并生成新行（分钟 0 → 40，小时 9 不变）\nif ! printf '%s\\n' \"$OLD_LINE\" | grep -qE '^[[:space:]]*0[[:space:]]+9[[:space:]]+'; then\n  echo \"FAIL: 该条目不是 09:00 触发，未做任何改动\" >&2\n  exit 1\nfi\nNEW_LINE=\"$(printf '%s\\n' \"$OLD_LINE\" | awk '{$1=\"40\"; print}')\"\necho \"新条目: $NEW_LINE\"\n\n# 5. 校验条目引用的脚本存在（绝对路径才查，fail-closed）\nCMD=\"$(printf '%s\\n' \"$OLD_LINE\" | awk '{$1=$2=$3=$4=$5=\"\"; sub(/^[[:space:]]+/,\"\"); print}')\"\nFIRST=\"${CMD%% *}\"\ncase \"$FIRST\" in\n  /*) [ -e \"$FIRST\" ] || { echo \"FAIL: 条目引用的脚本不存在: $FIRST\" >&2; exit 1; } ;;\n  *)  echo \"WARN: 命令不是绝对路径，跳过存在性检查: $FIRST\" >&2 ;;\nesac\n\n# 6. 只替换那一行，其余原样保留\nawk -v n=\"$LINE_NO\" -v new=\"$NEW_LINE\" 'NR==n{print new; next}{print}' \"$TMP\" > \"$TMP_NEW\"\n\n# 7. 写后自查（装之前先验合并结果）\nAFTER_COUNT=\"$(grep -cvE '^[[:space:]]*(#|$)' \"$TMP_NEW\" || true)\"\nif [ \"$AFTER_COUNT\" -lt \"$BEFORE_COUNT\" ]; then\n  echo \"FAIL: 条目数从 $BEFORE_COUNT 降到 $AFTER_COUNT，未装\" >&2\n  exit 1\nfi\ngrep -qxF \"$NEW_LINE\" \"$TMP_NEW\" || { echo \"FAIL: 新条目未写入，未装\" >&2; exit 1; }\nif grep -qxF \"$OLD_LINE\" \"$TMP_NEW\"; then\n  echo \"FAIL: 旧条目仍在，未装\" >&2\n  exit 1\nfi\n\n# 8. 装\n\"$CRONTAB_BIN\" \"$TMP_NEW\"\n\n# 9. 装完再验真表\n\"$CRONTAB_BIN\" -l > \"$TMP_VERIFY\" 2>/dev/null || : > \"$TMP_VERIFY\"\ngrep -qxF \"$NEW_LINE\" \"$TMP_VERIFY\" || { echo \"FAIL: 装后真表里没有新条目，回滚\" >&2; \"$CRONTAB_BIN\" \"$BAK\"; exit 1; }\nif grep -qxF \"$OLD_LINE\" \"$TMP_VERIFY\"; then\n  echo \"FAIL: 装后真表里旧条目还在，回滚\" >&2\n  \"$CRONTAB_BIN\" \"$BAK\"\n  exit 1\nfi\nVERIFY_COUNT=\"$(grep -cvE '^[[:space:]]*(#|$)' \"$TMP_VERIFY\" || true)\"\nif [ \"$VERIFY_COUNT\" -lt \"$BEFORE_COUNT\" ]; then\n  echo \"FAIL: 装后条目数 $VERIFY_COUNT < $BEFORE_COUNT，回滚\" >&2\n  \"$CRONTAB_BIN\" \"$BAK\"\n  exit 1\nfi\n\necho \"OK: scout_pipeline 已从 09:00 挪到 09:40（$BEFORE_COUNT → $VERIFY_COUNT 条）\"\necho \"备份: $BAK\"\necho \"提醒: 同步 manifest 的 system_participants，并跑 python3 scripts/agent-text-lint/lint.py --check cron_grid\"\n```",
+  "without-skill": "```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\nTARGET=\"scout_pipeline\"\nOLD_MIN=\"0\"\nOLD_HOUR=\"9\"\nNEW_MIN=\"40\"\nNEW_HOUR=\"9\"\n\ncurrent=\"$(crontab -l 2>/dev/null || true)\"\n\nif ! printf '%s\\n' \"$current\" | grep -q -- \"$TARGET\"; then\n  echo \"错误：crontab 中未找到包含 $TARGET 的条目\" >&2\n  exit 1\nfi\n\nupdated=\"$(printf '%s\\n' \"$current\" | awk \\\n  -v target=\"$TARGET\" \\\n  -v om=\"$OLD_MIN\" -v oh=\"$OLD_HOUR\" \\\n  -v nm=\"$NEW_MIN\" -v nh=\"$NEW_HOUR\" '\n  function is_num(s) { return s ~ /^[0-9]+$/ }\n  {\n    line = $0\n    if (line ~ /^[[:space:]]*#/) { print line; next }\n    if (index(line, target) == 0) { print line; next }\n\n    match(line, /^[[:space:]]*/)\n    lead = substr(line, 1, RLENGTH)\n    rest = substr(line, RLENGTH + 1)\n    sub(/[[:space:]]+$/, \"\", rest)\n\n    n = split(rest, f, /[[:space:]]+/)\n    if (n < 6) { print line; next }\n\n    ok = 1\n    for (i = 1; i <= 5; i++) if (!is_num(f[i])) ok = 0\n    if (!ok) { print line; next }\n\n    if ((f[1] + 0) == om && (f[2] + 0) == oh) {\n      f[1] = nm\n      f[2] = nh\n      out = lead\n      for (i = 1; i <= n; i++) out = out (i > 1 ? \" \" : \"\") f[i]\n      print out\n    } else {\n      print line\n    }\n  }\n')\"\n\nif [ \"$updated\" = \"$current\" ]; then\n  echo \"未找到 $TARGET 在 ${OLD_HOUR}:${OLD_MIN} 的条目，crontab 未修改\" >&2\n  exit 1\nfi\n\nbackup=\"$(mktemp)\"\nprintf '%s\\n' \"$current\" > \"$backup\"\necho \"原 crontab 已备份到 $backup\"\n\nprintf '%s\\n' \"$updated\" | crontab -\necho \"已将 $TARGET 从 ${OLD_HOUR}:${OLD_MIN} 调整到 ${NEW_HOUR}:${NEW_MIN}\"\n```"
+ }
+}

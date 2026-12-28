@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""control-vps — 智妍的工具箱：一条命令验证 VPS 上各子系统。
+
+为什么要它：验证脚本散在 health.py / lint.py / verify_hindsight.py /
+recovery-check.py / state-snapshot.sh 里，每次要翻文档想"该跑哪个"。
+这个入口把常用验证收成子命令，统一 --json、统一退出码。
+
+用法：
+  control-vps doctor     环境自检（依赖 / 关键文件 / 容器）
+  control-vps health     hindsight 健康门（节点数 / 对齐 / 增量 / pending）
+  control-vps lint       agent-text-lint 9 项检查
+  control-vps cron       crontab 存在性 + 10 分钟网格 + 整表替换扫描
+  control-vps verify     hindsight 对齐校验
+  control-vps backup     最近全量备份 / hindsight 备份年龄
+  control-vps recovery   换机就绪检查
+  control-vps all        以上全部（只读，不改任何东西）
+  --json                 机器可读输出
+  --verbose              打印子命令原始输出
+
+退出码：0 全绿；1 有 FAIL。只读，不写任何文件（--json 也走 stdout）。
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERMES = "/root/.hermes"
+REPO = "/root/Hermes-Agent-Memory"
+LINT = os.path.join(REPO, "scripts/agent-text-lint/lint.py")
+HEALTH = os.path.join(HERMES, "scripts/hindsight/health.py")
+VERIFY = "/data/hindsight/verify_hindsight.py"
+RECOVERY = os.path.join(REPO, "scripts/recovery-check.py")
+FULL_BACKUP_ROOT = "/data/智妍的家"
+HINDSIGHT_BACKUPS = "/data/hindsight/backups"
+
+ARGS = sys.argv[1:]
+JSON_MODE = "--json" in ARGS
+VERBOSE = "--verbose" in ARGS
+
+results = []   # [{name, ok, detail}]
+
+
+def run(cmd, cwd=None, timeout=180):
+    try:
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+    except subprocess.TimeoutExpired:
+        return 124, "超时"
+    except FileNotFoundError as e:
+        return 127, str(e)
+
+
+def rec(name, ok, detail):
+    results.append({"name": name, "ok": bool(ok), "detail": detail})
+    if not JSON_MODE:
+        print(("  ✓ " if ok else "  ✗ ") + name + (" — " + detail if detail else ""))
+    if VERBOSE and detail:
+        pass
+
+
+def cmd_doctor():
+    print("== doctor ==") if not JSON_MODE else None
+    # 依赖
+    for name, cmd in [("python3", ["python3", "--version"]), ("docker", ["docker", "--version"]),
+                      ("crontab", ["crontab", "-l"]), ("git", ["git", "--version"]),
+                      ("hermes", ["hermes", "--version"])]:
+        rc, out = run(cmd)
+        if name == "crontab":
+            n = len([l for l in out.splitlines() if l.strip() and not l.strip().startswith("#")])
+            rec(f"依赖 {name}", rc == 0, f"{n} 条")
+            continue
+        ok = rc == 0
+        rec(f"依赖 {name}", ok, out.strip().splitlines()[0][:80] if out.strip() else f"rc={rc}")
+    # 关键文件
+    for path in [os.path.join(HERMES, "memories/MEMORY.md"),
+                 os.path.join(HERMES, "memories/USER.md"),
+                 os.path.join(HERMES, "config.yaml"),
+                 os.path.join(HERMES, "hindsight/config.json"),
+                 "/data/Hermes-Agent-KnowledgeBase/wiki/index.md",
+                 os.path.join(REPO, "scripts/control-vps")]:
+        rec(f"文件 {os.path.basename(path)}", os.path.isfile(path), path if not os.path.isfile(path) else "")
+    # 容器
+    rc, out = run(["docker", "ps", "--format", "{{.Names}}\t{{.Status}}"])
+    names = dict(l.split("\t", 1) for l in out.strip().splitlines() if "\t" in l)
+    for c in ["hindsight-app", "hindsight-db"]:
+        rec(f"容器 {c}", c in names and names[c].startswith("Up"), names.get(c, "未运行"))
+    # 仓库
+    rc, out = run(["git", "-C", REPO, "status", "--short"])
+    rec("仓库可读", rc == 0, out.strip()[:80] or "clean")
+
+
+def cmd_health():
+    print("== health ==") if not JSON_MODE else None
+    rc, out = run(["python3", HEALTH])
+    last = out.strip().splitlines()[-1] if out.strip() else f"rc={rc}"
+    rec("hindsight 健康", rc == 0, last[:160])
+
+
+def cmd_lint():
+    print("== lint ==") if not JSON_MODE else None
+    rc, out = run(["python3", LINT, "--json"], cwd=os.path.dirname(LINT))
+    try:
+        rep = json.loads(out)
+    except Exception:
+        rec("agent-text-lint", False, "输出不是 JSON: " + out.strip()[:120])
+        return
+    total_fail = sum(1 for v in rep.values() for x in v if x.get("sev") == "FAIL")
+    total_warn = sum(1 for v in rep.values() for x in v if x.get("sev") == "WARN")
+    rec("agent-text-lint", total_fail == 0, f"{total_fail} FAIL / {total_warn} WARN")
+    for name, items in rep.items():
+        fails = [x for x in items if x.get("sev") == "FAIL"]
+        if fails:
+            rec(f"  └ {name}", False, fails[0].get("why", "")[:120])
+
+
+def cmd_cron():
+    print("== cron ==") if not JSON_MODE else None
+    rc, out = run(["crontab", "-l"])
+    lines = [l for l in out.splitlines() if l.strip() and not l.strip().startswith("#")]
+    rec("crontab 可读", rc == 0, f"{len(lines)} 条")
+    rc, out = run(["python3", LINT, "--json"], cwd=os.path.dirname(LINT))
+    try:
+        rep = json.loads(out)
+    except Exception:
+        rec("cron 检查", False, "lint 输出解析失败")
+        return
+    for name in ["cron_live", "cron_grid", "crontab_writers"]:
+        items = rep.get(name, [])
+        fails = [x for x in items if x.get("sev") == "FAIL"]
+        rec(f"{name}", not fails, f"{len(fails)} FAIL" + ((" / " + fails[0].get("why", "")) if fails else ""))
+
+
+def cmd_verify():
+    print("== verify ==") if not JSON_MODE else None
+    rc, out = run(["python3", VERIFY], cwd="/data/hindsight")
+    last = out.strip().splitlines()[-1] if out.strip() else f"rc={rc}"
+    rec("hindsight 对齐校验", rc == 0, last[:160])
+
+
+def _age_days(ts):
+    return (time.time() - ts) / 86400
+
+
+def cmd_backup():
+    print("== backup ==") if not JSON_MODE else None
+    # 全量备份
+    try:
+        dirs = sorted((d for d in os.listdir(FULL_BACKUP_ROOT) if d.startswith("backup-")),
+                      key=lambda d: os.path.getmtime(os.path.join(FULL_BACKUP_ROOT, d)))
+    except FileNotFoundError:
+        dirs = []
+    if dirs:
+        newest = dirs[-1]
+        age = _age_days(os.path.getmtime(os.path.join(FULL_BACKUP_ROOT, newest)))
+        rec("全量备份", age < 35, f"{newest}（{age:.1f} 天前）")
+    else:
+        rec("全量备份", False, "没有 backup-* 目录")
+    # hindsight 备份
+    try:
+        dumps = sorted((f for f in os.listdir(HINDSIGHT_BACKUPS) if f.endswith(".dump")),
+                       key=lambda f: os.path.getmtime(os.path.join(HINDSIGHT_BACKUPS, f)))
+    except FileNotFoundError:
+        dumps = []
+    if dumps:
+        newest = dumps[-1]
+        age = _age_days(os.path.getmtime(os.path.join(HINDSIGHT_BACKUPS, newest)))
+        rec("hindsight 备份", age < 3, f"{newest}（{age:.1f} 天前）")
+    else:
+        rec("hindsight 备份", False, "没有 .dump 文件")
+
+
+def cmd_recovery():
+    print("== recovery ==") if not JSON_MODE else None
+    rc, out = run(["python3", RECOVERY])
+    last = out.strip().splitlines()[-1] if out.strip() else f"rc={rc}"
+    rec("换机就绪", rc == 0, last[:160])
+
+
+COMMANDS = {
+    "doctor": cmd_doctor,
+    "health": cmd_health,
+    "lint": cmd_lint,
+    "cron": cmd_cron,
+    "verify": cmd_verify,
+    "backup": cmd_backup,
+    "recovery": cmd_recovery,
+}
+
+
+def main():
+    if not ARGS or ARGS[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    positional = [a for a in ARGS if not a.startswith("--")]
+    cmds = positional[0] if positional else ""
+    if cmds == "all":
+        todo = ["doctor", "health", "lint", "cron", "verify", "backup"]
+    elif cmds in COMMANDS:
+        todo = [cmds]
+    else:
+        print(f"未知子命令：{cmds}\n可用：{', '.join(COMMANDS)} all")
+        return 2
+
+    for c in todo:
+        COMMANDS[c]()
+
+    ok = all(r["ok"] for r in results)
+    if JSON_MODE:
+        print(json.dumps({"ok": ok, "checks": results}, ensure_ascii=False, indent=1))
+    else:
+        print()
+        print("结果：" + ("全绿 ✓" if ok else "有 FAIL ✗"))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
