@@ -1,0 +1,39 @@
+{
+  "title": "会话污染 / 何时开新会话 / 什么该写进记忆：大厂 Agent 负责人观点调研",
+  "phase": "最终",
+  "landed": true,
+  "claims": [
+    {
+      "claim": "报告已落盘，三个问题各有独立章节",
+      "evidence": [
+        {"type": "file_exists", "path": "/root/Hermes-Agent-Memory/reports/context-memory-research-20261228/REPORT.md"},
+        {"type": "content_has", "path": "/root/Hermes-Agent-Memory/reports/context-memory-research-20261228/REPORT.md", "must_contain": "## 2. 什么情况算「会话污染」"},
+        {"type": "content_has", "path": "/root/Hermes-Agent-Memory/reports/context-memory-research-20261228/REPORT.md", "must_contain": "## 3. 什么时候应该开新会话"},
+        {"type": "content_has", "path": "/root/Hermes-Agent-Memory/reports/context-memory-research-20261228/REPORT.md", "must_contain": "## 4. 什么内容应该被写进记忆文档"}
+      ]
+    },
+    {
+      "claim": "一手来源原文已抓取落盘（不少于 15 篇）",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "test \"$(ls /root/Hermes-Agent-Memory/reports/context-memory-research-20261228/sources/*.txt | wc -l)\" -ge 15", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "关键引文与原文一致（Anthropic 的污染定义、新任务开新会话法则、Claude Code 记忆四类）",
+      "evidence": [
+        {"type": "content_has", "path": "/root/Hermes-Agent-Memory/reports/context-memory-research-20261228/sources/claude-multiagent-when.txt", "must_contain": "When an agent's context accumulates information from one subtask that is irrelevant to subsequent subtasks, context pollution occurs"},
+        {"type": "content_has", "path": "/root/Hermes-Agent-Memory/reports/context-memory-research-20261228/sources/claude-session-mgmt.txt", "must_contain": "when you start a new task, you should also start a new session"},
+        {"type": "content_has", "path": "/root/Hermes-Agent-Memory/reports/context-memory-research-20261228/sources/cc-memory.txt", "must_contain": "user: your role, expertise, and working preferences"}
+      ]
+    },
+    {
+      "claim": "报告引用的关键来源页面实测可访问（HTTP 200）",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "test \"$(curl -s -o /dev/null -w '%{http_code}' -L https://research.trychroma.com/context-rot)\" = 200", "expect_rc": 0},
+        {"type": "cmd_rc", "cmd": "test \"$(curl -s -o /dev/null -w '%{http_code}' -L https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\" = 200", "expect_rc": 0},
+        {"type": "cmd_rc", "cmd": "test \"$(curl -s -o /dev/null -w '%{http_code}' -L https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context)\" = 200", "expect_rc": 0},
+        {"type": "cmd_rc", "cmd": "test \"$(curl -s -o /dev/null -w '%{http_code}' -L https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory)\" = 200", "expect_rc": 0}
+      ]
+    }
+  ]
+}
