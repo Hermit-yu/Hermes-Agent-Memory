@@ -48,7 +48,14 @@ metadata:
 4. **验证**：错误短语计数为 0；`recall.py` 复测前几条是正确版本。更正语境里提到旧值的行（「此前记为…」「不是…」）可以留。
 5. **坑**：`hindsight_retain` 的更正有时会被**追加到原错条文本后面**（变成「错内容 + 更正」），所以更正后仍要删掉那条错条，保留独立的更正条。只删明确错误的；正确的同义重复（同事实不同表述）不算错误，不删。
 
-来源白名单：`memory / user / ledger / skill / wiki-query / doc-verified`。自测必须 `gate.py --selftest` 17/17 通过（每条规则都能在坏样本上开火）。
+来源白名单：`memory / user / ledger / skill / wiki-query / doc-verified`。自测必须 `gate.py --selftest` 19/19 通过（每条规则都能在坏样本上开火；新增规则要同时加夹具）。
+
+## 编辑常驻记忆（MEMORY.md / USER.md）的坑
+
+- **条目靠独占一行的 `§` 切分**：上一行若没有换行结尾，`§` 会黏在行尾，新条目被并进上一条、ingest 里根本不出现。追加后必须 `re.split(r"^§\s*$", text, flags=re.M)` 数条目数确认。
+- **上限是字符数不是字节数**：`memory_char_limit` 按 `len(text)` 算，`wc -c` 是字节（中文 3 字节）。算占用率用字符，用字节会虚报 2–3 倍。
+- **改完要重跑 ingest 并复验**（`ingest.py` → `recall.py` 看 top1），Hindsight 是派生库；同时注意报告/审计文本里提到旧值会被当成新条目灌进来，按流水账删掉。
+- 体检 → 落实的完整顺序与清理脚本见 `references/memory-audit.md`。
 
 **LLM-Wiki 侧同一条铁律由它自己的每周 Lint 强制**（`wiki-每周Lint审计` cron）：缺 frontmatter、无来源、单源却标高置信度的页会被审计出来。
 

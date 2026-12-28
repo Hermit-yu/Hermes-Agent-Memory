@@ -105,3 +105,18 @@ hermes --version                         # 真实版本
 
 `scripts/memory_audit_scan.py`（本 skill 内）：跑一遍输出 total / 旧值 / 流水账 / 重复组 /
 死项目 计数，以及 `recall.py` 的 top1。先跑它定范围，再按上面的 SQL 逐类细查。
+
+## 落实（audit → fix）：顺序与坑
+
+顺序：**P0 过期断言 → P1 存量清理 → P2 常驻瘦身 → 长效（写进 gate）**。每步都要有实测复验（计数 + `recall.py` top1），不能只看脚本输出。
+
+1. **先备份再删，备份放 `/root/backup/memory-cleanup-<date>/`，不进 git 仓库**——一份 700KB 的全量快照会把仓库永久撑大。备份按阶段分文件（`backup-<phase>.jsonl`），回滚按 id 灌回。
+2. **清理脚本分四段**（`cleanup.py p0|dedupe|logs|dead [--dry-run]`，每次 apply 前自动追加备份）：
+   - **p0 过期断言**：`text LIKE '%旧值%' AND NOT LIKE '%新值%'`，再叠加关键词（上限/配置键）过滤，避开「此前记为…」这类更正语境。
+   - **dedupe 不能只按前 26 字分组**——同前缀里很多是不同事实。用「规范化文本（只留字母数字汉字）前 14 字」分组 + `difflib.SequenceMatcher` 相似度 ≥0.7 才删，组内留最长那条。实测阈值 0.8 只删 36 条，0.7 删 182 条（0.7–0.8 区间全是同一事实的改写）。
+   - **logs**：`交付自验|验证结果|check.sh|go test|提交 <sha>|HTTPS 200` 命中、且开头无「规则/必须/禁止/一律/不要/坑/教训/根因」才删（那是经验，不是流水账）。
+   - **dead**：复用 gate 的 `DEAD_PROJ` / `TOMB_MARK`。
+3. **删完必须重跑 ingest 并复验**：Hindsight 是派生库，MEMORY.md 改过之后 ingest 会重新灌（这是对的）；但要再查一遍旧值计数——**审计/汇报文本里提到旧值，会被当成新条目灌进来**（例：「删了 25000 的 11 条」）。这类过程记录按流水账删掉。
+4. **MEMORY.md 追加条目的分隔符坑**：条目靠独占一行的 `§` 切分；上一行若没有换行结尾，`§` 会黏在行尾，新条目被并进上一条、ingest 里根本不出现。改完用 `re.split(r'^§\s*$', text, flags=re.M)` 数条目数确认。
+5. **上限是字符数不是字节数**：`memory_char_limit` 按 `len(text)` 算，`wc -c` 是字节（中文 3 字节）。算占用率用字符；用字节算会虚报 2–3 倍。
+6. **长效**：把这次判定的规则写进 `gate.py`（如 G8），selftest 加夹具跑通，再同步 wiki 页与 skill；下次 ingest 才自动拦。
