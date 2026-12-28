@@ -54,6 +54,12 @@ def head_sha(repo):
 
 def cmd_add(a):
     sha = head_sha(a.repo) if a.sha == "HEAD" else a.sha
+    if sha != "HEAD" and len(sha) < 40:
+        # 短 sha 归一化成完整 sha（check 按完整 sha 比对）
+        p = subprocess.run(["git", "-C", a.repo, "rev-parse", "--verify", sha],
+                           capture_output=True, text=True)
+        if p.returncode == 0:
+            sha = p.stdout.strip()
     if a.verdict not in VERDICTS:
         raise SystemExit(f"verdict 只能是 {'/'.join(VERDICTS)}")
     if not os.path.exists(a.evidence):
