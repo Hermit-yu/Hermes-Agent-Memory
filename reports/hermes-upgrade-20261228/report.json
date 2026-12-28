@@ -1,0 +1,58 @@
+{
+  "title": "Hermes Agent 升级 v1.0.8+35 → v1.1.2（2026-12-28）",
+  "phase": "最终",
+  "landed": true,
+  "claims": [
+    {
+      "claim": "当前运行版本为 v1.1.2，commit d8778557d325",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "hermes --version 2>/dev/null | grep -q 'v1.1.2 (2026.9.24)'", "expect_rc": 0},
+        {"type": "content_has", "path": "/root/.hermes/logs/update.log", "must_contain": "Update complete! (v1.0.8+35.g37ed0a6.dirty → v1.1.2)"}
+      ]
+    },
+    {
+      "claim": "网关已在 17:46:44 重启并加载新代码",
+      "evidence": [
+        {"type": "content_has", "path": "/root/.hermes/logs/gateway.log", "must_contain": "2026-12-28 17:46:44,696 INFO gateway.run: Starting Hermes Gateway..."}
+      ]
+    },
+    {
+      "claim": "智妍的工具箱 control-vps all 全绿",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "control-vps all 2>&1 | grep -q '结果：全绿'", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "14 个 hermes 定时任务在升级后完整保留",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "test \"$(hermes cron list 2>/dev/null | grep -cE '^[[:space:]]*[0-9a-f]{12}')\" -eq 14", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "自定义的 25000 字符记忆上限在升级后仍然生效（配置 + 代码默认值）",
+      "evidence": [
+        {"type": "content_has", "path": "/root/.hermes/config.yaml", "must_contain": "memory_char_limit: 25000"},
+        {"type": "content_has", "path": "/root/.hermes/hermes-agent/hermes_cli/config_defaults.py", "must_contain": "\"memory_char_limit\": 25000"}
+      ]
+    },
+    {
+      "claim": "没有来自 skills.sh / ClawHub 的技能，技能源移除不影响本机",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "! hermes skills list 2>/dev/null | grep -qiE 'clawhub|skills\\.sh'", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "三个自定义 profile 仍在，配置格式已自动迁移 v60→v61",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "test \"$(ls -d /root/.hermes/profiles/*/ 2>/dev/null | wc -l)\" -eq 3", "expect_rc": 0},
+        {"type": "content_has", "path": "/root/.hermes/logs/update.log", "must_contain": "Profile 'cto-zhiyan': config format updated (v60 → v61)"}
+      ]
+    },
+    {
+      "claim": "升级标记文件已清理，没有残留进行中状态",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "test ! -e /root/.hermes/.hermes-update-in-progress", "expect_rc": 0}
+      ]
+    }
+  ]
+}
