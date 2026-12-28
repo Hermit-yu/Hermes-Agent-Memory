@@ -177,3 +177,4 @@ docker exec -i hindsight-db pg_restore -U hindsight_user -d hindsight_db --clean
 - **recall 排序乱/什么都相关**：相关度看 `scores.semantic`（`final` 被关键词加成后全 ≥1.0，没区分度）；embedding 必须是 bge-small-zh。
 - **recall 一次返回上百条**：服务端不认 `limit`，只能客户端截断。
 - **容器 OOM**：模型加载占约 700MB，机器需 ≥2GB 空闲。
+- **API 不可达 URLError（2026-12-28）**：hindsight-app 的 compose 里原本**没有 `restart:` 策略**（db 有 `restart: always`，app 没有），容器在 03:30 左右停掉后一直没起来，03:32 增量入库 5 块全部 `Connection refused` 落 pending。已补 `restart: unless-stopped`（12-28 09:45）+ 重建容器；`hindsight-daily.sh` 加了探活自愈：`curl .../stats` 不通 → `docker compose up -d` → 等最多 60s。判断法：`curl -sf localhost:8888/v1/default/banks/zhiyan-mem/stats` 返回 200 才算活。**改 compose 前先备份**（`.bak-<日期>`）。
