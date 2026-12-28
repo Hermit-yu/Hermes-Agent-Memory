@@ -1,0 +1,43 @@
+{
+  "title": "记忆内容体检（按调研标准）：现有记忆需要优化的部分",
+  "phase": "最终",
+  "landed": true,
+  "claims": [
+    {
+      "claim": "体检报告已落盘，含高/中/低三档与数字总表",
+      "evidence": [
+        {"type": "file_exists", "path": "/root/Hermes-Agent-Memory/reports/memory-audit-20261228/REPORT.md"},
+        {"type": "content_has", "path": "/root/Hermes-Agent-Memory/reports/memory-audit-20261228/REPORT.md", "must_contain": "## 2. 高优先级：会直接导致答错"},
+        {"type": "content_has", "path": "/root/Hermes-Agent-Memory/reports/memory-audit-20261228/REPORT.md", "must_contain": "## 6. 数字总表"}
+      ]
+    },
+    {
+      "claim": "实测：Hindsight 有 11 条 25000 旧上限断言，且召回排第一（0.83）",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "cd /data/hindsight && python3 /root/Hermes-Agent-Memory/reports/memory-audit-20261228/check.py", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "MEMORY.md 版本检查 cron 时间自相矛盾（L31 写 11:00，L61 写 每月1号，实测周一 10:10）",
+      "evidence": [
+        {"type": "content_has", "path": "/root/.hermes/memories/MEMORY.md", "must_contain": "每周一 11:00 cron 1722e4088637"},
+        {"type": "content_has", "path": "/root/.hermes/memories/MEMORY.md", "must_contain": "10:10 hermes 版本检查(每月1号)"},
+        {"type": "cmd_rc", "cmd": "hermes cron list 2>/dev/null | grep -A2 '1722e4088637' | grep -q '10 10 \\* \\* 1'", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "MEMORY.md 含两条已下线项目的运维细节（L11 云瞳面板拓扑、L13 云瞳 AI）",
+      "evidence": [
+        {"type": "content_has", "path": "/root/.hermes/memories/MEMORY.md", "must_contain": "云瞳面板伺服拓扑"},
+        {"type": "content_has", "path": "/root/.hermes/memories/MEMORY.md", "must_contain": "云瞳 AI 已接真模型 agnes"}
+      ]
+    },
+    {
+      "claim": "MEMORY.md L69 工具箱条目与 wiki 页 entities/zhiyan-toolbox.md 重复",
+      "evidence": [
+        {"type": "content_has", "path": "/root/.hermes/memories/MEMORY.md", "must_contain": "智妍的工具箱（2026-12-28，按土豆姐方法论 P0 落地）"},
+        {"type": "file_exists", "path": "/data/Hermes-Agent-KnowledgeBase/wiki/entities/zhiyan-toolbox.md"}
+      ]
+    }
+  ]
+}
