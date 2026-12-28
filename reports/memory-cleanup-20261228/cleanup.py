@@ -23,7 +23,7 @@ for line in open('/data/hindsight/.env'):
         k, v = line.strip().split('=', 1)
         ENV[k] = v.strip().strip('"').strip("'")
 
-OUT_DIR = '/root/Hermes-Agent-Memory/reports/memory-cleanup-20261228'
+OUT_DIR = '/root/backup/memory-cleanup-20261228'
 PSQL = ['docker', 'exec', '-e', f"PGPASSWORD={ENV.get('HINDSIGHT_DB_PASSWORD','')}",
         'hindsight-db', 'psql', '-U', ENV.get('HINDSIGHT_DB_USER', 'hindsight_user'),
         '-d', ENV.get('HINDSIGHT_DB_NAME', 'hindsight_db'), '-t', '-A', '-F', '\x1f']

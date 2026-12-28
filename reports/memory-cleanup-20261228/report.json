@@ -1,0 +1,48 @@
+{
+  "title": "记忆体检落实回执：P0/P1/P2/长效 全部执行",
+  "phase": "最终",
+  "landed": true,
+  "claims": [
+    {
+      "claim": "回执报告已落盘，四段齐全",
+      "evidence": [
+        {"type": "file_exists", "path": "/root/Hermes-Agent-Memory/reports/memory-cleanup-20261228/REPORT.md"},
+        {"type": "content_has", "path": "/root/Hermes-Agent-Memory/reports/memory-cleanup-20261228/REPORT.md", "must_contain": "### P0 过期断言"},
+        {"type": "content_has", "path": "/root/Hermes-Agent-Memory/reports/memory-cleanup-20261228/REPORT.md", "must_contain": "### 长效：把规矩写进代码"}
+      ]
+    },
+    {
+      "claim": "Hindsight 清理到位：总量 1,820，过期 25000 断言 0 条，过期 11:00 cron 0 条",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "python3 /root/Hermes-Agent-Memory/reports/memory-cleanup-20261228/check.py", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "gate 新增 G8 且 selftest 19/19 通过",
+      "evidence": [
+        {"type": "content_has", "path": "/root/.hermes/scripts/hindsight/gate.py", "must_contain": "G8 任务流水账"},
+        {"type": "cmd_rc", "cmd": "cd /root/.hermes/scripts/hindsight && python3 gate.py --selftest 2>&1 | grep -q '19/19'", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "MEMORY.md 已修正版本检查时间并新增「会话与记忆规矩」",
+      "evidence": [
+        {"type": "content_has", "path": "/root/.hermes/memories/MEMORY.md", "must_contain": "每周一 10:10 cron 1722e4088637"},
+        {"type": "content_has", "path": "/root/.hermes/memories/MEMORY.md", "must_contain": "会话与记忆规矩（2026-12-28 调研立"}
+      ]
+    },
+    {
+      "claim": "删除前都有回滚备份",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "test -f /root/backup/memory-cleanup-20261228/backup-p0.jsonl && test -f /root/backup/memory-cleanup-20261228/backup-dedupe.jsonl && test -f /root/backup/memory-cleanup-20261228/backup-logs.jsonl && test -f /root/backup/memory-cleanup-20261228/backup-memory_units.jsonl", "expect_rc": 0}
+      ]
+    },
+    {
+      "claim": "control-vps all 全绿，wiki lint OK",
+      "evidence": [
+        {"type": "cmd_rc", "cmd": "cd /root && control-vps all 2>&1 | grep -q '结果：全绿'", "expect_rc": 0},
+        {"type": "cmd_rc", "cmd": "cd /data/Hermes-Agent-KnowledgeBase/wiki && python3 /root/.hermes/skills/research/llm-wiki/scripts/lint_wiki.py 2>&1 | grep -q 'LINT OK'", "expect_rc": 0}
+      ]
+    }
+  ]
+}
