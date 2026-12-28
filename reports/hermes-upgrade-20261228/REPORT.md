@@ -51,7 +51,7 @@
 
 ## 四、建议
 
-1. 关掉 `display.prompt_suggestions`（每条建议多一次模型请求，Telegram 场景无收益）。
+1. `display.prompt_suggestions` **不用关**：它只在有输入框的界面（cli / tui / desktop）生效——回复后在输入框里用淡字猜你下一句，按 Tab 接受。源码 `agent/prompt_suggestion.py` 的 `_COMPOSER_PLATFORMS = {"cli","tui","desktop"}`，Telegram 会话直接被跳过，不产生任何额外请求。（初版报告里「关掉省请求」的建议有误，已更正。）
 2. `cron.proactive` 可视需要保留（会主动建议定时任务）。
 3. 下次升级预计耗时按 45 分钟留窗口；更新时网关会等当前会话空闲才重启，本次 drain 被中断不影响功能。
 
