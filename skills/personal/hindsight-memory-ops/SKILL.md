@@ -14,7 +14,7 @@ metadata:
 
 ## 铁律：只收「重要且有实际作用」的内容（入库前必须过质量门）
 
-**每条候选内容必须先过 `/root/.hermes/scripts/hindsight/gate.py` 的质量门（G1–G6），`ACCEPT` 才允许 retain，`REJECT` 连同理由写入 `/root/.hermes/hindsight/rejects.jsonl` 日志，禁止直接入库。**
+**每条候选内容必须先过 `/root/.hermes/scripts/hindsight/gate.py` 的质量门（G1–G8），`ACCEPT` 才允许 retain，`REJECT` 连同理由写入 `/root/.hermes/hindsight/rejects.jsonl` 日志，禁止直接入库。**
 
 | 规则 | 要求 |
 |---|---|
@@ -25,8 +25,11 @@ metadata:
 | G5 | 不含密钥（sk-/ghp_/PRIVATE KEY/password=） |
 | G6 | 有实际作用（含命令、路径、规则词、坑/教训/步骤/为什么） |
 | G7 | 非已下线项目内容（云瞳/橘猫/KPanel/167 已停：除墓碑和跨项目教训外一律拒） |
+| G8 | 非任务流水账（交付自验/验证结果/含 commit sha/check.sh/go test/HTTPS 200 这类一次性过程记录拒收；带「规则/教训/坑/根因」的经验保留） |
 
 **G7 判定**：`DEAD_PROJ`（云瞳|yuntong|橘猫|orangecat|KPanel|PanelLite|167）命中 且 无 `TOMB_MARK`（全拆/已过期/仅遗留/另改 DNS/只蒸馏/坑及解法/教训/复犯…）→ REJECT。墓碑和跨项目教训（如 ufw canary 教训、AGPL 只蒸馏思想、ANSI/OSC 三坑）必须放行。
+
+**G8 判定**（2026-12-28 加）：`LOG_MARK`（交付自验|验证结果|check.sh|go test|提交 <sha>|HTTPS 200|已推送|全绿）命中 且 无 `KEEP_MARK`（规则|必须|禁止|一律|不要|坑|教训|根因|为什么）→ REJECT。理由：调研结论「不写一次性/短期内容」，任务流水账进长期库只会稀释召回。
 
 **关键词规则的英文误命中（踩过）**：中文文本里的技术术语会吃进裸英文子串——`UI` 命中 `QUIC`（曾误伤 139 隧道条目），`167` 靠**文档级**匹配误伤「139 hysteria2 UDP 57689」条目（其所属文档含「167 enable」教训）。写法：①英文 token 带词界或上下文（`\b167\b`、`UI[ \t]*对齐`），别用裸短英文词（UI/IO/IP）；②关键字匹配尽量落在**单元文本**上，别用文档级兜底——文档含关键词不代表每个单元都该判死，宁可漏不可误删（漏了下次 dry-run 还能抓，误删要回滚）。
 
@@ -134,11 +137,12 @@ curl -s -X POST "$API/banks/zhiyan-mem/memories/recall" \
 
 | 脚本 | 用途 |
 |---|---|
-| `~/.hermes/scripts/hindsight/gate.py` | 质量门（G1–G7，`--selftest` 17/17） |
+| `~/.hermes/scripts/hindsight/gate.py` | 质量门（G1–G8，`--selftest` 19/19） |
 | `~/.hermes/scripts/hindsight/ingest.py` | 增量入库（`--dry-run` 预演） |
 | `~/.hermes/scripts/hindsight/health.py` | 健康门（API+节点+verify+增量时效） |
 | `~/.hermes/scripts/hindsight/recall.py` | 召回入口（semantic ≥0.45） |
 | `~/.hermes/scripts/hindsight/prune_dead.py` | 已下线项目存量清理（G7，--dry-run 先看） |
+| `reports/memory-cleanup-20261228/cleanup.py p0|dedupe|logs|dead [--dry-run]` | 存量清理：过期断言 / 近重复 / 流水账 / 死项目（每次 apply 先备份 JSONL） |
 | `ingest_batch.py [start] [end]` | 批量入库，自适应降级 |
 | `retry_missing.py` | 补灌缺失，单条重试 |
 | `dedupe_hindsight.py [--apply] [--near]` | 去重 |

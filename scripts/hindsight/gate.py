@@ -42,6 +42,11 @@ TOMB_MARK = re.compile(r"(全拆|已拆|拆除|无实物|仅遗留|尚未下线|
                        r"只做思想级蒸馏|AGPL 不抄|坑及解法|准则|原则|蒸馏成|教训|复犯|指纹对齐|注释名不可靠|"
                        r"无活跃|已移除|已删除|备份留|留存经验)")
 
+# G8：任务流水账（一次性的过程记录）不进长期库。2026-12-28 调研标准：不写一次性/短期内容。
+# 「教训/规则/坑」开头的日志保留（那是经验，不是流水账）。
+LOG_MARK = re.compile(r"(交付自验|验证结果|check\.sh|go test|提交\s*[0-9a-f]{7}|HTTPS\s*200|已推送|全绿|自验结果)")
+KEEP_MARK = re.compile(r"(规则|必须|禁止|一律|不要|坑|教训|根因|为什么)")
+
 
 def judge(item: dict) -> tuple[str, str]:
     """返回 (ACCEPT|REJECT, 理由)。"""
@@ -75,6 +80,10 @@ def judge(item: dict) -> tuple[str, str]:
     if DEAD_PROJ.search(text) and not TOMB_MARK.search(text):
         return "REJECT", "G7 已下线项目的内容（云瞳/橘猫/KPanel/167 已停，细节不再有用）"
 
+    # G8：任务流水账（一次性过程记录）不进长期库
+    if LOG_MARK.search(text) and not KEEP_MARK.search(text):
+        return "REJECT", "G8 任务流水账（一次性过程记录，长期库不收）"
+
     if not has_action:
         return "REJECT", "G6 没有实际作用（无命令/路径/规则/坑/步骤）"
 
@@ -100,6 +109,9 @@ FIXTURES = [
     ({"text": "准则：方法论/流程/架构类准则默认蒸馏成跨项目底层 skill；KPanel 只做思想级蒸馏，因 AGPL 不抄代码、字段名、JSON shape 或文档措辞。只有项目专属不变量才下沉到项目内，不要锁进单项目。", "source": "memory", "ref": "MEMORY.md#5"}, "ACCEPT"),
     ({"text": "167 服务器已过期不续费，其上服务全部停用，不要再尝试登录或部署。", "source": "memory", "ref": "MEMORY.md#8"}, "ACCEPT"),
     ({"text": "规则：改 cron 必须用 `crontab -l` 合并式，禁整表替换。", "source": "memory", "ref": ""}, "G1"),
+    # —— G8 夹具（2026-12-28 记忆体检后新增：流水账不进长期库）——
+    ({"text": "2026-11-15 验证结果：全量 go test 绿、check.sh 8/8、HTTPS 200，全部通过可以交付了。", "source": "ledger", "ref": "LEDGER.md#60"}, "G8"),
+    ({"text": "教训：改 cron 必须用 `crontab -l` 合并式，禁整表替换；12-25 因整表替换丢了 7 条，commit 601990e 已修。", "source": "memory", "ref": "MEMORY.md#cron"}, "ACCEPT"),
 ]
 
 

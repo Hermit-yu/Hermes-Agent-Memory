@@ -66,5 +66,6 @@ hindsight 记忆系统（12-25 接入，skill=hindsight-memory-ops）：质量�
 §
 Hindsight 清理规则（2026-12-28 哥哥令）：发现旧版本/不正确/与事实不符的记忆条目直接删除（不等确认），同时修源头（MEMORY.md / 文档原文 / ingest-state 哈希），否则下次入库会再进来。已删 4 条 toolbox 错误记忆（归属写成土豆姐、路径写成 /root/.hermes/scripts/control-vps）。
 §
-Hermes v1.1.2 升级（2026-12-28，43 分钟，commit d8778557d325，stable 通道）：报告 reports/hermes-upgrade-20261228/（commit c8f9d59，更正 a3b4e3c）；网关等会话空闲才自重启，留 .git/hermes-update.lock（flock 无害）。v1.1.0 默认值：cron.proactive=true、lsp.enabled=false、终端命令不再看到 HERMES/插件密钥（需 terminal.env_passthrough）；prompt_suggestions 只对 cli/tui/desktop 生效，Telegram 跳过（已设 false）。§
+Hermes v1.1.2 升级（2026-12-28，43 分钟，commit d8778557d325，stable 通道）：报告 reports/hermes-upgrade-20261228/（commit c8f9d59，更正 a3b4e3c）；网关等会话空闲才自重启，留 .git/hermes-update.lock（flock 无害）。v1.1.0 默认值：cron.proactive=true、lsp.enabled=false、终端命令不再看到 HERMES/插件密钥（需 terminal.env_passthrough）；prompt_suggestions 只对 cli/tui/desktop 生效，Telegram 跳过（已设 false）。
+§
 会话与记忆规矩（2026-12-28 调研立，报告 reports/context-memory-research-20261228/）：①换任务就开新会话；同一任务被纠正两次还错也重开，先写 brief。②下一步噪声大（批量抓取/长命令）派子任务，只要结论。③记忆只写「下次还会用、现在不写就丢」：user/feedback/project/reference 四类；不写代码能推出来的、已写过的、会过期的、一次性的。④写规则要带「怎么知道它成立」。⑤错的记忆会被每个新会话读到，发现就删并修源头。
