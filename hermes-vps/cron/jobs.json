@@ -224,15 +224,15 @@
       "schedule_display": "0 7 * * *",
       "repeat": {
         "times": null,
-        "completed": 19
+        "completed": 20
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-10T16:37:39.648011+08:00",
-      "next_run_at": "2026-12-29T07:00:00+08:00",
-      "last_run_at": "2026-12-28T07:02:49.090700+08:00",
+      "next_run_at": "2026-12-30T07:00:00+08:00",
+      "last_run_at": "2026-12-29T07:00:45.427031+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -251,15 +251,15 @@
       "enabled_toolsets": null,
       "workdir": "/data/Hermes-Agent-KnowledgeBase",
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T07:00:00+08:00",
-        "dispatched_at": "2026-12-28T07:00:59.407522+08:00",
-        "lateness_seconds": 59.4,
+        "scheduled_at": "2026-12-29T07:00:00+08:00",
+        "dispatched_at": "2026-12-29T07:00:17.501440+08:00",
+        "lateness_seconds": 17.5,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": false,
       "canonical_completions": [
-        "04e350fe7fdb47ab8beb441b1fb8bce9"
+        "ee06655fbd3d4370b201173785a109d5"
       ]
     },
     {
@@ -542,15 +542,15 @@
       "schedule_display": "0 9 * * *",
       "repeat": {
         "times": null,
-        "completed": 19
+        "completed": 20
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-11T08:04:06.731376+08:00",
-      "next_run_at": "2026-12-29T09:00:00+08:00",
-      "last_run_at": "2026-12-28T09:14:28.989352+08:00",
+      "next_run_at": "2026-12-30T09:00:00+08:00",
+      "last_run_at": "2026-12-29T09:06:57.342519+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -565,15 +565,15 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T09:00:00+08:00",
-        "dispatched_at": "2026-12-28T09:00:59.412790+08:00",
-        "lateness_seconds": 59.4,
+        "scheduled_at": "2026-12-29T09:00:00+08:00",
+        "dispatched_at": "2026-12-29T09:00:17.502890+08:00",
+        "lateness_seconds": 17.5,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": false,
       "canonical_completions": [
-        "fe764b963ccc4eefa137d7b91cdf9e26"
+        "a7d701c9b8ef45ebba1f35033ac4dff3"
       ]
     },
     {
@@ -847,5 +847,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-29T03:31:15.287251+08:00"
+  "updated_at": "2026-12-29T09:06:58.851527+08:00"
 }

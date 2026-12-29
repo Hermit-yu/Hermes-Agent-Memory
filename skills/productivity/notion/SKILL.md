@@ -438,6 +438,10 @@ Headings 5/6 collapse to H4. Multiple `>` lines render as separate quote blocks 
 | One-off API exploration | `ntn api ...` | curl |
 | Build a sync / webhook / agent tool hosted by Notion | `ntn workers ...` | WSL2 + `ntn workers ...` |
 
+## Public pages shared by link (no token)
+
+A public `notion.so/<id>` link has no integration token and the official API returns 404. Read it through the web app's anonymous private API (`loadPageChunk`, `getSignedFileUrls`, `collection_view.page_sort`, CRDT title decoding) — full recipe and payloads in [references/public-page-private-api.md](references/public-page-private-api.md). Do not try to parse the HTML or drive a headless browser for it; the page is client-rendered and can hang the browser.
+
 ## Notes
 
 - Page/database IDs are UUIDs (with or without dashes — both accepted).

@@ -118,12 +118,13 @@ for f in <待删文件...>; do [ -e "$f" ] && echo "❌ 仍存在 $f" || echo "�
 8. **无轮转的日志是最大的持续增长源。** 先 `truncate -s 0`（保留 inode，写它的进程不受影响），再补 `/etc/logrotate.d/` 配置根治。反过来先 `rm` 正在被写入的日志不释放空间（fd 还开着），要重启进程才回收。
 9. **journald 没设 `SystemMaxUse` 就是无限长。** 无上限配置下 `--vacuum-size` 可能 freed 0B，看着像没生效；先在 `/etc/systemd/journald.conf` 写 `SystemMaxUse=200M` 再 `systemctl restart systemd-journald`，用 `journalctl --disk-usage` 复核。
 10. **已拆项目的备份常躺在 `/var/backups/<项目名>/`，不止 `/opt`。** 拆服务时把 `/var/backups` 一起扫（本机拆除面板半年后还留着 1.9G 的 `ocp-panel`/`ocp-agent`）。判死标准同主流程：无 unit、无容器、无 cron、无 /opt 目录。
-11. **包管理器缓存是低风险高收益项。** `~/.hermes/cache/uv`、`~/.hermes/cache/pnpm`、`~/.npm`、`~/go/pkg/mod` 删了只会在下次构建时重新下载，不影响已装好的运行时。清理后要明说"需要时自动重下"，别让用户以为功能被删了。
+11. **包管理器缓存是低风险高收益项。** `~/.hermes/cache/uv`、`~/.hermes/cache/pnpm`、`~/.npm`、`~/go/pkg/mod` 删了只会在下次构建时重新下载，不影响已装好的运行时。清理后要明说"需要时自动重下"，别让用户以为功能被删了。但 pnpm 的**内容寻址 store**（如 `~/.local/share/pnpm`）不是缓存：已装项目的 node_modules 靠硬链指进它，`rm -rf` 会把这些项目直接断链。只跑 `pnpm store prune`（剪掉没被任何项目引用的包）再删，别整目录 rm。
 12. **清完立刻回归全部在线服务，不是只看磁盘。** 容器数/健康状态、每个域名状态码、关键 systemd unit 逐个复验；清理过程中动过 journald 这类系统服务的，还要在它重启后再验一遍。
-13. **当前工作目录被自己删掉，会让后续命令静默失败。** 在 `cd /tmp/x` 里递归删掉 `/tmp/x` 之后，下一条命令的 `getcwd()` 失败（rsync/cp 报 `No such file or directory`，看着像权限问题）。删临时目录前先 `cd` 到稳定目录（`/root`），或删完立刻 `cd` 回来。
+13. **当前工作目录被自己删掉，会让后续命令静默失败。** 在 `cd /tmp/x` 里递归删掉 `/tmp/x` 之后，下一条命令的 `getcwd()` 失败（rsync/cp 报 `No such file or directory`，看着像权限问题）。删临时目录前先 `cd` 到稳定目录（`/root`），或删完立刻 `cd` 回来。同类：清 agent 自己的缓存时别把它的**活临时目录**（如 `~/.hermes/cache/scratch`，常就是当前 shell 的 TMPDIR）一并 `rm -rf`——清完立刻 `mkdir -p` 建回来，否则本 shell 及后续 hermes 调用的 mktemp/临时文件全报 `No such file or directory`。
 14. **递归清临时解压目录时，只删解压出来的那份副本。** 用户上传的源文件在 `~/.hermes/cache/documents/` 下，不要连带清掉；解压副本才放 `/tmp`。
 15. **`/var/lib/docker` 与 `/var/lib/containerd` 常常是同一份数据的两处统计。** `docker info` 显示 `driver-type: io.containerd.snapshotter.v1` 时，镜像层实际存在 containerd 下，两个 `du` 相加会把占用报成两倍（本机显示 7.7G + 13G，实际只有 13G）。判断：`docker info | grep -E 'Docker Root Dir|driver-type'`；回收量用 `docker system df` 复核，不要拿两个 `du` 之和当目标。
 16. **跨分区清理要分分区报数，`df -h /` 不反映 `/data` 的释放。** 删掉 `/data` 下 1.1G 后根分区只多了 1G，因为那是另一块盘。盘点时第 1 步 `df -h / /data` 就是为此；交付时按分区分别列前后对比，否则用户会觉得「清了个寂寞」。
+17. **docker 构建缓存和镜像分开算，`docker builder prune -af` 是零风险项。** `docker system df` 的 Build Cache 行常有一两 G，只影响下次重新构建，不进 A 档直接清就行；但**镜像**（含悬空层）别动——`docker system df` 的 RECLAIMABLE 只代表没被容器引用，不代表不是回滚锚点（如旧 php 镜像）。另：升级前自动生成的 `~/.hermes/state-snapshots/<ts>-pre-update` 是回滚锚点，归 **B 档**要用户拍板，不要当缓存删。
 
 ## Delivery
 

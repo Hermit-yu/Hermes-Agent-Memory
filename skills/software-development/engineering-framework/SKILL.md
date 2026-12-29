@@ -257,3 +257,11 @@ Definition of Ready（未满足不开写）：目标明确、真源已确认、�
 ---
 
 *参考：`references/bash-modular-sysctl.md`（Bash 模块化工程规则、fixture 注入、sysctl 安全顺序、测试覆盖规则）。本次新增内容与 `references/optimization-framework.md` 共存，不复制已有 bash 工程规则。另见 `references/single-binary-spa-deploy.md`（Go 单二进制嵌入前端 SPA + Docker 交付配方,含 go:embed、ServeMux 路由顺序、端口查重与 compose 后台启动要点）、`references/cdp-browser-automation.md`（browser_exec CDP 真机验收配方：文件输入 backendNodeId 链、重部署后 cookie 重注入、陈旧 DOM 重载、JS 转义、磁盘/审计另路验证）、`references/kpanel-theme-palette.md`（KPanel 四主题精确配色 + 暮色映窗经典模式设计语言 + 提取方法，UI 重写蓝本）。*
+
+## 元工具视角（Topbook 蒸馏，2026-12-29）
+
+- **制造工具只看两个目的**：① 是否解决我自己的需求；② 能否锻炼我跟 AI 的协作能力。别被「重复造轮子」吓住——Be the builder, be the first user, sometimes be the only user。
+- **元工具循环**：接收需求 → 采取行动 → 获得反馈 → 重新判断 → 继续行动。人的职责是在循环里保持感知（说清需求、确认它有没有理解、看它做了什么、反馈是什么、判断对不对），不是去读黑箱里的每行代码。
+- **别堆别人的 skill**：skill 会作废，循环里习得的能力才是财富——自建 skill 优先于收集第三方 skill。
+- **立项/保留筛选**：新工具、新 skill 先过两问（解决自己需求？锻炼协作？）；被固化的工具过时了就该拆。
+- 出处：wiki `concepts/meta-tool.md`、`raw/articles/topbook-meta-tool-2026.md`。

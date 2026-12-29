@@ -360,10 +360,10 @@ custom_providers:
       sensenova-6.8-flash-lite: {}
       kimi-k3: {}
       deepseek-flash: {}
-      sensenova-6.8-flash: {}
       glm-5.3: {}
       sensenova-u1.6-lite: {}
       sensenova-6.9-flash: {}
+      sensenova-decision: {}
     models_discovered: true
   - name: Api.agnes-ai.cn
     base_url: https://api.agnes-ai.cn/v1
@@ -380,9 +380,9 @@ custom_providers:
       agnes-sys1-1.0: {}
     models_discovered: true
 fallback_providers:
-  - provider: openrouter
-    model: openrouter/free
-    base_url: https://openrouter.ai/api/v1
+  - provider: Api.agnes-ai.cn
+    model: agnes-3.0-flash
+    base_url: https://api.agnes-ai.cn/v1
     api_mode: chat_completions
 # ── 退避与切换窗口（限流核心旋钮 · agent team 2026-12-11 · L3 已批）──
 # min_switch_reset_seconds=120：主通道声明的 reset 窗口 < 120s 时不切换 fallback，

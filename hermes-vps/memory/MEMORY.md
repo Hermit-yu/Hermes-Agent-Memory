@@ -24,7 +24,7 @@ Skill 表述精简杠杆（writing-for-agents）：description 是常驻指针�
 §
 sn-* SenseNova 技能库（37 skill，源 OpenSenseNova/SenseNova-Skills）：共享 env 在 sn-env/.env 软链各目录（git 里存链接本体 mode 120000，密钥不进 git）；key 复用 HERMES_CUSTOM_APIHUB_AGNES_AI_COM_API_KEY；pip 依赖全装（唯 deepxiv-sdk 失败）；sn-search-image 需 Serper 未配。长线任务（调研→报告→PPT→视频）优先 sn- 流水线。注意：sn- 目录是同步来的，本地改 description 会在下次 sn-update 时被覆盖。
 §
-Hermes 主模型=sensenova-6.9-flash（custom provider token.sensenova.cn/v1，key=HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY，别名 sensenova/-flash/-img 在 config.yaml）。updates.check 必须保持 false：开启时每次 CLI 调用后台 git fetch，42k 提交仓库拖垮整机（hermes --help 120s 超时先例）。每周一 10:10 cron 1722e4088637 只跑 update --check 不自动升级（monitor 脚本，版本变才唤醒）。可免确认直接调 sensenova 接口，出图先小测。
+Hermes 主模型=sensenova-6.9-flash（custom provider token.sensenova.cn/v1，key=HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY，别名 sensenova/-flash/-img 在 config.yaml）；备用 fallback=Api.agnes-ai.cn / agnes-3.0-flash（key=HERMES_CUSTOM_API_AGNES_AI_CN_API_KEY，12-29 实测 live ready 2.2s）。fallback 的 provider 名必须等于 custom_providers.name 否则静默失效，验法=hermes fallback check --live。updates.check 必须保持 false：开启时每次 CLI 调用后台 git fetch，42k 提交仓库拖垮整机（hermes --help 120s 超时先例）。每周一 10:10 cron 1722e4088637 只跑 update --check 不自动升级（monitor 脚本，版本变才唤醒）。可免确认直接调 sensenova 接口，出图先小测。
 §
 网络优化项目交付标准（Network-VNO-AI）：所有功能必须实际运行验证（菜单/CLI/JSON 有效/无机器文/备份回滚/执行报告）并记录真实结果，骨架/桩不算交付；测速真实记录（0 Mbps 也照实记）。文件命名固定 /opt/Network-VNO-AI/。
 §

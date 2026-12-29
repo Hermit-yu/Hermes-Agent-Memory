@@ -32,6 +32,11 @@ Full docs: https://hermes-agent.nousresearch.com/docs/integrations/providers
 Multiple credentials per provider pool and rotate automatically (`hermes auth`).
 Fallback chain when the primary fails: `hermes fallback add|remove|list`.
 
+Fallback pitfalls (verified 2026-12-29):
+- `fallback_providers[].provider` must match a `custom_providers` `name` (lowercased; alias = the raw name). An invented slug like `agnes-ai` resolves to nothing — the entry silently becomes `Unknown provider`, so the whole fallback is dead. `hermes fallback list` still prints it, so only `hermes fallback check --live` proves it works (`ok ok ok ready`).
+- `config.yaml` is locked to file tools; edit list items via `hermes config set fallback_providers.0.provider <name>` (dotted index works for get/set).
+- Edits to `fallback_providers` apply mid-uptime, no gateway restart needed.
+
 ### User-defined model aliases
 
 Work with `/model <name>` in CLI and every gateway platform. Resolved by
