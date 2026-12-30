@@ -33,6 +33,8 @@ Multiple credentials per provider pool and rotate automatically (`hermes auth`).
 Fallback chain when the primary fails: `hermes fallback add|remove|list`.
 
 Fallback pitfalls (verified 2026-12-29):
+- 用户说「加备用模型」时先分清两种：同一 provider 的另一个模型（往 `fallback_providers` 加一条，`provider` 用现有 `custom_providers` 的 name）还是**新 provider**（要先有对应 key，如 `DEEPSEEK_API_KEY` / `GLM_API_KEY` / `KIMI_API_KEY` / `DASHSCOPE_API_KEY` / `GOOGLE_API_KEY`）。先问一句再动手，别默认是前者。
+- 提议候选前先探活：拿该 provider 的凭据打最小 `POST <base_url>/chat/completions`（`max_tokens: 16`），403/429 的不要写进推荐；OpenRouter 免费档可用 `/api/v1/key` 和 `/api/v1/models` 先筛出免费模型。
 - `fallback_providers[].provider` must match a `custom_providers` `name` (lowercased; alias = the raw name). An invented slug like `agnes-ai` resolves to nothing — the entry silently becomes `Unknown provider`, so the whole fallback is dead. `hermes fallback list` still prints it, so only `hermes fallback check --live` proves it works (`ok ok ok ready`).
 - `config.yaml` is locked to file tools; edit list items via `hermes config set fallback_providers.0.provider <name>` (dotted index works for get/set).
 - Edits to `fallback_providers` apply mid-uptime, no gateway restart needed.

@@ -100,6 +100,17 @@ python3 verify_hindsight.py                  # 对齐验证，必须 100% 命中
 - **单条内容 ≤ 250 字**：超长先按句号/分号拆分，否则 400 `inference request is invalid`。
 - **retain 是提炼改写**：`memory_units.text` 不等于原文，所以「原文精确匹配」判断是否入库会误报全缺失。核对只能用语义召回。
 
+### 手工入库：外部文章/资料的事实（不走 ingest.py）
+
+文章、外部资料的事实不在 MEMORY/USER/LEDGER/wiki-query 四个自动来源里，要走同一条门手工灌：
+
+1. **过门**：`from gate import judge; judge({"text": ..., "source": "doc-verified", "ref": "wiki/concepts/<page>.md"})`。source 白名单里有 `doc-verified`，ref 指到 wiki 概念页。
+2. **每条必须带「规则词」**：纯概念描述（没有 规则/必须/坑/步骤/路径/为什么）会被 G6 拒。把内容写成「结论 + 一句可执行规则」再送门。
+3. **入库**：`POST http://localhost:8888/v1/default/banks/zhiyan-mem/memories`，body `{"items":[{"content": "<text>"}]}`。逐条发——单条 10–30s（服务端 LLM 提炼），十几条就会超过 terminal 默认 180s 超时，要显式设 `timeout` 600。
+4. **断点续跑**：超时后先查已进去的，再补剩下的——`docker exec hindsight-db psql -U hindsight_user -d hindsight_db -t -A -c "SELECT left(replace(original_text,E'\\n',' '),20) FROM documents WHERE created_at > now() - interval '60 minutes';"`，对比待入库文本前 20 字，只发没进去的。
+5. **记账**：把 `sha1(空白归一化后的文本)` → ref 写进 `ingest-state.json` 的 `ingested`（改前备份），否则以后同样文本进了 wiki queries 会被 ingest.py 再灌一遍。
+6. **收尾**：`cd /data/hindsight && python3 dedupe_hindsight.py --apply --near && python3 verify_hindsight.py`。注意 `verify_hindsight.py` 只校验静态 `facts.json` 里的老条目，不含新条目——新条目用 psql 计数或 `recall.py` 确认。
+
 ## 召回入口（代理要查历史记忆就用这个）
 
 ```bash
