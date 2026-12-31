@@ -25,10 +25,10 @@ plugins:
       enabled: true
       reason: 'its dependency declaration is invalid: plugin.json declares an unsupported or missing Agent Plugins schema'
 model:
-  default: Xing4.1-Preview
+  default: xing4.1-preview
   provider: custom
-  base_url: https://api-maas.teleai.com.cn/v1/chat/completions
-  api_key: ${HERMES_CUSTOM_API_MAAS_TELEAI_COM_CN_V1_CHAT_COMPLETIONS_89F2F9EC_API_KEY}
+  base_url: https://api-maas.teleai.com.cn/v1
+  api_key: ${HERMES_CUSTOM_API_MAAS_TELEAI_COM_CN_E0E65633_API_KEY}
   # ── 限流韧性（agent team 2026-12-11 · L3 已批）──────────
   # 慢/免费通道放宽超时，避免长回答被中途切断（官方 request_timeout_seconds，
   # 未设默认 30s；流式按每次 read 计）。不改变 default/provider/base_url。
@@ -380,9 +380,9 @@ custom_providers:
       agnes-sys1-1.0: {}
     models_discovered: true
   - name: Api-maas.teleai.com.cn
-    base_url: https://api-maas.teleai.com.cn/v1/chat/completions
-    key_env: HERMES_CUSTOM_API_MAAS_TELEAI_COM_CN_V1_CHAT_COMPLETIONS_89F2F9EC_API_KEY
-    model: Xing4.1-Preview
+    base_url: https://api-maas.teleai.com.cn/v1
+    key_env: HERMES_CUSTOM_API_MAAS_TELEAI_COM_CN_E0E65633_API_KEY
+    model: xing4.1-preview
 fallback_providers:
   - provider: Api.agnes-ai.cn
     model: agnes-3.0-flash

@@ -224,24 +224,24 @@
       "schedule_display": "0 7 * * *",
       "repeat": {
         "times": null,
-        "completed": 21
+        "completed": 22
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-10T16:37:39.648011+08:00",
-      "next_run_at": "2026-12-31T07:00:00+08:00",
-      "last_run_at": "2026-12-30T07:04:01.845888+08:00",
-      "last_status": "error",
-      "last_error": "RuntimeError: Response remained truncated after 4 continuation attempts",
+      "next_run_at": "2027-01-01T07:00:00+08:00",
+      "last_run_at": "2026-12-31T07:02:13.736933+08:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
       "last_failure": {
         "at": "2026-12-30T07:04:01.845888+08:00",
         "detail": "RuntimeError: Response remained truncated after 4 continuation attempts"
       },
-      "failure_streak": 1,
+      "failure_streak": 0,
       "deliver": "origin",
       "origin": {
         "platform": "telegram",
@@ -254,15 +254,15 @@
       "enabled_toolsets": null,
       "workdir": "/data/Hermes-Agent-KnowledgeBase",
       "last_dispatch": {
-        "scheduled_at": "2026-12-30T07:00:00+08:00",
-        "dispatched_at": "2026-12-30T07:00:51.854593+08:00",
+        "scheduled_at": "2026-12-31T07:00:00+08:00",
+        "dispatched_at": "2026-12-31T07:00:51.878019+08:00",
         "lateness_seconds": 51.9,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": false,
       "canonical_completions": [
-        "b06b4f0c50f4436c873fb2f76cb73b75"
+        "b042ca6c9041421bae2eb7f2587946b7"
       ]
     },
     {
@@ -545,15 +545,15 @@
       "schedule_display": "0 9 * * *",
       "repeat": {
         "times": null,
-        "completed": 21
+        "completed": 22
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-11T08:04:06.731376+08:00",
-      "next_run_at": "2026-12-31T09:00:00+08:00",
-      "last_run_at": "2026-12-30T09:05:12.278602+08:00",
+      "next_run_at": "2027-01-01T09:00:00+08:00",
+      "last_run_at": "2026-12-31T09:03:59.485112+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -568,15 +568,15 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-30T09:00:00+08:00",
-        "dispatched_at": "2026-12-30T09:00:51.854899+08:00",
+        "scheduled_at": "2026-12-31T09:00:00+08:00",
+        "dispatched_at": "2026-12-31T09:00:51.852747+08:00",
         "lateness_seconds": 51.9,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": false,
       "canonical_completions": [
-        "dc9e6aef14cc4acf86c97e8c5c0e9ca7"
+        "76947f9d62c14e48bf5327198fb4e95b"
       ]
     },
     {
@@ -709,15 +709,15 @@
       "schedule_display": "30 3 * * *",
       "repeat": {
         "times": null,
-        "completed": 7
+        "completed": 8
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-25T02:48:56.343089+08:00",
-      "next_run_at": "2027-01-01T03:30:00+08:00",
-      "last_run_at": "2026-12-31T03:33:47.354642+08:00",
+      "next_run_at": "2027-01-02T03:30:00+08:00",
+      "last_run_at": "2027-01-01T03:33:11.526933+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -736,8 +736,8 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-31T03:30:00+08:00",
-        "dispatched_at": "2026-12-31T03:30:51.856586+08:00",
+        "scheduled_at": "2027-01-01T03:30:00+08:00",
+        "dispatched_at": "2027-01-01T03:30:51.854152+08:00",
         "lateness_seconds": 51.9,
         "kind": "on_time"
       },
@@ -850,5 +850,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-31T03:33:47.466528+08:00"
+  "updated_at": "2027-01-01T03:33:11.601564+08:00"
 }
